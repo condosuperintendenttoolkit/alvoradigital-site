@@ -1,0 +1,21 @@
+name: Rename site file to index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html with the new site file
+        run: |
+          git config user.name "condosuperintendenttoolkit"
+          git config user.email "condosuperintendenttoolkit@users.noreply.github.com"
+          git rm index.html
+          git mv site-da-alvora.html index.html
+          git commit -m "Site Alvora: apresentacao premium e diferencial boutique"
+          git push
