@@ -541,6 +541,19 @@
       .pkg-plus p{ color:var(--ink-soft); }
       .pkg-plus p b{ color:var(--ink); }
 
+      /* Stripe buy blocks */
+      .buy-prog{ margin-top:18px; border:1px solid var(--line); border-radius:18px; padding:26px; background:var(--surface); box-shadow:0 16px 36px -24px rgba(26,28,31,.25); }
+      .buy-prog h3{ font-size:1.22rem; font-weight:800; }
+      .buy-prog .price{ font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.6rem; margin-top:10px; }
+      .buy-prog .price small{ font-size:.85rem; font-weight:600; color:var(--ink-faint); }
+      .buy-prog .btn{ margin-top:16px; }
+      .pay-fine{ margin-top:14px; font-size:.85rem; color:var(--ink-faint); max-width:70ch; }
+      .buy-rec{ grid-column:1 / -1; border-top:1px solid #363b43; padding-top:34px; }
+      .buy-rec h3{ color:#fff; font-size:1.3rem; font-weight:800; }
+      .buy-rec .buy-btns{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+      .buy-rec .btn-grafite{ border-color:rgba(227,188,107,.45); }
+      .buy-rec .pay-fine{ color:var(--on-dark-soft); }
+
       /* Footer */
       footer.site{ box-shadow:inset 0 1px 0 rgba(227,188,107,.45); }
 
@@ -773,6 +786,14 @@
             </ul>
             <p class="rc-foot" data-i18n="rcFoot">Illustrative demonstration example, with fictional data — the real report carries your own business calls.</p>
           </div>
+          <div class="buy-rec">
+            <h3 data-i18n="buyRecTitle">The AI receptionist, on its own</h3>
+            <div class="buy-btns">
+              <a class="btn btn-amber" href="https://buy.stripe.com/dRm28jeF8dSi0SHcGH48002" data-i18n="buyRecBtnM">Subscribe · US$79/month</a>
+              <a class="btn btn-grafite" href="https://buy.stripe.com/00w7sD7cGaG6bxl5ef48003" data-i18n="buyRecBtnY">Subscribe · US$499/year</a>
+            </div>
+            <p class="pay-fine" data-i18n="payConditions">Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.</p>
+          </div>
         </div>
       </section>
 
@@ -871,6 +892,12 @@
           <div class="pkg-plus">
             <span class="stair" aria-hidden="true"></span>
             <p data-i18n-html="pkgPlus"><b>The plus, at no entry cost:</b> on the monthly plans, the AI receptionist can be demonstrated in your own business before it joins the package — you hear her answering with your company's name and decide calmly. What sustains the partnership remains the essential: marketing, service and the follow-through of every month.</p>
+          </div>
+          <div class="buy-prog">
+            <h3 data-i18n="buyProgTitle">The Full Program</h3>
+            <p class="price">US$799 <small data-i18n="perMonth">/month</small></p>
+            <a class="btn btn-amber" href="https://buy.stripe.com/7sYdR140u01s1WL4ab48001" data-i18n="buyProgBtn">Buy the Full Program</a>
+            <p class="pay-fine" data-i18n="payConditions">Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.</p>
           </div>
           <p class="pkg-note" data-i18n="pkgNote">Prices in Canadian dollars, before taxes, at launch ranges. Every proposal confirms the values in writing. An honest three-month minimum, then month to month, with no predatory lock-in.</p>
         </div>
@@ -1248,6 +1275,9 @@
             pkgStep5: "Premium", pkg5Title: "Growth Partner", perMonth3: "/month",
             pkg5Desc: "Strategy, execution and technology together, with few spots: the method behind our success cases, applied to your business, with a monthly strategy meeting.",
             pkgNote: "Prices in Canadian dollars, before taxes, at launch ranges. Every proposal confirms the values in writing. An honest three-month minimum, then month to month, with no predatory lock-in.",
+            buyProgTitle: "The Full Program", buyProgBtn: "Buy the Full Program",
+            payConditions: "Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.",
+            buyRecTitle: "The AI receptionist, on its own", buyRecBtnM: "Subscribe · US$79/month", buyRecBtnY: "Subscribe · US$499/year",
             howKicker: "How it works", howTitle: "Value first. Sales later, if it makes sense.",
             howLead: "The same method we use in our clients' launches: show your situation with facts, prove it in a small step, and only then talk about a package.",
             how1Title: "Free quick audit",
@@ -1474,6 +1504,12 @@
             perMonth3: "/mois",
             pkg5Desc: "Stratégie, exécution et technologie réunies, avec peu de places : la méthode derrière nos réussites, appliquée à votre entreprise, avec une rencontre stratégique mensuelle.",
             pkgNote: "Prix en dollars canadiens, avant taxes, dans les fourchettes de lancement. Chaque proposition confirme les montants par écrit. Un minimum honnête de trois mois, puis au mois, sans engagement abusif.",
+            buyProgTitle: "Le programme complet",
+            buyProgBtn: "Acheter le programme complet",
+            payConditions: "Options de paiement : par carte, par facture ou sur consultation. Veuillez consulter les conditions applicables.",
+            buyRecTitle: "La réceptionniste IA, à elle seule",
+            buyRecBtnM: "S'abonner · US$79/mois",
+            buyRecBtnY: "S'abonner · US$499/an",
             howKicker: "Comment ça fonctionne",
             howTitle: "La valeur d'abord. La vente ensuite, si elle a du sens.",
             howLead: "La même méthode que celle des lancements de nos clients : montrer votre situation avec des faits, faire la preuve sur un petit pas, et seulement ensuite parler de forfait.",
@@ -1681,6 +1717,9 @@
             pkgStep5: "Premium", pkg5Title: "Socio de Crecimiento", perMonth3: "/mes",
             pkg5Desc: "Estrategia, ejecución y tecnología juntas, con pocos cupos: el método detrás de nuestros casos de éxito, aplicado a su empresa, con reunión estratégica mensual.",
             pkgNote: "Precios en dólares canadienses, antes de impuestos, en los rangos de lanzamiento. Cada propuesta confirma los valores por escrito. Mínimo honesto de tres meses y, después, mes a mes, sin fidelidad depredadora.",
+            buyProgTitle: "El programa completo", buyProgBtn: "Comprar el programa completo",
+            payConditions: "Opciones de pago: con tarjeta, por factura o previa consulta. Consulte las condiciones aplicables.",
+            buyRecTitle: "La recepcionista con IA, por separado", buyRecBtnM: "Suscribirse · US$79/mes", buyRecBtnY: "Suscribirse · US$499/año",
             howKicker: "Cómo funciona", howTitle: "Valor primero. Venta después, si tiene sentido.",
             howLead: "El mismo método que usamos en los lanzamientos de nuestros clientes: mostrar su situación con hechos, probar en un paso pequeño y solo entonces hablar de paquete.",
             how1Title: "Auditoría rápida gratuita",
