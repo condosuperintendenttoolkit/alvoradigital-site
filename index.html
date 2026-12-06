@@ -564,14 +564,25 @@
         .reveal{ opacity:1; transform:none; transition:none; }
         .pkg:hover, .case:hover, .step-card:hover, .btn:hover{ transform:none; }
       }
-    </style>
+    
+      /* Examples of Alvora work (v58) */
+      .examples{ background:var(--surface-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+      .examples-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:46px; }
+      .example{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:30px 28px; box-shadow:0 14px 32px -24px rgba(26,28,31,.22); }
+      .example h3{ font-size:1.18rem; font-weight:800; margin-top:10px; }
+      .example-price{ margin-top:14px; font-weight:700; color:var(--ink); }
+      .case-links{ margin-top:18px; display:flex; flex-wrap:wrap; gap:8px 22px; }
+      .case-links a{ color:#8a6d2f; font-weight:700; text-decoration:none; border-bottom:1px solid rgba(201,154,58,.55); padding-bottom:2px; }
+      .case-links a:hover{ color:var(--ink); border-bottom-color:var(--ink); }
+      @media (max-width:860px){ .examples-grid{ grid-template-columns:1fr; } }
+</style>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E7HFX1DCZD"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GPYEKX898H"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-E7HFX1DCZD');
+      gtag('config', 'G-GPYEKX898H');
     </script>
   </head>
   <body>
@@ -944,6 +955,7 @@
               <h3><span class="bar" style="background:#0f766e"></span>CST</h3>
               <p data-i18n="case1Desc">An Alvora client: a superintendent training school. For its worldwide launch, we built the brand, trilingual website, free content funnel, full course and app in the stores.</p>
               <ul><li data-i18n="case1a">Brand and trilingual website</li><li data-i18n="case1b">Funnel and contact base</li><li data-i18n="case1c">Course and app</li></ul>
+              <p class="case-links"><a href="https://condosuperintendenttoolkit.com/" target="_blank" rel="noopener" data-i18n="case1LinkSite">Visit the CST website</a><a href="https://condosuperintendenttoolkit.com/platform-demo.html" target="_blank" rel="noopener" data-i18n="case1LinkDemo">See the platform demonstration</a></p>
             </article>
             <article class="case">
               <p class="case-tag" data-i18n="case2Tag">Management platform</p>
@@ -962,6 +974,36 @@
               <h3><span class="bar" style="background:#8a6d2f"></span>Keystone Advisory</h3>
               <p data-i18n="case4Desc">A mentoring client for those opening their own digital business: brand, intake questionnaire and funnel built for a business with its own brand and operation.</p>
               <ul><li data-i18n="case4a">Brand</li><li data-i18n="case4b">Questionnaire</li><li data-i18n="case4c">Funnel</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAMPLES -->
+      <section class="examples" id="exemplos">
+        <div class="wrap">
+          <p class="kicker" data-i18n="exKicker">Alvora at work</p>
+          <h2 class="title" data-i18n="exTitle">Our own products, held to the same standard.</h2>
+          <p class="lead" data-i18n="exLead">Before Alvora builds for a client, it builds for itself. These are the house's own products and services, live and in daily use — the same hands, the same finish.</p>
+          <div class="examples-grid">
+            <article class="example">
+              <p class="case-tag" data-i18n="ex1Tag">Alvora product · Automation &amp; AI</p>
+              <h3 data-i18n="ex1Title">The AI receptionist</h3>
+              <p data-i18n="ex1Desc">Our own product, answering real calls for real businesses, 24 hours a day, in the caller's language — and reporting every call in the morning. The film is a demonstration in one trade; the work behind it is real.</p>
+              <p class="example-price" data-i18n="ex1Price">US$79/month, or US$499/year, on its own · US$799/month inside the Full Program</p>
+              <p class="case-links"><a href="video-uk.html" data-film-link data-i18n="ex1Link">Watch the demonstration film</a></p>
+            </article>
+            <article class="example">
+              <p class="case-tag" data-i18n="ex2Tag">Alvora service · Presence</p>
+              <h3 data-i18n="ex2Title">Websites, Google and automation</h3>
+              <p data-i18n="ex2Desc">The system behind the cases above — and behind this page. A website that presents the work at the level it deserves, a Google profile that keeps the business found, and automations that answer while the owner works.</p>
+              <p class="case-links"><a href="#auditoria" data-i18n="ex2Link">Start with the free audit</a></p>
+            </article>
+            <article class="example">
+              <p class="case-tag" data-i18n="ex3Tag">Alvora service · Advisory</p>
+              <h3 data-i18n="ex3Title">Business advisory</h3>
+              <p data-i18n="ex3Desc">For those opening their own digital business: a personal advisory, served by WhatsApp, that starts with the person — time, skills, reserve and support — before it ever talks about a business. No guaranteed income promise, ever.</p>
+              <p class="case-links"><a href="formulario-de-perfil-alvora.html" data-i18n="ex3Link">Answer the profile questionnaire</a></p>
             </article>
           </div>
         </div>
@@ -1109,10 +1151,11 @@
             </form>
             <div class="audit-success" id="auditSuccess" aria-live="polite">
               <h3 data-i18n="successTitle">Request ready!</h3>
-              <p data-i18n="successText">Thank you. Your request has been received and our team will get back to you shortly. This is the summary of your free audit request. Copy and keep it: these are the details our team uses to prepare your review.</p>
+              <p data-i18n="successText">Thank you. Your request is ready: send it to us with the e-mail button below, and our team will get back to you shortly. This is the summary of your free audit request. Copy and keep it: these are the details our team uses to prepare your review.</p>
               <pre id="successSummary"></pre>
               <div class="row">
-                <button class="btn btn-amber" type="button" id="copyBtn" data-i18n="copyBtn">Copy the request</button>
+                <a class="btn btn-amber" id="mailBtn" href="mailto:contact@alvoradigital.ca" data-i18n="sendMailBtn">Send your request by e-mail</a>
+              <button class="btn btn-outline" type="button" id="copyBtn" data-i18n="copyBtn">Copy the request</button>
                 <button class="btn btn-outline" type="button" id="againBtn" data-i18n="againBtn">Make another request</button>
               </div>
               <p class="form-fine" id="copyDone" style="display:none" data-i18n="copyDone">Request copied.</p>
@@ -1338,7 +1381,7 @@
             formBtn: "Send my free audit",
             formFine: "No pitch attached. We never guarantee results: we show you facts about your own presence.",
             successTitle: "Request ready!",
-            successText: "Thank you. Your request has been received and our team will get back to you shortly. This is the summary of your free audit request. Copy and keep it: these are the details our team uses to prepare your review.",
+            successText: "Thank you. Your request is ready: send it to us with the e-mail button below, and our team will get back to you shortly. This is the summary of your free audit request. Copy and keep it: these are the details our team uses to prepare your review.",
             copyBtn: "Copy the request", againBtn: "Make another request", copyDone: "Request copied.",
             footAbout: "Website, Google and automation for small and mid-sized businesses, with real client cases live.",
             footNav: "Navigation", footGroup: "Clients",
@@ -1347,7 +1390,26 @@
             errFill: "Please fill in all fields and accept the consent so we can prepare your request.",
             errEmail: "Please check the e-mail address: it does not look complete.",
             sumTitle: "Free audit request",
-            sumName: "Name", sumBiz: "Business", sumEmail: "E-mail", sumSite: "Website / Instagram", sumLang: "Language"
+            sumName: "Name", sumBiz: "Business", sumEmail: "E-mail", sumSite: "Website / Instagram", sumLang: "Language",
+            sendMailBtn: "Send your request by e-mail",
+            case1LinkSite: "Visit the CST website",
+            case1LinkDemo: "See the platform demonstration",
+            exKicker: "Alvora at work",
+            exTitle: "Our own products, held to the same standard.",
+            exLead: "Before Alvora builds for a client, it builds for itself. These are the house's own products and services, live and in daily use — the same hands, the same finish.",
+            ex1Tag: "Alvora product · Automation & AI",
+            ex1Title: "The AI receptionist",
+            ex1Desc: "Our own product, answering real calls for real businesses, 24 hours a day, in the caller's language — and reporting every call in the morning. The film is a demonstration in one trade; the work behind it is real.",
+            ex1Price: "US$79/month, or US$499/year, on its own · US$799/month inside the Full Program",
+            ex1Link: "Watch the demonstration film",
+            ex2Tag: "Alvora service · Presence",
+            ex2Title: "Websites, Google and automation",
+            ex2Desc: "The system behind the cases above — and behind this page. A website that presents the work at the level it deserves, a Google profile that keeps the business found, and automations that answer while the owner works.",
+            ex2Link: "Start with the free audit",
+            ex3Tag: "Alvora service · Advisory",
+            ex3Title: "Business advisory",
+            ex3Desc: "For those opening their own digital business: a personal advisory, served by WhatsApp, that starts with the person — time, skills, reserve and support — before it ever talks about a business. No guaranteed income promise, ever.",
+            ex3Link: "Answer the profile questionnaire"
           },
           fr: {
             navServices: "Services",
@@ -1596,7 +1658,7 @@
             formBtn: "Envoyer mon audit gratuit",
             formFine: "Aucun argumentaire de vente joint. Nous ne garantissons jamais de résultats : nous vous montrons des faits sur votre propre présence.",
             successTitle: "Demande prête !",
-            successText: "Merci. Votre demande a bien été reçue et notre équipe vous répondra sous peu. Voici le résumé de votre demande d'audit gratuit. Copiez-le et conservez-le : ce sont les informations avec lesquelles notre équipe prépare votre analyse.",
+            successText: "Merci. Votre demande est prête : envoyez-la-nous avec le bouton courriel ci-dessous, et notre équipe vous répondra sous peu. Voici le résumé de votre demande d'audit gratuit. Copiez-le et conservez-le : ce sont les informations avec lesquelles notre équipe prépare votre analyse.",
             copyBtn: "Copier la demande",
             againBtn: "Faire une autre demande",
             copyDone: "Demande copiée.",
@@ -1615,7 +1677,26 @@
             sumBiz: "Entreprise",
             sumEmail: "Courriel",
             sumSite: "Site / Instagram",
-            sumLang: "Langue"
+            sumLang: "Langue",
+            sendMailBtn: "Envoyer votre demande par courriel",
+            case1LinkSite: "Visiter le site de CST",
+            case1LinkDemo: "Voir la démonstration de la plateforme",
+            exKicker: "Alvora à l'œuvre",
+            exTitle: "Nos propres produits, tenus au même standard.",
+            exLead: "Avant de bâtir pour un client, Alvora bâtit pour elle-même. Voici les produits et services de la maison, en ligne et en usage quotidien — les mêmes mains, la même finition.",
+            ex1Tag: "Produit Alvora · Automatisation et IA",
+            ex1Title: "La réceptionniste IA",
+            ex1Desc: "Notre propre produit : elle répond à de vrais appels pour de vraies entreprises, 24 heures sur 24, dans la langue de l'appelant — et rapporte chaque appel le matin. Le film est une démonstration dans un métier ; le travail derrière, lui, est réel.",
+            ex1Price: "79 $ US par mois, ou 499 $ US par an, seule · 799 $ US par mois dans le programme complet",
+            ex1Link: "Voir le film de démonstration",
+            ex2Tag: "Service Alvora · Présence",
+            ex2Title: "Sites web, Google et automatisation",
+            ex2Desc: "Le système derrière les cas ci-dessus — et derrière cette page. Un site qui présente le travail à la hauteur qu'il mérite, un profil Google qui garde l'entreprise visible, et des automatisations qui répondent pendant que le propriétaire travaille.",
+            ex2Link: "Commencer par l'audit gratuit",
+            ex3Tag: "Service Alvora · Conseil",
+            ex3Title: "Conseil aux entreprises",
+            ex3Desc: "Pour celles et ceux qui ouvrent leur propre entreprise numérique : un accompagnement personnel, servi par WhatsApp, qui commence par la personne — temps, talents, réserve et appuis — avant de parler d'entreprise. Aucune promesse de revenu garanti, jamais.",
+            ex3Link: "Répondre au questionnaire de profil"
           },
           es: {
             navServices: "Servicios", navPackages: "Paquetes", navCases: "Casos de éxito", navPlatform: "La plataforma", navAudit: "Auditoría gratuita",
@@ -1780,7 +1861,7 @@
             formBtn: "Quiero mi auditoría gratuita",
             formFine: "Sin discurso de ventas escondido. Nunca garantizamos resultados: le mostramos hechos sobre su propia presencia.",
             successTitle: "¡Solicitud lista!",
-            successText: "Gracias. Su solicitud ha sido recibida y nuestro equipo se pondrá en contacto con usted en breve. Este es el resumen de su solicitud de auditoría gratuita. Cópielo y guárdelo: con estos datos nuestro equipo prepara su análisis.",
+            successText: "Gracias. Su solicitud está lista: envíela con el botón de correo de abajo y nuestro equipo se pondrá en contacto con usted en breve. Este es el resumen de su solicitud de auditoría gratuita. Cópielo y guárdelo: con estos datos nuestro equipo prepara su análisis.",
             copyBtn: "Copiar la solicitud", againBtn: "Hacer otra solicitud", copyDone: "Solicitud copiada.",
             footAbout: "Sitio, Google y automatización para pymes, con casos reales de clientes en vivo.",
             footNav: "Navegación", footGroup: "Clientes",
@@ -1789,7 +1870,26 @@
             errFill: "Complete todos los campos y acepte el consentimiento para que podamos preparar su solicitud.",
             errEmail: "Revise el correo electrónico: no parece completo.",
             sumTitle: "Solicitud de auditoría gratuita",
-            sumName: "Nombre", sumBiz: "Empresa", sumEmail: "Correo", sumSite: "Sitio / Instagram", sumLang: "Idioma"
+            sumName: "Nombre", sumBiz: "Empresa", sumEmail: "Correo", sumSite: "Sitio / Instagram", sumLang: "Idioma",
+            sendMailBtn: "Enviar su solicitud por correo",
+            case1LinkSite: "Visitar el sitio de CST",
+            case1LinkDemo: "Ver la demostración de la plataforma",
+            exKicker: "Alvora en acción",
+            exTitle: "Nuestros propios productos, con el mismo estándar.",
+            exLead: "Antes de construir para un cliente, Alvora construye para sí misma. Estos son los productos y servicios de la casa, en vivo y en uso diario: las mismas manos, el mismo acabado.",
+            ex1Tag: "Producto Alvora · Automatización e IA",
+            ex1Title: "La recepcionista con IA",
+            ex1Desc: "Nuestro propio producto: responde llamadas reales de empresas reales, las 24 horas, en el idioma de quien llama, e informa cada llamada por la mañana. La película es una demostración en un oficio; el trabajo detrás es real.",
+            ex1Price: "US$79 por mes, o US$499 por año, por separado · US$799 por mes dentro del Programa Completo",
+            ex1Link: "Ver la película de demostración",
+            ex2Tag: "Servicio Alvora · Presencia",
+            ex2Title: "Sitios web, Google y automatización",
+            ex2Desc: "El sistema detrás de los casos de arriba, y detrás de esta página. Un sitio que presenta el trabajo a la altura que merece, un perfil de Google que lo mantiene visible y automatizaciones que responden mientras el dueño trabaja.",
+            ex2Link: "Empezar con la auditoría gratuita",
+            ex3Tag: "Servicio Alvora · Asesoría",
+            ex3Title: "Asesoría empresarial",
+            ex3Desc: "Para quien abre su propia empresa digital: una asesoría personal, atendida por WhatsApp, que empieza por la persona — tiempo, talentos, reserva y apoyo — antes de hablar de negocios. Sin promesa de ingresos garantizados, nunca.",
+            ex3Link: "Responder el cuestionario de perfil"
           }
         };
         var currentLang = 'en';
@@ -1813,6 +1913,7 @@
           document.querySelectorAll('.lang-switch button').forEach(function(b){
             b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
           });
+          document.querySelectorAll('[data-film-link]').forEach(function(el){ el.href = lang === 'fr' ? 'video-fr.html' : (lang === 'es' ? 'video-es.html' : 'video-uk.html'); });
           var sel = document.getElementById('fLang');
           if (sel) sel.value = lang === 'fr' ? 'Français' : (lang === 'en' ? 'English' : 'Español');
         }
@@ -1852,6 +1953,8 @@
             t('sumSite') + ': ' + site + '\n' +
             t('sumLang') + ': ' + langSel;
           summary.textContent = lastSummary;
+          var mailBtn = document.getElementById('mailBtn');
+          if (mailBtn) mailBtn.href = 'mailto:contact@alvoradigital.ca?subject=' + encodeURIComponent('ALVORA \u2014 ' + t('sumTitle') + ' \u2014 ' + biz) + '&body=' + encodeURIComponent(lastSummary);
           form.style.display = 'none';
           success.classList.add('show');
           success.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1883,7 +1986,7 @@
         onScroll();
 
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var targets = document.querySelectorAll('.service, .pkg, .case, .step-card, .model, .band .wrap, .about-grid > div, .audit-grid > div, .roadmap .phase, .region, .report-card, .plus-grid > div, .std-grid > div, .std-list li');
+        var targets = document.querySelectorAll('.service, .pkg, .case, .example, .step-card, .model, .band .wrap, .about-grid > div, .audit-grid > div, .roadmap .phase, .region, .report-card, .plus-grid > div, .std-grid > div, .std-list li');
         if (reduce || !('IntersectionObserver' in window)) return;
         targets.forEach(function(el, i){
           el.classList.add('reveal');
