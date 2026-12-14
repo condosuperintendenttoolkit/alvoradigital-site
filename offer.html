@@ -749,7 +749,7 @@
             <p class="audit-mail">Prefer to write directly? <a href="mailto:contact@alvoradigital.ca">contact@alvoradigital.ca</a></p>
           </div>
           <div>
-            <form class="audit-form" id="bookForm" novalidate>
+            <form class="audit-form" id="bookForm" action="https://formspree.io/f/mzerrykl" method="POST">
               <h3>Book your free diagnostic call</h3>
               <div class="field">
                 <label for="bName">Your name</label>
@@ -763,16 +763,18 @@
                 <label for="bReach">Phone or email</label>
                 <input id="bReach" name="reach" type="text" autocomplete="email" required />
               </div>
+              <input type="hidden" name="_subject" value="New diagnostic call request (Alvora offer page)">
+              <input type="hidden" name="_next" value="https://alvoradigital.ca/offer.html?sent=1">
+              <input type="hidden" name="source" value="alvora-offer">
               <p class="form-error" id="bookError" role="alert"></p>
               <button class="btn btn-amber" type="submit">Book your free diagnostic call</button>
               <p class="form-fine">A short call, with no obligation and no sales script.</p>
             </form>
             <div class="audit-success" id="bookSuccess" aria-live="polite">
-              <h3>Request ready!</h3>
-              <p>Thank you. Your request is ready: send it to us with the email button below, and our team will reply to book your call. This is the summary of your request. Copy and keep it.</p>
+              <h3>Request sent!</h3>
+              <p>Thank you. Your request has been sent and our team will reply to book your call. This is the summary of your request. Copy and keep it.</p>
               <pre id="bookSummary"></pre>
               <div class="row">
-                <a class="btn btn-amber" id="bookMailBtn" href="mailto:contact@alvoradigital.ca">Send your request by email</a>
                 <button class="btn btn-outline" type="button" id="bookCopyBtn">Copy the request</button>
                 <button class="btn btn-outline" type="button" id="bookAgainBtn">Make another request</button>
               </div>
@@ -848,11 +850,19 @@
         var success = document.getElementById('bookSuccess');
         var errorBox = document.getElementById('bookError');
         var summaryBox = document.getElementById('bookSummary');
-        var mailBtn = document.getElementById('bookMailBtn');
         var copyBtn = document.getElementById('bookCopyBtn');
         var againBtn = document.getElementById('bookAgainBtn');
         var copyDone = document.getElementById('bookCopyDone');
         var lastSummary = '';
+        function showSuccess(){
+          form.style.display = 'none';
+          success.classList.add('show');
+        }
+        if (new URLSearchParams(window.location.search).get('sent') === '1') {
+          summaryBox.style.display = 'none';
+          copyBtn.style.display = 'none';
+          showSuccess();
+        }
         form.addEventListener('submit', function(ev){
           ev.preventDefault();
           var name = document.getElementById('bName').value.trim();
@@ -866,9 +876,13 @@
           errorBox.classList.remove('show');
           lastSummary = 'Diagnostic call request\nName: ' + name + '\nCompany: ' + biz + '\nBest way to reach you: ' + reach;
           summaryBox.textContent = lastSummary;
-          mailBtn.href = 'mailto:contact@alvoradigital.ca?subject=' + encodeURIComponent('ALVORA · Diagnostic call request · ' + biz) + '&body=' + encodeURIComponent(lastSummary);
-          form.style.display = 'none';
-          success.classList.add('show');
+          if (window.fetch) {
+            fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } }).then(function(r){
+              if (r.ok) { showSuccess(); } else { form.submit(); }
+            }).catch(function(){ form.submit(); });
+          } else {
+            form.submit();
+          }
         });
         copyBtn.addEventListener('click', function(){
           function done(){ copyDone.style.display = 'block'; }
