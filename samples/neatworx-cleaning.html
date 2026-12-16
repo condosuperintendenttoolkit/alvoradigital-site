@@ -12,32 +12,57 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-  .sample-banner{background:#14201d;color:#fff;text-align:center;font-size:.82rem;padding:.65rem 1rem;letter-spacing:.01em}
+  img{display:block;max-width:100%}
+  .sample-banner{background:#14201d;color:#fff;text-align:center;font-size:.82rem;padding:.65rem 1rem;letter-spacing:.01em;position:relative;z-index:5}
   .sample-banner strong{color:var(--accent)}
-  header.hero{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);color:#fff;padding:4.5rem 1.25rem 3.5rem;text-align:center}
-  header.hero .kicker{text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:700;opacity:.85}
-  header.hero h1{font-size:2.4rem;line-height:1.15;margin:.6rem auto .8rem;max-width:22ch;font-weight:800}
-  header.hero p{max-width:52ch;margin:0 auto 1.8rem;font-size:1.05rem;opacity:.95}
+  /* HERO */
+  header.hero{position:relative;color:#fff;text-align:center;padding:7rem 1.25rem 6rem;overflow:hidden}
+  header.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  header.hero .overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,93,80,.88) 0%,rgba(20,32,29,.72) 55%,rgba(20,32,29,.85) 100%)}
+  header.hero .hero-inner{position:relative;max-width:820px;margin:0 auto}
+  header.hero .kicker{text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:700;color:var(--accent)}
+  header.hero h1{font-size:2.6rem;line-height:1.12;margin:.7rem auto .9rem;font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  header.hero p{max-width:54ch;margin:0 auto 2rem;font-size:1.08rem;opacity:.96}
   .cta-row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+  .btn{display:inline-block;padding:.9rem 1.7rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px)}
   .btn-call{background:var(--accent);color:#14201d}
-  .btn-mail{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}
-  main{max-width:960px;margin:0 auto;padding:0 1.25rem}
-  section{padding:3rem 0 0}
-  h2{font-size:1.6rem;margin-bottom:.6rem;font-weight:800}
+  .btn-mail{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.85)}
+  main{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+  section{padding:3.5rem 0 0}
+  .kicker-sm{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:.4rem}
+  h2{font-size:1.7rem;margin-bottom:.6rem;font-weight:800}
   .lead{color:var(--muted);max-width:62ch}
-  .cards{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.5rem}
-  @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)} header.hero h1{font-size:3rem}}
-  .card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:1.5rem}
-  .card h3{font-size:1.1rem;margin-bottom:.45rem;color:var(--teal-dark)}
+  /* SERVICE CARDS WITH IMAGES */
+  .cards{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:1.75rem}
+  @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)} header.hero h1{font-size:3.4rem} header.hero{padding:9rem 1.25rem 7.5rem}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(20,32,29,.06)}
+  .card .ph{aspect-ratio:4/3;overflow:hidden}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .card:hover .ph img{transform:scale(1.05)}
+  .card .txt{padding:1.4rem 1.5rem 1.6rem}
+  .card h3{font-size:1.12rem;margin-bottom:.45rem;color:var(--teal-dark)}
   .card p{color:var(--muted);font-size:.95rem}
+  /* SPLIT / ABOUT */
+  .split{display:grid;grid-template-columns:1fr;gap:1.75rem;align-items:center;margin-top:.5rem}
+  @media(min-width:760px){.split{grid-template-columns:1.05fr 1fr}}
+  .split .ph{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(20,32,29,.12)}
+  .split .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:1.75rem}
+  @media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  .gallery figure{border-radius:14px;overflow:hidden;aspect-ratio:1/1}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .gallery figure:hover img{transform:scale(1.06)}
+  /* AREA */
   .area{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:1.75rem;margin-top:1.5rem}
   .area ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
   .area li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.9rem;font-weight:600}
-  .contact-band{background:var(--ink);color:#fff;border-radius:16px;padding:2.2rem 1.5rem;text-align:center;margin:3rem 0}
+  /* CONTACT BAND */
+  .contact-band{position:relative;color:#fff;border-radius:18px;padding:3rem 1.5rem;text-align:center;margin:3.5rem 0;overflow:hidden;background:linear-gradient(150deg,var(--teal-dark),var(--ink))}
   .contact-band h2{color:#fff}
-  .contact-band p{opacity:.85;max-width:50ch;margin:0 auto 1.5rem}
-  footer{border-top:1px solid var(--line);padding:2rem 1.25rem 2.5rem;text-align:center;color:var(--muted);font-size:.88rem;max-width:960px;margin:0 auto}
+  .contact-band p{opacity:.9;max-width:50ch;margin:0 auto 1.6rem}
+  footer{border-top:1px solid var(--line);padding:2rem 1.25rem 2.5rem;text-align:center;color:var(--muted);font-size:.88rem;max-width:1080px;margin:0 auto}
   footer .sample-note{background:#fff7e0;border:1px solid #f0dfa0;border-radius:12px;padding:1rem;margin-bottom:1.2rem;color:#5c4b00}
 </style>
 </head>
@@ -46,38 +71,69 @@
 <div class="sample-banner"><strong>Sample website</strong> created by Alvora Digital for demonstration purposes only. This is not the official website of this business.</div>
 
 <header class="hero">
-  <div class="kicker">Mississauga · Brampton · Toronto · GTA</div>
-  <h1>NeatWorx Cleaning Services</h1>
-  <p>A family-run cleaning company for homes and offices across Mississauga and the GTA. Recurring cleaning plans and one-time visits, booked with a simple call or email.</p>
-  <div class="cta-row">
-    <a class="btn btn-call" href="tel:+16478555725">Call 647-855-5725</a>
-    <a class="btn btn-mail" href="mailto:neatworxcleaning@gmail.com">Email for a Quote</a>
+  <img class="hero-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1600&auto=format&fit=crop" alt="Professional cleaner wiping a window until it shines" fetchpriority="high">
+  <div class="overlay"></div>
+  <div class="hero-inner">
+    <div class="kicker">Mississauga · Brampton · Toronto · GTA</div>
+    <h1>NeatWorx Cleaning Services</h1>
+    <p>A family-run cleaning company for homes and offices across Mississauga and the GTA. Recurring cleaning plans and one-time visits, booked with a simple call or email.</p>
+    <div class="cta-row">
+      <a class="btn btn-call" href="tel:+16478555725">Call 647-855-5725</a>
+      <a class="btn btn-mail" href="mailto:neatworxcleaning@gmail.com">Email for a Quote</a>
+    </div>
   </div>
 </header>
 
 <main>
   <section>
+    <div class="kicker-sm">What We Do</div>
     <h2>Our Services</h2>
     <p class="lead">NeatWorx looks after homes and workplaces on a recurring schedule, so your space stays consistently clean without you having to think about it.</p>
     <div class="cards">
       <div class="card">
-        <h3>Residential Cleaning</h3>
-        <p>Regular home cleaning for houses, condos and apartments, tailored to your household and your routine.</p>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop" alt="Bright, spotless living room in a freshly cleaned home" loading="lazy"></div>
+        <div class="txt">
+          <h3>Residential Cleaning</h3>
+          <p>Regular home cleaning for houses, condos and apartments, tailored to your household and your routine.</p>
+        </div>
       </div>
       <div class="card">
-        <h3>Commercial &amp; Office Cleaning</h3>
-        <p>Dependable cleaning for offices and commercial spaces, scheduled around your business hours.</p>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Clean, modern office interior ready for the workday" loading="lazy"></div>
+        <div class="txt">
+          <h3>Commercial &amp; Office Cleaning</h3>
+          <p>Dependable cleaning for offices and commercial spaces, scheduled around your business hours.</p>
+        </div>
       </div>
       <div class="card">
-        <h3>Recurring Cleaning Plans</h3>
-        <p>Set up a recurring plan for your home or office and keep the same standard of clean, visit after visit.</p>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=800&auto=format&fit=crop" alt="Welcoming family living room kept clean week after week" loading="lazy"></div>
+        <div class="txt">
+          <h3>Recurring Cleaning Plans</h3>
+          <p>Set up a recurring plan for your home or office and keep the same standard of clean, visit after visit.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>About NeatWorx</h2>
-    <p class="lead">NeatWorx Cleaning Services is a family-run cleaning company based in Mississauga. We built our name the simple way: show up when we say we will, clean thoroughly, and make booking easy. Reach out by phone or email and tell us about your space — we will put together a quote for you.</p>
+    <div class="split">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=1000&auto=format&fit=crop" alt="Deep cleaning in progress, vacuuming a carpet back to spotless" loading="lazy"></div>
+      <div>
+        <div class="kicker-sm">About Us</div>
+        <h2>About NeatWorx</h2>
+        <p class="lead">NeatWorx Cleaning Services is a family-run cleaning company based in Mississauga. We built our name the simple way: show up when we say we will, clean thoroughly, and make booking easy. Reach out by phone or email and tell us about your space — we will put together a quote for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker-sm">Our Work</div>
+    <h2>The NeatWorx Standard</h2>
+    <p class="lead">Every visit follows the same checklist, whether it is a family home in Mississauga or an office in Toronto.</p>
+    <div class="gallery">
+      <figure><img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=800&auto=format&fit=crop" alt="Cleaner holding a spray bottle, ready to sanitise surfaces" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=800&auto=format&fit=crop" alt="Cleaner pulling on protective gloves before a detailed clean" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=800&auto=format&fit=crop" alt="Freshly cleaned office meeting room with natural light" loading="lazy"></figure>
+    </div>
   </section>
 
   <section>
