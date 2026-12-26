@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Questionário para Natália — Alvora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#ffffff;
+        --bg-soft:#eef0f3;
+        --card:#ffffff;
+        --ink:#0f1a2e;
+        --ink-2:#3d4a63;
+        --muted:#6b778f;
+        --line:#dde1e8;
+        --navy:#0f1a2e;
+        --navy-2:#16263f;
+        --gold:#b9975b;
+        --gold-soft:#f3ead8;
+        --success:#1a7a4c;
+        --success-bg:#e6f4ec;
+        --radius:18px;
+        --shadow:0 10px 30px rgba(15,26,46,.08);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0b1220;
+          --bg-soft:#111a2e;
+          --card:#131e33;
+          --ink:#eef1f6;
+          --ink-2:#c3cbdb;
+          --muted:#93a0b8;
+          --line:#26324a;
+          --navy:#eef1f6;
+          --navy-2:#ffffff;
+          --gold:#c9a86a;
+          --gold-soft:#2a2416;
+          --success-bg:#143626;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Manrope", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height:1.5;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{color:inherit}
+
+      /* ---------- Brand header ---------- */
+      .brandbar{
+        background:#0f1a2e;
+        color:#fff;
+        padding:22px 20px 20px;
+      }
+      @media (prefers-color-scheme: dark){
+        .brandbar{background:#060b16; border-bottom:1px solid #26324a;}
+      }
+      .brandbar-inner{max-width:640px;margin:0 auto}
+      .brand-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+      .wordmark{
+        font-family:"Marcellus", Georgia, serif;
+        font-size:28px;
+        letter-spacing:.28em;
+        font-weight:400;
+        line-height:1;
+      }
+      .wordmark span{color:var(--gold)}
+      .brand-sub{
+        margin-top:6px;
+        font-size:11px;
+        letter-spacing:.18em;
+        text-transform:uppercase;
+        color:rgba(255,255,255,.62);
+        font-weight:600;
+      }
+      .brand-date{
+        text-align:right;
+        font-size:12px;
+        line-height:1.35;
+        color:rgba(255,255,255,.78);
+        white-space:nowrap;
+      }
+      .brand-date strong{display:block;color:#fff;font-size:13px}
+      .goldline{height:3px;background:var(--gold);max-width:640px;margin:0 auto;border-radius:0 0 4px 4px}
+
+      .wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
+
+      /* ---------- Intro ---------- */
+      .intro{padding:26px 4px 6px}
+      .intro h1{
+        font-family:"Marcellus", Georgia, serif;
+        font-weight:400;
+        font-size:34px;
+        line-height:1.12;
+        margin:0 0 10px;
+        letter-spacing:.01em;
+      }
+      .intro p{margin:0;color:var(--ink-2);font-size:16px;max-width:52ch}
+      .intro p + p{margin-top:10px}
+      .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .pill{
+        display:inline-flex;align-items:center;gap:7px;
+        background:var(--bg-soft);
+        border:1px solid var(--line);
+        border-radius:999px;
+        padding:7px 12px;
+        font-size:13px;font-weight:600;color:var(--ink-2);
+      }
+      .pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
+
+      /* ---------- Progress ---------- */
+      .progress-wrap{
+        position:sticky;top:0;z-index:20;
+        background:var(--bg);
+        padding:14px 0 10px;
+        margin-top:14px;
+      }
+      .progress-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+      .progress-head strong{font-size:13px}
+      .progress-head span{color:var(--muted);font-weight:600}
+      .bar{height:8px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+      .bar-fill{height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .35s ease}
+
+      /* ---------- Questions ---------- */
+      .group-title{
+        margin:26px 0 4px;
+        font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+      }
+      .group-title:first-of-type{margin-top:10px}
+      .q{
+        background:var(--card);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        box-shadow:var(--shadow);
+        padding:18px 16px 16px;
+        margin-top:12px;
+      }
+      .q-top{display:flex;gap:12px;align-items:flex-start}
+      .q-num{
+        flex:none;width:30px;height:30px;border-radius:50%;
+        background:var(--navy);color:#fff;
+        display:flex;align-items:center;justify-content:center;
+        font-size:13px;font-weight:800;margin-top:1px;
+      }
+      @media (prefers-color-scheme: dark){ .q-num{background:var(--gold);color:#0f1a2e} }
+      .q-text{font-size:16.5px;font-weight:700;line-height:1.4;margin:2px 0 0}
+      .q-hint{font-size:13.5px;color:var(--muted);margin:5px 0 0 42px;line-height:1.45}
+      .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+      .choice{
+        min-height:56px;
+        border-radius:14px;
+        border:1.5px solid var(--line);
+        background:var(--bg);
+        color:var(--ink);
+        font-family:inherit;
+        font-size:17px;font-weight:800;
+        display:flex;align-items:center;justify-content:center;gap:9px;
+        cursor:pointer;
+        padding:12px 10px;
+        transition:background .15s, border-color .15s, color .15s, transform .1s;
+        -webkit-tap-highlight-color:transparent;
+        touch-action:manipulation;
+      }
+      .choice:active{transform:scale(.98)}
+      .choice:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+      .choice svg{width:19px;height:19px;flex:none}
+      .choice.selected{
+        background:var(--navy);
+        border-color:var(--navy);
+        color:#fff;
+      }
+      @media (prefers-color-scheme: dark){
+        .choice.selected{background:var(--gold);border-color:var(--gold);color:#0f1a2e}
+      }
+      .q.answered{border-color:var(--gold)}
+
+      /* ---------- Optional note ---------- */
+      .note-card{
+        background:var(--bg-soft);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        padding:16px;
+        margin-top:22px;
+      }
+      .note-card label{font-weight:800;font-size:15px;display:block}
+      .note-card p{margin:4px 0 10px;font-size:13.5px;color:var(--muted)}
+      .note-card textarea{
+        width:100%;min-height:84px;resize:vertical;
+        border:1.5px solid var(--line);border-radius:12px;
+        background:var(--card);color:var(--ink);
+        font-family:inherit;font-size:15px;padding:12px;
+      }
+      .note-card textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:transparent}
+
+      .how{
+        margin-top:18px;font-size:13.5px;color:var(--muted);line-height:1.55;
+        background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:13px 14px;
+      }
+      .how strong{color:var(--ink-2)}
+
+      /* ---------- Sticky submit ---------- */
+      .submitbar{
+        position:fixed;left:0;right:0;bottom:0;z-index:30;
+        background:color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter:blur(10px);
+        border-top:1px solid var(--line);
+        padding:12px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .submitbar-inner{max-width:640px;margin:0 auto}
+      .submit-status{font-size:12.5px;color:var(--muted);font-weight:600;text-align:center;margin-bottom:8px}
+      .send-error{
+        display:none;
+        background:#fbecec;border:1px solid #e5b4b4;color:#8c2b2b;
+        border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.5;margin-bottom:10px;
+      }
+      .send-error.show{display:block}
+      @media (prefers-color-scheme: dark){
+        .send-error{background:#3a1d1d;border-color:#6e3535;color:#f0c4c4}
+      }
+      .btn-send{
+        width:100%;min-height:58px;
+        border:0;border-radius:16px;
+        background:var(--navy);color:#fff;
+        font-family:inherit;font-size:17px;font-weight:800;
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        cursor:pointer;padding:14px 16px;
+        -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+      }
+      @media (prefers-color-scheme: dark){ .btn-send{background:var(--gold);color:#0f1a2e} }
+      .btn-send:disabled{opacity:.38;cursor:not-allowed}
+      .btn-send:not(:disabled):active{transform:scale(.99)}
+      .btn-send svg{width:20px;height:20px}
+
+      /* ---------- Done / summary ---------- */
+      #done{display:none}
+      #done.show{display:block}
+      .done-hero{
+        text-align:center;padding:30px 10px 8px;
+      }
+      .done-icon{
+        width:62px;height:62px;border-radius:50%;
+        background:var(--success-bg);color:var(--success);
+        display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
+      }
+      .done-icon svg{width:30px;height:30px}
+      .done-hero h2{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 8px}
+      .done-hero p{color:var(--ink-2);margin:0 auto;max-width:46ch;font-size:15.5px}
+      .summary{
+        background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:6px 16px;margin-top:20px;
+      }
+      .summary-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+      .summary-row:last-child{border-bottom:0}
+      .summary-row span{color:var(--ink-2)}
+      .summary-row strong{flex:none;font-weight:800}
+      .summary-row strong.sim{color:var(--success)}
+      .done-actions{display:grid;gap:10px;margin-top:18px}
+      .btn-primary,.btn-secondary{
+        min-height:54px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:800;
+        display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 16px;cursor:pointer;text-decoration:none;text-align:center;
+        -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+      }
+      .btn-primary{background:var(--navy);color:#fff;border:0}
+      @media (prefers-color-scheme: dark){ .btn-primary{background:var(--gold);color:#0f1a2e} }
+      .btn-secondary{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+      .copied-msg{display:none;text-align:center;font-size:13.5px;font-weight:700;color:var(--success);margin-top:4px}
+      .copied-msg.show{display:block}
+
+      footer{
+        margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+        text-align:center;color:var(--muted);font-size:13px;line-height:1.7;
+      }
+      footer .f-brand{font-family:"Marcellus",Georgia,serif;letter-spacing:.24em;font-size:15px;color:var(--ink)}
+      footer a{font-weight:700;text-decoration:none}
+      footer a:hover{text-decoration:underline}
+
+      @media (min-width:560px){
+        .intro h1{font-size:40px}
+        .q{padding:20px 20px 18px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .bar-fill,.choice{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="brandbar">
+      <div class="brandbar-inner">
+        <div class="brand-row">
+          <div>
+            <div class="wordmark">ALVORA<span>.</span></div>
+            <div class="brand-sub">Marketing &amp; Tecnologia</div>
+          </div>
+          <div class="brand-date">
+            <strong>2 de janeiro</strong>
+            Nossa reunião
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="goldline" aria-hidden="true"></div>
+
+    <main class="wrap">
+      <!-- ============ FORM VIEW ============ -->
+      <div id="formView">
+        <section class="intro">
+          <h1>Olá, Natália.</h1>
+          <p>Para preparar o seu projeto e mostrar tudo pronto na nossa reunião do dia <strong>2 de janeiro</strong>, precisamos conhecer um pouco do seu escritório hoje.</p>
+          <p>São só <strong>10 perguntas de Sim ou Não</strong>. Toque na resposta e pronto — leva menos de 1 minuto. No final, se quiser, você pode deixar um recadinho curto, mas é opcional.</p>
+          <div class="meta-row" aria-label="Informações rápidas">
+            <span class="pill"><i></i> 10 perguntas</span>
+            <span class="pill"><i></i> Sim ou Não</span>
+            <span class="pill"><i></i> Menos de 1 minuto</span>
+          </div>
+        </section>
+
+        <div class="progress-wrap" aria-live="polite">
+          <div class="progress-head">
+            <strong id="progressText">0 de 10 respondidas</strong>
+            <span id="progressHint">Toque em Sim ou Não em cada pergunta</span>
+          </div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressbar">
+            <div class="bar-fill" id="barFill"></div>
+          </div>
+        </div>
+
+        <form id="quiz" novalidate>
+          <h2 class="group-title">Seu atendimento hoje</h2>
+
+          <article class="q" data-q="1">
+            <div class="q-top"><span class="q-num">1</span><p class="q-text">Você recebe clientes e novos contatos pelo WhatsApp?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 1">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <article class="q" data-q="2">
+            <div class="q-top"><span class="q-num">2</span><p class="q-text">Já aconteceu de perder uma ligação ou mensagem por estar em reunião ou em atendimento?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 2">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <article class="q" data-q="3">
+            <div class="q-top"><span class="q-num">3</span><p class="q-text">Hoje alguém atende seus clientes fora do horário comercial — à noite ou no fim de semana?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 3">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <article class="q" data-q="4">
+            <div class="q-top"><span class="q-num">4</span><p class="q-text">Você tem uma pessoa dedicada só para atender telefone e WhatsApp?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 4">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <h2 class="group-title">Sua presença online</h2>
+
+          <article class="q" data-q="5">
+            <div class="q-top"><span class="q-num">5</span><p class="q-text">Seu escritório já tem um site próprio?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 5">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <article class="q" data-q="6">
+            <div class="q-top"><span class="q-num">6</span><p class="q-text">Seu escritório tem Instagram ativo, com postagens recentes?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 6">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <article class="q" data-q="7">
+            <div class="q-top"><span class="q-num">7</span><p class="q-text">Você quer captar novos clientes pela internet?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 7">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <h2 class="group-title">Sua organização</h2>
+
+          <article class="q" data-q="8">
+            <div class="q-top"><span class="q-num">8</span><p class="q-text">Você usa agendamento online — o cliente marca sozinho, pelo celular?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 8">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <article class="q" data-q="9">
+            <div class="q-top"><span class="q-num">9</span><p class="q-text">Você envia cobranças e boletos de forma online ou automatizada?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 9">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <article class="q" data-q="10">
+            <div class="q-top"><span class="q-num">10</span><p class="q-text">Uma recepcionista com inteligência artificial, atendendo 24 horas — atendendo, agendando e respondendo dúvidas — resolveria um problema real do seu escritório hoje?</p></div>
+            <div class="choices" role="group" aria-label="Pergunta 10">
+              <button type="button" class="choice" data-value="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sim</button>
+              <button type="button" class="choice" data-value="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não</button>
+            </div>
+          </article>
+
+          <div class="note-card">
+            <label for="note">Quer acrescentar algo? <span style="font-weight:600;color:var(--muted)">(opcional)</span></label>
+            <p>Se houver algo importante sobre o seu escritório, escreva aqui em uma frase.</p>
+            <textarea id="note" placeholder="Ex.: recebo muitos contatos à noite pelo WhatsApp…" autocomplete="off"></textarea>
+          </div>
+
+          <div class="how">
+            <strong>Como o envio funciona:</strong> ao tocar em <strong>Enviar respostas</strong>, suas respostas vão direto para a Alvora (<strong>contact@alvoradigital.ca</strong>) — é só esse toque, você não precisa fazer mais nada.
+          </div>
+        </form>
+
+        <footer>
+          <div class="f-brand">ALVORA</div>
+          <div>alvoradigital.ca &nbsp;•&nbsp; <a href="mailto:contact@alvoradigital.ca">contact@alvoradigital.ca</a><br />Preparado para a reunião de 2 de janeiro com Natália.</div>
+        </footer>
+      </div>
+
+      <!-- ============ DONE VIEW ============ -->
+      <div id="done" aria-live="polite">
+        <div class="done-hero">
+          <div class="done-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h2>Respostas enviadas. Obrigado, Natália!</h2>
+          <p>Recebemos suas respostas — elas já estão com a Alvora. Confira o resumo abaixo. Com isso, preparamos seu projeto para o dia 2 de janeiro.</p>
+        </div>
+        <div class="summary" id="summaryList"></div>
+        <footer>
+          <div class="f-brand">ALVORA</div>
+          <div>alvoradigital.ca &nbsp;•&nbsp; <a href="mailto:contact@alvoradigital.ca">contact@alvoradigital.ca</a><br />Obrigado pelas respostas, Natália. Nos vemos no dia 2 de janeiro.</div>
+        </footer>
+      </div>
+    </main>
+
+    <div class="submitbar" id="submitbar">
+      <div class="submitbar-inner">
+        <div class="send-error" id="sendError" role="alert">Não foi possível enviar agora. Verifique sua conexão e toque em <strong>Enviar respostas</strong> novamente — suas respostas continuam aqui, não se perderam.</div>
+        <div class="submit-status" id="submitStatus">Responda as 10 perguntas para enviar</div>
+        <button type="button" class="btn-send" id="sendBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          Enviar respostas
+        </button>
+      </div>
+    </div>
+
+    <script>
+      var QUESTIONS = [
+        "Recebe clientes e novos contatos pelo WhatsApp?",
+        "Já perdeu ligação ou mensagem por estar em reunião ou em atendimento?",
+        "Alguém atende fora do horário comercial (noite / fim de semana)?",
+        "Tem uma pessoa dedicada só para atender telefone e WhatsApp?",
+        "O escritório já tem um site próprio?",
+        "Tem Instagram ativo, com postagens recentes?",
+        "Quer captar novos clientes pela internet?",
+        "Usa agendamento online (cliente marca sozinho pelo celular)?",
+        "Envia cobranças e boletos de forma online ou automatizada?",
+        "Uma recepcionista com IA 24h resolveria um problema real hoje?"
+      ];
+      var TOTAL = QUESTIONS.length;
+      var answers = {}; // qNumber (1..10) -> "Sim" | "Não"
+
+      var progressText = document.getElementById('progressText');
+      var progressHint = document.getElementById('progressHint');
+      var barFill = document.getElementById('barFill');
+      var progressbar = document.getElementById('progressbar');
+      var sendBtn = document.getElementById('sendBtn');
+      var submitStatus = document.getElementById('submitStatus');
+      var submitbar = document.getElementById('submitbar');
+      var formView = document.getElementById('formView');
+      var doneView = document.getElementById('done');
+      var summaryList = document.getElementById('summaryList');
+      var sendError = document.getElementById('sendError');
+      var noteEl = document.getElementById('note');
+      var ENDPOINT = 'https://painel.condosuperintendenttoolkit.com/forms-api/questionario-natalia';
+      var sending = false;
+
+      function answeredCount(){ return Object.keys(answers).length; }
+
+      function refreshProgress(){
+        var n = answeredCount();
+        progressText.textContent = n + ' de ' + TOTAL + ' respondidas';
+        barFill.style.width = (n / TOTAL * 100) + '%';
+        progressbar.setAttribute('aria-valuenow', String(n));
+        if (n === TOTAL){
+          progressHint.textContent = 'Tudo respondido — é só enviar abaixo';
+          submitStatus.textContent = 'Tudo pronto! Toque abaixo para enviar.';
+          sendBtn.disabled = false;
+        } else {
+          progressHint.textContent = 'Faltam ' + (TOTAL - n) + (TOTAL - n === 1 ? ' pergunta' : ' perguntas');
+          submitStatus.textContent = 'Responda as ' + TOTAL + ' perguntas para enviar — faltam ' + (TOTAL - n);
+          sendBtn.disabled = true;
+        }
+      }
+
+      var choiceBtns = document.querySelectorAll('.choice');
+      for (var i = 0; i < choiceBtns.length; i++){
+        choiceBtns[i].addEventListener('click', function(){
+          var card = this.closest('.q');
+          var qNum = card.getAttribute('data-q');
+          var siblings = card.querySelectorAll('.choice');
+          for (var j = 0; j < siblings.length; j++){
+            siblings[j].classList.remove('selected');
+            siblings[j].setAttribute('aria-pressed','false');
+          }
+          this.classList.add('selected');
+          this.setAttribute('aria-pressed','true');
+          card.classList.add('answered');
+          answers[qNum] = this.getAttribute('data-value');
+          refreshProgress();
+          // Gentle advance: scroll next unanswered question into view (only if not last interaction near bottom)
+          if (answeredCount() < TOTAL){
+            var cards = document.querySelectorAll('.q');
+            for (var k = 0; k < cards.length; k++){
+              if (!cards[k].classList.contains('answered')){
+                // only auto-scroll if the next card is below the current viewport fold significantly
+                var rect = cards[k].getBoundingClientRect();
+                if (rect.top > window.innerHeight * 0.75){
+                  cards[k].scrollIntoView({behavior:'smooth', block:'center'});
+                }
+                break;
+              }
+            }
+          }
+        });
+      }
+
+      function showDone(){
+        // Build summary
+        var html = '';
+        for (var q = 1; q <= TOTAL; q++){
+          var v = answers[String(q)] || '—';
+          var cls = v === 'Sim' ? ' class="sim"' : '';
+          html += '<div class="summary-row"><span>' + q + '. ' + QUESTIONS[q-1] + '</span><strong' + cls + '>' + v + '</strong></div>';
+        }
+        var note = (noteEl.value || '').trim();
+        if (note){
+          html += '<div class="summary-row"><span>Observação</span><strong style="flex:1;text-align:right;font-weight:600">' + note.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</strong></div>';
+        }
+        summaryList.innerHTML = html;
+        formView.style.display = 'none';
+        submitbar.style.display = 'none';
+        doneView.classList.add('show');
+        window.scrollTo({top:0, behavior:'smooth'});
+      }
+
+      function sendFailed(){
+        sending = false;
+        sendBtn.disabled = false;
+        sendBtn.lastChild.textContent = ' Enviar respostas';
+        sendError.classList.add('show');
+        submitStatus.textContent = 'O envio não foi concluído. Suas respostas continuam aqui.';
+        sendError.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+
+      sendBtn.addEventListener('click', function(){
+        if (sending || answeredCount() !== TOTAL) return;
+        sending = true;
+        sendError.classList.remove('show');
+        sendBtn.disabled = true;
+        sendBtn.lastChild.textContent = ' Enviando…';
+        submitStatus.textContent = 'Enviando suas respostas para a Alvora…';
+        var payload = { answers: {}, note: (noteEl.value || '').trim() };
+        for (var q = 1; q <= TOTAL; q++){ payload.answers[String(q)] = answers[String(q)]; }
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function(resp){
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          return resp.json();
+        }).then(function(data){
+          if (!data || data.ok !== true) throw new Error('not confirmed');
+          showDone();
+        }).catch(function(){
+          sendFailed();
+        });
+      });
+
+      refreshProgress();
+    </script>
+  </body>
+</html>
