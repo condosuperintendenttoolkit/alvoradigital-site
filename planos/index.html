@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Alvora plans — the AI receptionist (US$79/month or US$499/year) and the Full Program (US$799/month). We are Alvora, a Canadian marketing and technology company." />
+    <link rel="icon" href="data:," />
+    <title>Plans · Alvora — Marketing and Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      :root{
+        --grafite:#1A1C1F;
+        --grafite-2:#22252a;
+        --ambar:#C99A3A;
+        --ambar-claro:#e3bc6b;
+        --bg:#f7f5f1;
+        --surface:#ffffff;
+        --surface-2:#efece6;
+        --ink:#1A1C1F;
+        --ink-soft:#454a52;
+        --ink-faint:#6d737d;
+        --line:#ddd8cd;
+        --on-dark:#f4f1ea;
+        --on-dark-soft:#c9cdd4;
+        --radius:14px;
+        --maxw:1180px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#141518;
+          --surface:#1d1f23;
+          --surface-2:#24262b;
+          --ink:#f2efe8;
+          --ink-soft:#c6cad1;
+          --ink-faint:#9aa0a9;
+          --line:#33363d;
+        }
+      }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"DM Sans", system-ui, sans-serif;
+        font-size:17px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3{ font-family:"Montserrat", sans-serif; line-height:1.12; margin:0; }
+      p{ margin:0; }
+      .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 22px; }
+      header.top{ background:var(--grafite); padding:22px 0; }
+      header.top .wrap{ display:flex; align-items:center; justify-content:space-between; gap:18px; }
+      header.top img{ display:block; width:210px; max-width:60%; height:auto; }
+      header.top a.home{ color:var(--on-dark-soft); text-decoration:none; font-size:.95rem; }
+      header.top a.home:hover{ color:var(--on-dark); }
+      .rule{ background:var(--ambar); height:3px; }
+      main{ padding:52px 0 30px; }
+      .kicker{ font-family:"Montserrat",sans-serif; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--ambar); margin-bottom:14px; }
+      h1{ font-size:2.5rem; font-weight:800; margin-bottom:16px; }
+      .lead{ font-size:1.15rem; color:var(--ink-soft); max-width:68ch; }
+      .cards{ display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:42px; }
+      @media (max-width:820px){ .cards{ grid-template-columns:1fr; } }
+      .card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:30px 30px 26px; display:flex; flex-direction:column; gap:14px;
+      }
+      .card h2{ font-size:1.45rem; font-weight:800; }
+      .card .price{ font-family:"Montserrat",sans-serif; font-size:1.6rem; font-weight:800; color:var(--ink); }
+      .card .price small{ font-size:1rem; font-weight:600; color:var(--ink-faint); }
+      .card p.body{ color:var(--ink-soft); }
+      .card ul{ margin:0; padding-left:1.15em; color:var(--ink-soft); }
+      .card ul li{ margin:4px 0; }
+      .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:9px;
+        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.95rem;
+        text-decoration:none; border-radius:999px; padding:13px 24px; cursor:pointer; border:1px solid transparent;
+        letter-spacing:.02em; transition:transform .2s ease, background .2s ease;
+        min-height:2.25rem;
+      }
+      .btn:hover{ transform:translateY(-2px); }
+      .btn:active{ transform:scale(.98); }
+      .btn-amber{ background:var(--ambar); color:#221a05; }
+      .btn-amber:hover{ background:var(--ambar-claro); }
+      .btn-grafite{ background:var(--grafite); color:#fff; }
+      @media (prefers-color-scheme: dark){ .btn-grafite{ background:var(--surface-2); color:var(--ink); border-color:var(--line); } }
+      .pay-fine{ font-size:.85rem; color:var(--ink-faint); }
+      .note{ margin-top:30px; font-size:.95rem; color:var(--ink-soft); max-width:78ch; }
+      footer{ margin-top:56px; background:var(--grafite); color:var(--on-dark-soft); padding:30px 0 36px; font-size:.92rem; }
+      footer a{ color:var(--on-dark); }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GPYEKX898H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GPYEKX898H');
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a href="/"><img src="../alvora-logo-principal-transparente-branco.png" alt="Alvora Digital" /></a>
+        <a class="home" href="/">← alvoradigital.ca</a>
+      </div>
+    </header>
+    <div class="rule"></div>
+    <main>
+      <div class="wrap">
+        <p class="kicker">Plans</p>
+        <h1>Choose how Alvora looks after your business.</h1>
+        <p class="lead">We are Alvora, a Canadian marketing and technology company. Two ways to start: the AI receptionist on its own, or the Full Program that brings your whole presence together.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h2>Alvora AI Receptionist</h2>
+            <p class="price">US$79 <small>/month</small> · US$499 <small>/year</small></p>
+            <p class="body">The Alvora AI Receptionist answers your business phone line around the clock, in the caller's language — without changing your number. When you cannot answer, calls are forwarded to the receptionist: she greets callers with your company's name, answers what she was trained to answer, takes messages and requests, and passes urgencies on to a person right away. In the morning, you receive the report of who called and what was handled, by e-mail or WhatsApp.</p>
+            <ul>
+              <li>Answers 24/7, in English, French, Spanish and Portuguese</li>
+              <li>Takes messages and requests, with name and contact recorded</li>
+              <li>Urgencies passed to you, or to whoever you name, immediately</li>
+              <li>A morning summary of every call</li>
+            </ul>
+            <p class="body">The annual plan covers a full year of the receptionist service.</p>
+            <div class="btns">
+              <a class="btn btn-amber" href="https://buy.stripe.com/dRm28jeF8dSi0SHcGH48002">Subscribe · US$79/month</a>
+              <a class="btn btn-grafite" href="https://buy.stripe.com/00w7sD7cGaG6bxl5ef48003">Subscribe · US$499/year</a>
+            </div>
+            <p class="pay-fine">Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.</p>
+          </article>
+
+          <article class="card">
+            <h2>Alvora Full Program</h2>
+            <p class="price">US$799 <small>/month</small></p>
+            <p class="body">The Full Program is Alvora's complete digital presence and growth program. It brings together, in one monthly program:</p>
+            <ul>
+              <li>Website built or rebuilt, and kept current</li>
+              <li>Google Business Profile completed and cared for</li>
+              <li>The Alvora AI receptionist answering your line around the clock</li>
+              <li>Monthly follow-through, with a simple report of what was done for you</li>
+            </ul>
+            <p class="body">An honest three-month minimum, then month to month, with no predatory lock-in. Your accounts are always yours: website, profiles and data stay in your name, from day one.</p>
+            <div class="btns">
+              <a class="btn btn-amber" href="https://buy.stripe.com/7sYdR140u01s1WL4ab48001">Buy the Full Program</a>
+            </div>
+            <p class="pay-fine">Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.</p>
+          </article>
+        </div>
+
+        <p class="note">Prices in US dollars, before taxes. Every proposal confirms the values in writing. Questions before you decide: write to <a href="mailto:contact@alvoradigital.ca">contact@alvoradigital.ca</a> — the receptionist can also be demonstrated in your own business, live, before any decision.</p>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        Alvora Digital · Marketing and Technology · Toronto, Canada · <a href="mailto:contact@alvoradigital.ca">contact@alvoradigital.ca</a> · <a href="https://www.alvoradigital.ca">www.alvoradigital.ca</a>
+      </div>
+    </footer>
+  </body>
+</html>
