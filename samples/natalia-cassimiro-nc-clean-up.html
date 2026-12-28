@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="NC Clean Up — professional residential and commercial cleaning in Toronto & the GTA. More than clean. Care, trust, and every detail in place. Now with a 24-hour receptionist, online booking and automated billing." />
-    <link rel="icon" href="data:," />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="NC Clean Up — professional residential and commercial cleaning in Toronto &amp; the GTA. More than clean. Care, trust, and every detail in place. Now with a 24-hour receptionist, online booking and automated billing." id="meta-description">
+    <link rel="icon" href="data:,">
     <title>NC Clean Up — More than clean. Care, trust, and every detail in place.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap" rel="stylesheet">
     <style>
       * { box-sizing: border-box; }
       :root{
@@ -72,6 +72,38 @@
       nav.menu a:hover{ color:var(--on-dark); }
       @media (max-width:900px){ nav.menu{ display:none; } }
       .rule{ background:var(--ambar); height:3px; }
+
+      /* ---------- language switcher ---------- */
+      .header-actions{ display:flex; align-items:center; justify-content:flex-end; gap:26px; min-width:0; }
+      .lang-switch{
+        display:flex; align-items:center; gap:4px; flex:none;
+        background:rgba(244,241,234,.07); border:1px solid rgba(244,241,234,.22);
+        border-radius:999px; padding:4px;
+      }
+      .lang-btn{
+        appearance:none; border:1px solid transparent; background:transparent; color:var(--on-dark-soft);
+        border-radius:999px; padding:8px 12px; cursor:pointer;
+        font-family:"Montserrat",sans-serif; font-size:.82rem; font-weight:700; line-height:1;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .lang-btn:hover{ color:var(--on-dark); border-color:rgba(244,241,234,.35); }
+      .lang-btn:focus-visible{ outline:2px solid var(--ambar); outline-offset:2px; }
+      .lang-btn[aria-pressed="true"]{ background:var(--ambar); border-color:var(--ambar); color:#1A1C1F; }
+      @media (max-width:1180px){
+        header.top .wrap{ align-items:flex-start; }
+        .header-actions{ flex-direction:column; align-items:flex-end; gap:10px; }
+        nav.menu{ gap:18px; }
+      }
+      @media (max-width:900px){
+        .header-actions{ flex-direction:row; align-items:center; }
+      }
+      @media (max-width:560px){
+        header.top .wrap{ gap:10px; }
+        .marca .nome{ font-size:1.05rem; }
+        .marca .sub{ font-size:.66rem; letter-spacing:.14em; }
+        .lang-switch{ padding:3px; gap:2px; }
+        .lang-btn{ padding:7px 8px; font-size:.74rem; }
+      }
 
       /* ---------- hero ---------- */
       .hero{ background:linear-gradient(160deg, var(--grafite) 0%, var(--grafite-2) 62%, var(--grafite-3) 100%); color:var(--on-dark); padding:84px 0 78px; }
@@ -220,18 +252,18 @@
       <div class="wrap">
         <a class="marca" href="#inicio">
           <span class="nome">NC <em>Clean Up</em></span>
-          <span class="sub">Cleaning Services — Toronto &amp; GTA</span>
+          <span class="sub" data-i18n="brandSub">Cleaning Services — Toronto &amp; GTA</span>
         </a>
-        <nav class="menu">
-          <a href="#servicos">Services</a>
-          <a href="#recepcionista">Receptionist 24h</a>
-          <a href="#agendamento">Book Online</a>
-          <a href="#cobrancas">Billing</a>
-          <a href="#contabilidade">Accounting</a>
-          <a href="#sobre">About</a>
-          <a href="#contato">Contact</a>
+        <div class="header-actions"><div class="lang-switch" role="group" aria-label="Language / Idioma / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false">Español</button><button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">Português</button></div><nav class="menu">
+          <a href="#servicos" data-i18n="navServices">Services</a>
+          <a href="#recepcionista" data-i18n="navReceptionist">Receptionist 24h</a>
+          <a href="#agendamento" data-i18n="navBook">Book Online</a>
+          <a href="#cobrancas" data-i18n="navBilling">Billing</a>
+          <a href="#contabilidade" data-i18n="navAccounting">Accounting</a>
+          <a href="#sobre" data-i18n="navAbout">About</a>
+          <a href="#contato" data-i18n="navContact">Contact</a>
         </nav>
-      </div>
+      </div></div>
     </header>
     <div class="rule"></div>
 
@@ -239,18 +271,18 @@
       <!-- INÍCIO -->
       <div class="hero" id="inicio">
         <div class="wrap">
-          <p class="kicker">NC Clean Up — Toronto &amp; GTA</p>
+          <p class="kicker" data-i18n="heroKicker">NC Clean Up — Toronto &amp; GTA</p>
           <h1>More than clean. <em>Care, trust, and every detail in place.</em></h1>
-          <p class="lead">Professional residential and commercial cleaning across Peel, Halton, York and Durham — regular and deep cleans, move-in and move-out, post-renovation and offices. And now, the NC Clean Up you already know, with a system working for you around the clock: answered instantly on WhatsApp, booked online by the client, and billed automatically. One house, two doors: the same system also welcomes Natália's accounting clients — same receptionist, same calendar, same care.</p>
+          <p class="lead" data-i18n="heroLead">Professional residential and commercial cleaning across Peel, Halton, York and Durham — regular and deep cleans, move-in and move-out, post-renovation and offices. And now, the NC Clean Up you already know, with a system working for you around the clock: answered instantly on WhatsApp, booked online by the client, and billed automatically. One house, two doors: the same system also welcomes Natália's accounting clients — same receptionist, same calendar, same care.</p>
           <div class="btns">
-            <a class="btn btn-verde" href="https://wa.me/14378486617" target="_blank" rel="noopener">Message us on WhatsApp</a>
-            <a class="btn btn-linha" href="#agendamento">Book a cleaning</a>
+            <a class="btn btn-verde" href="https://wa.me/14378486617" target="_blank" rel="noopener" data-i18n="heroWhatsapp">Message us on WhatsApp</a>
+            <a class="btn btn-linha" href="#agendamento" data-i18n="heroBook">Book a cleaning</a>
           </div>
           <div class="sinais">
-            <span>Fully insured</span>
-            <span>Weekly &amp; bi-weekly plans</span>
-            <span>2-hour minimum — all supplies included</span>
-            <span>Mon–Sat, 7am–7pm</span>
+            <span data-i18n="signalInsured">Fully insured</span>
+            <span data-i18n="signalPlans">Weekly &amp; bi-weekly plans</span>
+            <span data-i18n="signalMinimum">2-hour minimum — all supplies included</span>
+            <span data-i18n="signalHours">Mon–Sat, 7am–7pm</span>
           </div>
         </div>
       </div>
@@ -260,22 +292,22 @@
         <div class="wrap">
           <div class="grid">
             <div class="peca">
-              <span class="tag">New</span>
-              <h3>24-hour receptionist</h3>
-              <p>A client messages at night, or while the team is on a job? The receptionist answers, starts the quote, books the visit and leaves you the summary. No message waits, no client is lost.</p>
-              <a href="#recepcionista">See how it works →</a>
+              <span class="tag" data-i18n="newTag">New</span>
+              <h3 data-i18n="cardReceptionistTitle">24-hour receptionist</h3>
+              <p data-i18n="cardReceptionistText">A client messages at night, or while the team is on a job? The receptionist answers, starts the quote, books the visit and leaves you the summary. No message waits, no client is lost.</p>
+              <a href="#recepcionista" data-i18n="cardReceptionistLink">See how it works →</a>
             </div>
             <div class="peca">
-              <span class="tag">New</span>
-              <h3>Online booking</h3>
-              <p>The client books on their own phone — service, day and time — and gets an automatic reminder before the visit. No more back-and-forth to line up a date.</p>
-              <a href="#agendamento">Try the booking →</a>
+              <span class="tag" data-i18n="newTag">New</span>
+              <h3 data-i18n="cardBookingTitle">Online booking</h3>
+              <p data-i18n="cardBookingText">The client books on their own phone — service, day and time — and gets an automatic reminder before the visit. No more back-and-forth to line up a date.</p>
+              <a href="#agendamento" data-i18n="cardBookingLink">Try the booking →</a>
             </div>
             <div class="peca">
-              <span class="tag">New</span>
-              <h3>Automated billing</h3>
-              <p>Invoice sent, gentle reminder, online payment and automatic confirmation — on their own. You stop chasing payments; the system follows up for you.</p>
-              <a href="#cobrancas">See the step by step →</a>
+              <span class="tag" data-i18n="newTag">New</span>
+              <h3 data-i18n="cardBillingTitle">Automated billing</h3>
+              <p data-i18n="cardBillingText">Invoice sent, gentle reminder, online payment and automatic confirmation — on their own. You stop chasing payments; the system follows up for you.</p>
+              <a href="#cobrancas" data-i18n="cardBillingLink">See the step by step →</a>
             </div>
           </div>
         </div>
@@ -284,33 +316,33 @@
       <!-- SERVIÇOS -->
       <section class="servicos" id="servicos">
         <div class="wrap">
-          <p class="kicker">Services</p>
-          <h2>The cleaning your clients already trust</h2>
-          <p class="lead">The same services NC Clean Up delivers every week across Toronto &amp; the GTA — now booked and followed up by a system, not by hand.</p>
+          <p class="kicker" data-i18n="navServices">Services</p>
+          <h2 data-i18n="servicesTitle">The cleaning your clients already trust</h2>
+          <p class="lead" data-i18n="servicesLead">The same services NC Clean Up delivers every week across Toronto &amp; the GTA — now booked and followed up by a system, not by hand.</p>
           <div class="grid">
             <div class="serv">
-              <h3>Regular Clean</h3>
-              <p>Weekly or bi-weekly visits that keep the home in place: kitchen, bathrooms, floors, dusting and every detail your clients count on.</p>
+              <h3 data-i18n="serviceRegular">Regular Clean</h3>
+              <p data-i18n="serviceRegularText">Weekly or bi-weekly visits that keep the home in place: kitchen, bathrooms, floors, dusting and every detail your clients count on.</p>
             </div>
             <div class="serv">
-              <h3>Deep Clean</h3>
-              <p>The full reset: inside appliances, baseboards, grout, the corners regular cleaning never reaches. Ideal as a first visit.</p>
+              <h3 data-i18n="serviceDeep">Deep Clean</h3>
+              <p data-i18n="serviceDeepText">The full reset: inside appliances, baseboards, grout, the corners regular cleaning never reaches. Ideal as a first visit.</p>
             </div>
             <div class="serv">
-              <h3>Move In / Move Out</h3>
-              <p>Empty-home cleaning for moves and handovers — the standard realtors and landlords ask for, ready for the next key.</p>
+              <h3 data-i18n="serviceMove">Move In / Move Out</h3>
+              <p data-i18n="serviceMoveText">Empty-home cleaning for moves and handovers — the standard realtors and landlords ask for, ready for the next key.</p>
             </div>
             <div class="serv">
-              <h3>Post-Construction</h3>
-              <p>Dust, debris and residue after a renovation, removed safely so the space is truly finished — not just swept.</p>
+              <h3 data-i18n="servicePost">Post-Construction</h3>
+              <p data-i18n="servicePostText">Dust, debris and residue after a renovation, removed safely so the space is truly finished — not just swept.</p>
             </div>
             <div class="serv">
-              <h3>Commercial</h3>
-              <p>Offices and commercial spaces on a reliable schedule, with the same care standard as our homes.</p>
+              <h3 data-i18n="serviceCommercial">Commercial</h3>
+              <p data-i18n="serviceCommercialText">Offices and commercial spaces on a reliable schedule, with the same care standard as our homes.</p>
             </div>
             <div class="serv">
-              <h3>Simple rules, kept</h3>
-              <p>Two-hour minimum, our team brings all supplies and equipment, fully insured — Monday to Saturday, 7am to 7pm.</p>
+              <h3 data-i18n="serviceRules">Simple rules, kept</h3>
+              <p data-i18n="serviceRulesText">Two-hour minimum, our team brings all supplies and equipment, fully insured — Monday to Saturday, 7am to 7pm.</p>
             </div>
           </div>
         </div>
@@ -319,54 +351,54 @@
       <!-- RECEPCIONISTA IA 24H -->
       <section class="recep" id="recepcionista">
         <div class="wrap">
-          <p class="kicker">Piece nº 1 — one attendant, two doors</p>
-          <h2>One attendant who serves the whole house</h2>
-          <p class="lead">A single attendant for both fronts of the house. She introduces herself as the house's assistant and recognizes, from the first message, whether the client is writing about a cleaning or about accounting — a quote, a tax question, a payroll deadline. She answers on the spot, books into the one calendar, and routes each matter to the right place: cleaning visits to the operation, accounting items straight to Natália with a full summary, and anything urgent flagged to her immediately. At night, on weekends, while you are in a meeting or the team is mid-clean — nobody waits, and nothing is lost.</p>
+          <p class="kicker" data-i18n="recepKicker">Piece nº 1 — one attendant, two doors</p>
+          <h2 data-i18n="recepTitle">One attendant who serves the whole house</h2>
+          <p class="lead" data-i18n="recepLead">A single attendant for both fronts of the house. She introduces herself as the house's assistant and recognizes, from the first message, whether the client is writing about a cleaning or about accounting — a quote, a tax question, a payroll deadline. She answers on the spot, books into the one calendar, and routes each matter to the right place: cleaning visits to the operation, accounting items straight to Natália with a full summary, and anything urgent flagged to her immediately. At night, on weekends, while you are in a meeting or the team is mid-clean — nobody waits, and nothing is lost.</p>
           <div class="cols">
             <div>
               <div class="antes-depois">
                 <div class="ad antes">
-                  <p class="rotulo">Before</p>
-                  <p>A client writes at 9:47 pm asking for a quote. The reply comes hours later, when someone is free. <strong>By then, she has already booked another company</strong> — and you never knew she called.</p>
+                  <p class="rotulo" data-i18n="beforeLabel">Before</p>
+                  <p data-i18n="beforeText">A client writes at 9:47 pm asking for a quote. The reply comes hours later, when someone is free. <strong>By then, she has already booked another company</strong> — and you never knew she called.</p>
                 </div>
                 <div class="ad depois">
-                  <p class="rotulo">With the receptionist</p>
-                  <p>The receptionist answers in seconds, asks for photos of the home, gathers the details and books the visit. <strong>You wake up to a booked client and a full summary</strong> — not a lost one.</p>
+                  <p class="rotulo" data-i18n="withReceptionistLabel">With the receptionist</p>
+                  <p data-i18n="withReceptionistText">The receptionist answers in seconds, asks for photos of the home, gathers the details and books the visit. <strong>You wake up to a booked client and a full summary</strong> — not a lost one.</p>
                 </div>
               </div>
               <div class="antes-depois">
                 <div class="ad depois">
-                  <p class="rotulo">Your real funnel, automated</p>
-                  <p>Message → quote from photos → date lined up → cleaning day → follow-up. The five steps you run by hand today, <strong>running on their own</strong>, in your brand's voice.</p>
+                  <p class="rotulo" data-i18n="funnelLabel">Your real funnel, automated</p>
+                  <p data-i18n="funnelText">Message → quote from photos → date lined up → cleaning day → follow-up. The five steps you run by hand today, <strong>running on their own</strong>, in your brand's voice.</p>
                 </div>
                 <div class="ad depois">
-                  <p class="rotulo">Two doors, one attendant</p>
-                  <p>A cleaning client at 9 pm and an accounting client at tax time reach <strong>the same attendant</strong>. She recognizes which door each one means, answers, books and routes — the house speaks with one voice, day and night.</p>
+                  <p class="rotulo" data-i18n="twoDoorsLabel">Two doors, one attendant</p>
+                  <p data-i18n="twoDoorsText">A cleaning client at 9 pm and an accounting client at tax time reach <strong>the same attendant</strong>. She recognizes which door each one means, answers, books and routes — the house speaks with one voice, day and night.</p>
                 </div>
                 <div class="ad depois">
-                  <p class="rotulo">Everything on record</p>
-                  <p>Every conversation becomes a short summary: who wrote, which door it belongs to, what they need, what was booked. <strong>Nothing gets lost</strong> between one message and the next.</p>
+                  <p class="rotulo" data-i18n="recordLabel">Everything on record</p>
+                  <p data-i18n="recordText">Every conversation becomes a short summary: who wrote, which door it belongs to, what they need, what was booked. <strong>Nothing gets lost</strong> between one message and the next.</p>
                 </div>
               </div>
             </div>
             <div>
-              <div class="fone" aria-label="WhatsApp conversation demonstration">
+              <div class="fone" aria-label="WhatsApp conversation demonstration" data-i18n-aria-label="phoneAria">
                 <div class="tela">
                   <div class="cab">
                     <div class="avatar">NC</div>
                     <div class="quem">
                       <b>NC Clean Up</b>
-                      <span>online — replies instantly</span>
+                      <span data-i18n="phoneStatus">online — replies instantly</span>
                     </div>
                   </div>
                   <div class="chat" id="chat"></div>
                   <div class="rodape">
-                    <div class="falso-input">Message</div>
+                    <div class="falso-input" data-i18n="phoneInput">Message</div>
                   </div>
                 </div>
               </div>
-              <div class="replay"><button type="button" id="btn-replay">↻ Watch the conversation again</button></div>
-              <p class="nota-demo">Demonstration conversation: this is how your client is answered, at any hour — for a cleaning or for accounting, by the same attendant.</p>
+              <div class="replay"><button type="button" id="btn-replay" data-i18n="replay">↻ Watch the conversation again</button></div>
+              <p class="nota-demo" data-i18n="demoNote">Demonstration conversation: this is how your client is answered, at any hour — for a cleaning or for accounting, by the same attendant.</p>
             </div>
           </div>
         </div>
@@ -377,71 +409,71 @@
         <div class="wrap">
           <div class="cols">
             <div>
-              <p class="kicker">Piece nº 2 — online booking</p>
-              <h2>The client books alone, on their phone</h2>
-              <p class="lead">No message ping-pong, no “what times do you have?”. The client picks the service — a cleaning or an accounting appointment, both doors of the house in one calendar — the day and the time, and it lands on the schedule with an automatic reminder.</p>
+              <p class="kicker" data-i18n="bookingKicker">Piece nº 2 — online booking</p>
+              <h2 data-i18n="bookingTitle">The client books alone, on their phone</h2>
+              <p class="lead" data-i18n="bookingLead">No message ping-pong, no “what times do you have?”. The client picks the service — a cleaning or an accounting appointment, both doors of the house in one calendar — the day and the time, and it lands on the schedule with an automatic reminder.</p>
               <ul>
-                <li>Both doors in one booking: cleaning services and accounting appointments</li>
-                <li>Real days and hours: Monday to Saturday, 7am–7pm, 2-hour minimum for cleanings</li>
-                <li>Instant confirmation, with a reminder before the visit</li>
-                <li>Works at any hour — even while the house is closed</li>
+                <li data-i18n="bookingBullet1">Both doors in one booking: cleaning services and accounting appointments</li>
+                <li data-i18n="bookingBullet2">Real days and hours: Monday to Saturday, 7am–7pm, 2-hour minimum for cleanings</li>
+                <li data-i18n="bookingBullet3">Instant confirmation, with a reminder before the visit</li>
+                <li data-i18n="bookingBullet4">Works at any hour — even while the house is closed</li>
               </ul>
-              <span class="demo-tag">Demonstration: tap through and make a test booking</span>
+              <span class="demo-tag" data-i18n="bookingDemoTag">Demonstration: tap through and make a test booking</span>
             </div>
             <div class="fluxo" id="fluxo">
               <div class="etapa on" data-etapa="1">
-                <p class="passo-rotulo">Step 1 of 3 — The service</p>
-                <h3>What do you need?</h3>
+                <p class="passo-rotulo" data-i18n="step1Label">Step 1 of 3 — The service</p>
+                <h3 data-i18n="step1Title">What do you need?</h3>
                 <div class="opcoes" data-grupo="servico">
-                  <button type="button" class="opcao">Regular Clean</button>
-                  <button type="button" class="opcao">Deep Clean</button>
-                  <button type="button" class="opcao">Move In / Out</button>
-                  <button type="button" class="opcao">Post-Construction</button>
-                  <button type="button" class="opcao">Commercial</button>
-                  <button type="button" class="opcao">Accounting — Income Tax</button>
-                  <button type="button" class="opcao">Accounting — Corporation &amp; GST/HST</button>
-                  <button type="button" class="opcao">Accounting — WSIB &amp; Payroll</button>
+                  <button type="button" class="opcao" data-value="regular" data-i18n="optRegular">Regular Clean</button>
+                  <button type="button" class="opcao" data-value="deep" data-i18n="optDeep">Deep Clean</button>
+                  <button type="button" class="opcao" data-value="move" data-i18n="optMove">Move In / Out</button>
+                  <button type="button" class="opcao" data-value="post" data-i18n="optPost">Post-Construction</button>
+                  <button type="button" class="opcao" data-value="commercial" data-i18n="optCommercial">Commercial</button>
+                  <button type="button" class="opcao" data-value="tax" data-i18n="optTax">Accounting — Income Tax</button>
+                  <button type="button" class="opcao" data-value="corp" data-i18n="optCorp">Accounting — Corporation &amp; GST/HST</button>
+                  <button type="button" class="opcao" data-value="payroll" data-i18n="optPayroll">Accounting — WSIB &amp; Payroll</button>
                 </div>
                 <div class="acoes">
-                  <button type="button" class="btn-mini btn-escuro" data-ir="2" data-precisa="servico">Continue</button>
+                  <button type="button" class="btn-mini btn-escuro" data-ir="2" data-precisa="servico" data-i18n="continueBtn">Continue</button>
                 </div>
               </div>
               <div class="etapa" data-etapa="2">
-                <p class="passo-rotulo">Step 2 of 3 — Day and time</p>
-                <h3>Pick a day</h3>
+                <p class="passo-rotulo" data-i18n="step2Label">Step 2 of 3 — Day and time</p>
+                <h3 data-i18n="step2Title">Pick a day</h3>
                 <div class="opcoes" data-grupo="dia" id="dias"></div>
-                <h3 style="margin-top:22px;">Pick a start time</h3>
+                <h3 style="margin-top:22px;" data-i18n="step2TimeTitle">Pick a start time</h3>
                 <div class="opcoes" data-grupo="hora">
-                  <button type="button" class="opcao">7:00 AM</button>
-                  <button type="button" class="opcao">9:00 AM</button>
-                  <button type="button" class="opcao">11:00 AM</button>
-                  <button type="button" class="opcao">1:00 PM</button>
-                  <button type="button" class="opcao">3:00 PM</button>
-                  <button type="button" class="opcao">5:00 PM</button>
+                  <button type="button" class="opcao" data-value="07:00" data-time-option="true">7:00 AM</button>
+                  <button type="button" class="opcao" data-value="09:00" data-time-option="true">9:00 AM</button>
+                  <button type="button" class="opcao" data-value="11:00" data-time-option="true">11:00 AM</button>
+                  <button type="button" class="opcao" data-value="13:00" data-time-option="true">1:00 PM</button>
+                  <button type="button" class="opcao" data-value="15:00" data-time-option="true">3:00 PM</button>
+                  <button type="button" class="opcao" data-value="17:00" data-time-option="true">5:00 PM</button>
                 </div>
                 <div class="acoes">
-                  <button type="button" class="btn-mini claro" data-ir="1">Back</button>
-                  <button type="button" class="btn-mini btn-escuro" data-ir="3" data-precisa="dia,hora">Continue</button>
+                  <button type="button" class="btn-mini claro" data-ir="1" data-i18n="backBtn">Back</button>
+                  <button type="button" class="btn-mini btn-escuro" data-ir="3" data-precisa="dia,hora" data-i18n="continueBtn">Continue</button>
                 </div>
               </div>
               <div class="etapa" data-etapa="3">
-                <p class="passo-rotulo">Step 3 of 3 — Your details</p>
-                <h3>Just to confirm the visit</h3>
-                <label class="campo"><span>Your name</span><input type="text" id="ag-nome" autocomplete="name" placeholder="What should we call you?" /></label>
-                <label class="campo"><span>Your WhatsApp</span><input type="tel" id="ag-fone" autocomplete="tel" placeholder="(000) 000-0000" /></label>
+                <p class="passo-rotulo" data-i18n="step3Label">Step 3 of 3 — Your details</p>
+                <h3 data-i18n="step3Title">Just to confirm the visit</h3>
+                <label class="campo"><span data-i18n="yourName">Your name</span><input type="text" id="ag-nome" autocomplete="name" placeholder="What should we call you?" data-i18n-placeholder="namePlaceholder"></label>
+                <label class="campo"><span data-i18n="yourWhatsapp">Your WhatsApp</span><input type="tel" id="ag-fone" autocomplete="tel" placeholder="(000) 000-0000" data-i18n-placeholder="phonePlaceholder"></label>
                 <div class="acoes">
-                  <button type="button" class="btn-mini claro" data-ir="2">Back</button>
-                  <button type="button" class="btn-mini btn-escuro" id="ag-confirmar">Confirm booking</button>
+                  <button type="button" class="btn-mini claro" data-ir="2" data-i18n="backBtn">Back</button>
+                  <button type="button" class="btn-mini btn-escuro" id="ag-confirmar" data-i18n="confirmBooking">Confirm booking</button>
                 </div>
               </div>
               <div class="etapa" data-etapa="4">
                 <div class="confirmado">
                   <div class="selo">✓</div>
-                  <h3>Booked!</h3>
-                  <p>You will receive the confirmation and a reminder on your WhatsApp before your appointment.</p>
+                  <h3 data-i18n="bookedTitle">Booked!</h3>
+                  <p data-i18n="bookedText">You will receive the confirmation and a reminder on your WhatsApp before your appointment.</p>
                   <div class="resumo" id="ag-resumo"></div>
                   <div class="acoes" style="justify-content:center;">
-                    <button type="button" class="btn-mini claro" id="ag-refazer">Make another booking</button>
+                    <button type="button" class="btn-mini claro" id="ag-refazer" data-i18n="anotherBooking">Make another booking</button>
                   </div>
                 </div>
               </div>
@@ -453,35 +485,35 @@
       <!-- COBRANÇAS AUTOMATIZADAS -->
       <section class="cobrancas" id="cobrancas">
         <div class="wrap">
-          <p class="kicker">Piece nº 3 — automated billing</p>
-          <h2>Billing runs itself — you never chase a payment</h2>
-          <p class="lead">Invoice issued, gentle reminder sent, secure payment link delivered and payment confirmed: all automatic, all on record. The relationship with the client stays warm; the system does the following up — for cleanings and for the accounting door's monthly fees alike.</p>
+          <p class="kicker" data-i18n="billingKicker">Piece nº 3 — automated billing</p>
+          <h2 data-i18n="billingTitle">Billing runs itself — you never chase a payment</h2>
+          <p class="lead" data-i18n="billingLead">Invoice issued, gentle reminder sent, secure payment link delivered and payment confirmed: all automatic, all on record. The relationship with the client stays warm; the system does the following up — for cleanings and for the accounting door's monthly fees alike.</p>
           <div class="linha-tempo">
             <div class="etapa-c">
               <span class="num">1</span>
-              <h3>Invoice issued</h3>
-              <p>After each visit — or on the monthly plan date — the system prepares and sends the client's invoice with the right amount and due date.</p>
+              <h3 data-i18n="bill1Title">Invoice issued</h3>
+              <p data-i18n="bill1Text">After each visit — or on the monthly plan date — the system prepares and sends the client's invoice with the right amount and due date.</p>
             </div>
             <div class="etapa-c">
               <span class="num">2</span>
-              <h3>Gentle reminder</h3>
-              <p>Before the due date, the client gets a kind WhatsApp reminder — a tone of care, never of pressure.</p>
+              <h3 data-i18n="bill2Title">Gentle reminder</h3>
+              <p data-i18n="bill2Text">Before the due date, the client gets a kind WhatsApp reminder — a tone of care, never of pressure.</p>
             </div>
             <div class="etapa-c">
               <span class="num">3</span>
-              <h3>Pay online in seconds</h3>
-              <p>The reminder carries a secure payment link. The client pays on the spot, from the phone — no need to ask anyone for details.</p>
+              <h3 data-i18n="bill3Title">Pay online in seconds</h3>
+              <p data-i18n="bill3Text">The reminder carries a secure payment link. The client pays on the spot, from the phone — no need to ask anyone for details.</p>
             </div>
             <div class="etapa-c">
               <span class="num">4</span>
-              <h3>Automatic confirmation</h3>
-              <p>Paid — the system confirms, thanks the client and settles the invoice. You follow everything in one simple summary, whenever you want.</p>
+              <h3 data-i18n="bill4Title">Automatic confirmation</h3>
+              <p data-i18n="bill4Text">Paid — the system confirms, thanks the client and settles the invoice. You follow everything in one simple summary, whenever you want.</p>
             </div>
           </div>
           <div class="lembrete">
-            <p class="de">Reminder example — the client's WhatsApp</p>
-            <p>“Hi! This is NC Clean Up. Just a kind reminder that the invoice for this week's cleaning is due tomorrow — here is the secure link to pay in seconds. Any questions, just reply here. Thank you!”</p>
-            <p>Simple as that: kind, on time, and nobody on your team had to chase it personally.</p>
+            <p class="de" data-i18n="reminderLabel">Reminder example — the client's WhatsApp</p>
+            <p data-i18n="reminderQuote">“Hi! This is NC Clean Up. Just a kind reminder that the invoice for this week's cleaning is due tomorrow — here is the secure link to pay in seconds. Any questions, just reply here. Thank you!”</p>
+            <p data-i18n="reminderNote">Simple as that: kind, on time, and nobody on your team had to chase it personally.</p>
           </div>
         </div>
       </section>
@@ -489,26 +521,26 @@
       <!-- SEGUNDA PORTA — CONTABILIDADE -->
       <section class="segunda-porta" id="contabilidade">
         <div class="wrap">
-          <p class="kicker">The second door of the same house</p>
-          <h2>And when tax season comes: Natália, the accountant</h2>
-          <p class="lead">Not a separate business, not a separate system — the second door of this same house. Alongside NC Clean Up, Natália Cassimiro looks after the numbers of families and companies, and her accounting clients walk in through the very same front door: the same 24-hour receptionist answers them, the same online calendar books their appointments, and the same automated billing looks after their monthly fees. One house, two doors, one system.</p>
+          <p class="kicker" data-i18n="accountKicker">The second door of the same house</p>
+          <h2 data-i18n="accountTitle">And when tax season comes: Natália, the accountant</h2>
+          <p class="lead" data-i18n="accountLead">Not a separate business, not a separate system — the second door of this same house. Alongside NC Clean Up, Natália Cassimiro looks after the numbers of families and companies, and her accounting clients walk in through the very same front door: the same 24-hour receptionist answers them, the same online calendar books their appointments, and the same automated billing looks after their monthly fees. One house, two doors, one system.</p>
           <div class="grid">
             <div class="porta-item">
-              <h3>Income tax</h3>
-              <p>Personal income tax prepared with time and order — no last-minute rush when the season opens.</p>
+              <h3 data-i18n="taxTitle">Income tax</h3>
+              <p data-i18n="taxText">Personal income tax prepared with time and order — no last-minute rush when the season opens.</p>
             </div>
             <div class="porta-item">
-              <h3>Corporations &amp; GST/HST</h3>
-              <p>Opening and organizing your corporation, with GST/HST filings kept on track from the start.</p>
+              <h3 data-i18n="corpTitle">Corporations &amp; GST/HST</h3>
+              <p data-i18n="corpText">Opening and organizing your corporation, with GST/HST filings kept on track from the start.</p>
             </div>
             <div class="porta-item">
-              <h3>WSIB &amp; payroll</h3>
-              <p>WSIB and payroll looked after month by month, so your team and your company stay in good standing.</p>
+              <h3 data-i18n="wsibTitle">WSIB &amp; payroll</h3>
+              <p data-i18n="wsibText">WSIB and payroll looked after month by month, so your team and your company stay in good standing.</p>
             </div>
           </div>
           <div class="btns" style="margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;">
-            <a class="btn btn-escuro" href="#agendamento">Book an accounting appointment</a>
-            <a class="btn btn-verde" href="https://wa.me/14378486617" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a class="btn btn-escuro" href="#agendamento" data-i18n="accountBook">Book an accounting appointment</a>
+            <a class="btn btn-verde" href="https://wa.me/14378486617" target="_blank" rel="noopener" data-i18n="accountAsk">Ask on WhatsApp</a>
           </div>
         </div>
       </section>
@@ -518,19 +550,19 @@
         <div class="wrap">
           <div class="cols">
             <div>
-              <p class="kicker">About</p>
-              <h2>The company she built — with the system it deserves</h2>
-              <p><strong>NC Clean Up</strong> was built by <strong>Natália Cassimiro dos Santos</strong> and her partner, and today a team of <strong>16 cleaners</strong> serves homes and businesses across Toronto &amp; the GTA — Peel, Halton, York and Durham.</p>
-              <p>The demand was always there: an active Instagram, seasonal campaigns, clients who come back and send their friends. What was missing was never the work — it was the system behind the work, so no message, booking or payment depends on one person being free.</p>
-              <p>This is that system, in her own house and under her own brand: <strong>the NC Clean Up she already built, with the operation it was missing</strong> — and the accounting door she keeps, welcomed by the same system. One house, two doors.</p>
+              <p class="kicker" data-i18n="navAbout">About</p>
+              <h2 data-i18n="aboutTitle">The company she built — with the system it deserves</h2>
+              <p data-i18n="aboutP1"><strong>NC Clean Up</strong> was built by <strong>Natália Cassimiro dos Santos</strong> and her partner, and today a team of <strong>16 cleaners</strong> serves homes and businesses across Toronto &amp; the GTA — Peel, Halton, York and Durham.</p>
+              <p data-i18n="aboutP2">The demand was always there: an active Instagram, seasonal campaigns, clients who come back and send their friends. What was missing was never the work — it was the system behind the work, so no message, booking or payment depends on one person being free.</p>
+              <p data-i18n="aboutP3">This is that system, in her own house and under her own brand: <strong>the NC Clean Up she already built, with the operation it was missing</strong> — and the accounting door she keeps, welcomed by the same system. One house, two doors.</p>
               <div class="btns" style="margin-top:26px; display:flex; gap:12px; flex-wrap:wrap;">
-                <a class="btn btn-ambar" href="#agendamento">Book your first cleaning</a>
+                <a class="btn btn-ambar" href="#agendamento" data-i18n="aboutBook">Book your first cleaning</a>
               </div>
             </div>
             <div class="cartao">
               <div class="inicial">NC</div>
               <h3>Natália Cassimiro dos Santos</h3>
-              <p class="cargo">Founder, NC Clean Up</p>
+              <p class="cargo" data-i18n="founderRole">Founder, NC Clean Up</p>
               <p>“More than clean. Care, trust, and every detail in place.”</p>
             </div>
           </div>
@@ -542,22 +574,22 @@
         <div class="wrap">
           <div class="cols">
             <div>
-              <p class="kicker">Contact</p>
-              <h2>Let's talk?</h2>
-              <p class="lead">Message us on WhatsApp and be answered instantly by the NC Clean Up receptionist — or book your cleaning online, at the best time for you.</p>
+              <p class="kicker" data-i18n="navContact">Contact</p>
+              <h2 data-i18n="contactTitle">Let's talk?</h2>
+              <p class="lead" data-i18n="contactLead">Message us on WhatsApp and be answered instantly by the NC Clean Up receptionist — or book your cleaning online, at the best time for you.</p>
               <div class="btns" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:28px;">
                 <a class="btn btn-verde" href="https://wa.me/14378486617" target="_blank" rel="noopener">WhatsApp +1 (437) 848-6617</a>
-                <a class="btn btn-linha" href="#agendamento">Book online</a>
+                <a class="btn btn-linha" href="#agendamento" data-i18n="contactBook">Book online</a>
               </div>
-              <p style="margin-top:26px; color:var(--on-dark-soft); font-size:.95rem;">Receptionist: 24 hours, every day.<br />Cleanings: Monday to Saturday, 7am–7pm.<br />Email: nccleanupca@gmail.com</p>
+              <p style="margin-top:26px; color:var(--on-dark-soft); font-size:.95rem;" data-i18n="contactInfo">Receptionist: 24 hours, every day.<br>Cleanings: Monday to Saturday, 7am–7pm.<br>Email: nccleanupca@gmail.com</p>
             </div>
             <div>
               <form id="form-contato" novalidate>
-                <label><span>Your name</span><input type="text" id="ct-nome" autocomplete="name" placeholder="What should we call you?" /></label>
-                <label><span>Your WhatsApp</span><input type="tel" id="ct-fone" autocomplete="tel" placeholder="(000) 000-0000" /></label>
-                <label><span>How can we help?</span><textarea id="ct-msg" rows="4" placeholder="Tell us in a few words what you need"></textarea></label>
-                <button type="submit" class="btn btn-ambar">Send message</button>
-                <div class="ok" id="ct-ok">Message received! The receptionist has registered your contact and NC Clean Up will reply on your WhatsApp. Thank you!</div>
+                <label><span data-i18n="yourName">Your name</span><input type="text" id="ct-nome" autocomplete="name" placeholder="What should we call you?" data-i18n-placeholder="namePlaceholder"></label>
+                <label><span data-i18n="yourWhatsapp">Your WhatsApp</span><input type="tel" id="ct-fone" autocomplete="tel" placeholder="(000) 000-0000" data-i18n-placeholder="phonePlaceholder"></label>
+                <label><span data-i18n="helpLabel">How can we help?</span><textarea id="ct-msg" rows="4" placeholder="Tell us in a few words what you need" data-i18n-placeholder="messagePlaceholder"></textarea></label>
+                <button type="submit" class="btn btn-ambar" data-i18n="sendMessage">Send message</button>
+                <div class="ok" id="ct-ok" data-i18n="contactSuccessDefault">Message received! The receptionist has registered your contact and NC Clean Up will reply on your WhatsApp. Thank you!</div>
               </form>
             </div>
           </div>
@@ -568,151 +600,632 @@
     <footer>
       <div class="wrap">
         <span class="fmarca">NC Clean Up</span>
-        <span>Sample website prepared by Alvora — alvoradigital.ca</span>
+        <span data-i18n="footerSample">Sample website prepared by Alvora — alvoradigital.ca</span>
       </div>
     </footer>
 
     <script>
-      /* ===== Simulated receptionist conversation (WhatsApp) ===== */
-      var conversa = [
-        { de: "dela", texto: "Hi! Do you have any availability this week? I need a deep clean for a 3-bedroom house before we move in.", hora: "9:47 PM" },
-        { de: "ia", texto: "Hi, good evening! I'm the NC Clean Up assistant — I can help right away. For a move-in deep clean, could you send me a few photos of the home? That way we prepare your quote from the photos, just like always.", hora: "9:47 PM" },
-        { de: "dela", texto: "Of course — sending the photos now. We're in Mississauga.", hora: "9:49 PM" },
-        { de: "ia", texto: "Got them, thank you! We serve Mississauga (Peel). I have Thursday at 9:00 AM or Friday at 1:00 PM for the visit — the deep clean takes a minimum of 2 hours, and our team brings all supplies. Which works better for you?", hora: "9:49 PM" },
-        { de: "dela", texto: "Thursday at 9 works!", hora: "9:50 PM" },
-        { de: "ia", texto: "Booked: Thursday, 9:00 AM, move-in deep clean in Mississauga. I'll send you a reminder before the visit, and Natália already has the full summary with your photos. Anything else?", hora: "9:50 PM" },
-        { de: "dela", texto: "That's all — I can't believe you answered at this hour!", hora: "9:51 PM" },
-        { de: "ia", texto: "That's what we're here for — you are answered at any hour. See you Thursday!", hora: "9:51 PM" },
-        { de: "dela", texto: "Oh, one more thing — my husband asked if Natália also does income tax?", hora: "9:52 PM" },
-        { de: "ia", texto: "She does! I recognized it from your message — that's the accounting door of this same house, and I take care of both. Natália looks after personal income tax, corporations, GST/HST, WSIB and payroll. I can book his first appointment with her right here — would Saturday at 10:00 AM work?", hora: "9:52 PM" },
-        { de: "dela", texto: "Perfect, book it please!", hora: "9:53 PM" },
-        { de: "ia", texto: "Done: Saturday, 10:00 AM, income tax appointment with Natália — and the summary is already routed to her. One attendant, two doors, all in one conversation.", hora: "9:53 PM" }
-      ];
-      var chatEl = document.getElementById("chat");
-      var timers = [];
-      function limparTimers(){ timers.forEach(clearTimeout); timers = []; }
-      function tocarConversa(){
-        limparTimers();
-        chatEl.innerHTML = "";
-        var digitando = document.createElement("div");
-        digitando.className = "digitando";
-        digitando.textContent = "typing…";
-        var atraso = 500;
-        conversa.forEach(function(m){
-          timers.push(setTimeout(function(){
-            if (m.de === "ia") {
-              chatEl.appendChild(digitando);
-              digitando.classList.add("on");
-              chatEl.scrollTop = chatEl.scrollHeight;
-            }
-          }, atraso));
-          atraso += (m.de === "ia" ? 950 : 650);
-          timers.push(setTimeout(function(){
-            digitando.classList.remove("on");
-            if (digitando.parentNode) digitando.parentNode.removeChild(digitando);
-            var bolha = document.createElement("div");
-            bolha.className = "msg " + m.de;
-            bolha.innerHTML = m.texto + '<span class="hora">' + m.hora + (m.de === "ia" ? " ✓✓" : "") + "</span>";
-            chatEl.appendChild(bolha);
-            requestAnimationFrame(function(){ bolha.classList.add("vis"); });
-            chatEl.scrollTop = chatEl.scrollHeight;
-          }, atraso));
-          atraso += 1150;
-        });
-      }
-      document.getElementById("btn-replay").addEventListener("click", tocarConversa);
-      var jaTocou = false;
-      if ("IntersectionObserver" in window) {
-        var obs = new IntersectionObserver(function(entradas){
-          entradas.forEach(function(e){
-            if (e.isIntersecting && !jaTocou) { jaTocou = true; tocarConversa(); obs.disconnect(); }
-          });
-        }, { threshold: 0.35 });
-        obs.observe(document.getElementById("recepcionista"));
-      } else { tocarConversa(); }
+(function () {
+  "use strict";
 
-      /* ===== Online booking (demonstration) ===== */
-      var escolha = { servico: "", dia: "", hora: "" };
-      document.querySelectorAll("[data-grupo]").forEach(function(grupo){
-        grupo.addEventListener("click", function(ev){
-          var botao = ev.target.closest(".opcao");
-          if (!botao) return;
-          grupo.querySelectorAll(".opcao").forEach(function(o){ o.classList.remove("sel"); });
-          botao.classList.add("sel");
-          escolha[grupo.getAttribute("data-grupo")] = botao.textContent.trim();
-        });
-      });
-      var diasEl = document.getElementById("dias");
-      (function(){
-        var nomes = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-        var meses = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-        var hoje = new Date(); var feitos = 0; var d = new Date(hoje);
-        while (feitos < 5) {
-          d.setDate(d.getDate() + 1);
-          if (d.getDay() === 0) continue;
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "opcao";
-          b.textContent = nomes[d.getDay()] + ", " + meses[d.getMonth()] + " " + d.getDate();
-          diasEl.appendChild(b);
-          feitos++;
+  var dynamicEnglish = {
+    typing: "typing…",
+    pickOption: "Pick an option above to continue",
+    fillDetails: "Fill in your name and WhatsApp to confirm",
+    contactFill: "So the receptionist can register your contact, please fill in your name and your WhatsApp.",
+    contactSuccess: "Message received, {name}! The receptionist has registered your contact and NC Clean Up will reply on your WhatsApp. Thank you!",
+    summaryIntro: ", your booking is confirmed:",
+    summaryService: "Service",
+    summaryWhen: "When",
+    summaryAt: "at",
+    summaryReminder: "Confirmation and reminder: on your WhatsApp"
+  };
+
+  var metaDescriptions = {
+    en: "NC Clean Up — professional residential and commercial cleaning in Toronto & the GTA. More than clean. Care, trust, and every detail in place. Now with a 24-hour receptionist, online booking and automated billing.",
+    es: "NC Clean Up — limpieza profesional residencial y comercial en Toronto y el GTA. More than clean. Care, trust, and every detail in place. Ahora con recepcionista 24 horas, reservas en línea y facturación automática.",
+    pt: "NC Clean Up — limpeza profissional residencial e comercial em Toronto e no GTA. More than clean. Care, trust, and every detail in place. Agora com recepcionista 24 horas, agendamento online e cobrança automática."
+  };
+
+  var translations = {
+    es: {
+      brandSub: "Servicios de limpieza — Toronto y GTA",
+      navServices: "Servicios",
+      navReceptionist: "Recepcionista 24 h",
+      navBook: "Reservar en línea",
+      navBilling: "Facturación",
+      navAccounting: "Contabilidad",
+      navAbout: "Nosotros",
+      navContact: "Contacto",
+      heroLead: "Limpieza profesional residencial y comercial en Peel, Halton, York y Durham: limpiezas regulares y profundas, de entrada y salida en mudanzas, posteriores a remodelaciones y de oficinas. Y ahora, la NC Clean Up que ya conoces, con un sistema que trabaja para ti las 24 horas: respuesta inmediata por WhatsApp, reservas en línea hechas por el cliente y facturación automática. Una casa, dos puertas: el mismo sistema también recibe a los clientes de contabilidad de Natália, con la misma recepcionista, el mismo calendario y el mismo cuidado.",
+      heroWhatsapp: "Escríbenos por WhatsApp",
+      heroBook: "Reservar una limpieza",
+      signalInsured: "Totalmente asegurada",
+      signalPlans: "Planes semanales y quincenales",
+      signalMinimum: "Mínimo de 2 horas — todos los productos incluidos",
+      signalHours: "Lun–sáb, 7:00–19:00",
+      newTag: "Nuevo",
+      cardReceptionistTitle: "Recepcionista 24 horas",
+      cardReceptionistText: "¿Un cliente escribe de noche o mientras el equipo está trabajando? La recepcionista responde, comienza la cotización, reserva la visita y te deja el resumen. Ningún mensaje espera y ningún cliente se pierde.",
+      cardReceptionistLink: "Ver cómo funciona →",
+      cardBookingTitle: "Reservas en línea",
+      cardBookingText: "El cliente reserva desde su teléfono (servicio, día y hora) y recibe un recordatorio automático antes de la visita. Se acabaron los mensajes de ida y vuelta para acordar una fecha.",
+      cardBookingLink: "Probar la reserva →",
+      cardBillingTitle: "Facturación automática",
+      cardBillingText: "Factura enviada, recordatorio amable, pago en línea y confirmación automática, todo por sí solo. Tú dejas de perseguir pagos; el sistema hace el seguimiento por ti.",
+      cardBillingLink: "Ver el paso a paso →",
+      servicesTitle: "La limpieza en la que tus clientes ya confían",
+      servicesLead: "Los mismos servicios que NC Clean Up presta cada semana en Toronto y el GTA, ahora reservados y acompañados por un sistema, no a mano.",
+      serviceRegular: "Limpieza regular",
+      serviceRegularText: "Visitas semanales o quincenales que mantienen la casa en orden: cocina, baños, pisos, polvo y cada detalle con el que cuentan tus clientes.",
+      serviceDeep: "Limpieza profunda",
+      serviceDeepText: "La puesta a punto completa: interior de electrodomésticos, zócalos, juntas y los rincones a los que no llega la limpieza regular. Ideal como primera visita.",
+      serviceMove: "Entrada y salida de mudanza",
+      serviceMoveText: "Limpieza de casas vacías para mudanzas y entregas de llaves: el estándar que piden agentes inmobiliarios y propietarios, listo para la siguiente llave.",
+      servicePost: "Posconstrucción",
+      servicePostText: "Polvo, escombros y residuos después de una remodelación, retirados de forma segura para que el espacio quede realmente terminado, no solo barrido.",
+      serviceCommercial: "Comercial",
+      serviceCommercialText: "Oficinas y espacios comerciales con un horario confiable y el mismo estándar de cuidado que en nuestras casas.",
+      serviceRules: "Reglas simples, cumplidas",
+      serviceRulesText: "Mínimo de dos horas, nuestro equipo lleva todos los productos y equipos, cobertura total de seguro: de lunes a sábado, de 7:00 a 19:00.",
+      recepKicker: "Pieza n.º 1 — una asistente, dos puertas",
+      recepTitle: "Una asistente que atiende toda la casa",
+      recepLead: "Una sola asistente para las dos frentes de la casa. Se presenta como la asistente de la casa y reconoce, desde el primer mensaje, si el cliente escribe por una limpieza o por contabilidad: una cotización, una pregunta de impuestos, una fecha límite de nómina. Responde al instante, reserva en el único calendario y envía cada asunto al lugar correcto: las visitas de limpieza a la operación, los temas de contabilidad directamente a Natália con un resumen completo y cualquier urgencia marcada para ella de inmediato. De noche, los fines de semana, mientras estás en una reunión o el equipo está en una limpieza, nadie espera y nada se pierde.",
+      beforeLabel: "Antes",
+      beforeText: "Una clienta escribe a las 21:47 para pedir una cotización. La respuesta llega horas después, cuando alguien queda libre. <strong>Para entonces, ya reservó con otra empresa</strong> — y tú nunca supiste que llamó.",
+      withReceptionistLabel: "Con la recepcionista",
+      withReceptionistText: "La recepcionista responde en segundos, pide fotos de la casa, reúne los datos y reserva la visita. <strong>Amaneces con una clienta reservada y un resumen completo</strong>, no con una clienta perdida.",
+      funnelLabel: "Tu proceso real, automatizado",
+      funnelText: "Mensaje → cotización a partir de fotos → fecha acordada → día de limpieza → seguimiento. Los cinco pasos que hoy haces a mano, <strong>funcionando solos</strong>, con la voz de tu marca.",
+      twoDoorsLabel: "Dos puertas, una asistente",
+      twoDoorsText: "Una clienta de limpieza a las 21:00 y un cliente de contabilidad en temporada de impuestos llegan a <strong>la misma asistente</strong>. Ella reconoce qué puerta busca cada uno, responde, reserva y deriva: la casa habla con una sola voz, de día y de noche.",
+      recordLabel: "Todo queda registrado",
+      recordText: "Cada conversación se convierte en un resumen breve: quién escribió, a qué puerta pertenece, qué necesita y qué se reservó. <strong>Nada se pierde</strong> entre un mensaje y otro.",
+      phoneStatus: "en línea — responde al instante",
+      phoneInput: "Mensaje",
+      phoneAria: "Demostración de conversación de WhatsApp",
+      replay: "↻ Ver la conversación otra vez",
+      demoNote: "Conversación de demostración: así se atiende a tu cliente, a cualquier hora, por una limpieza o por contabilidad, con la misma asistente.",
+      bookingKicker: "Pieza n.º 2 — reservas en línea",
+      bookingTitle: "El cliente reserva solo, desde su teléfono",
+      bookingLead: "Sin idas y vueltas por mensajes, sin preguntar “¿qué horarios tienes?”. El cliente elige el servicio (una limpieza o una cita de contabilidad, las dos puertas de la casa en un solo calendario), el día y la hora, y todo queda en la agenda con un recordatorio automático.",
+      bookingBullet1: "Las dos puertas en una sola reserva: servicios de limpieza y citas de contabilidad",
+      bookingBullet2: "Días y horarios reales: de lunes a sábado, de 7:00 a 19:00; mínimo de 2 horas para las limpiezas",
+      bookingBullet3: "Confirmación inmediata, con un recordatorio antes de la visita",
+      bookingBullet4: "Funciona a cualquier hora, incluso cuando la casa está cerrada",
+      bookingDemoTag: "Demostración: sigue los pasos y haz una reserva de prueba",
+      step1Label: "Paso 1 de 3 — El servicio",
+      step1Title: "¿Qué necesitas?",
+      optRegular: "Limpieza regular",
+      optDeep: "Limpieza profunda",
+      optMove: "Mudanza — entrada / salida",
+      optPost: "Posconstrucción",
+      optCommercial: "Comercial",
+      optTax: "Contabilidad — Impuestos sobre la renta",
+      optCorp: "Contabilidad — Corporaciones y GST/HST",
+      optPayroll: "Contabilidad — WSIB y nómina",
+      continueBtn: "Continuar",
+      step2Label: "Paso 2 de 3 — Día y hora",
+      step2Title: "Elige un día",
+      step2TimeTitle: "Elige una hora de inicio",
+      backBtn: "Atrás",
+      step3Label: "Paso 3 de 3 — Tus datos",
+      step3Title: "Solo para confirmar la visita",
+      yourName: "Tu nombre",
+      yourWhatsapp: "Tu WhatsApp",
+      namePlaceholder: "¿Cómo debemos llamarte?",
+      phonePlaceholder: "(000) 000-0000",
+      confirmBooking: "Confirmar reserva",
+      bookedTitle: "¡Reservado!",
+      bookedText: "Recibirás la confirmación y un recordatorio en tu WhatsApp antes de tu cita.",
+      anotherBooking: "Hacer otra reserva",
+      billingKicker: "Pieza n.º 3 — facturación automática",
+      billingTitle: "La facturación funciona sola: nunca persigues un pago",
+      billingLead: "Factura emitida, recordatorio amable enviado, enlace seguro de pago entregado y pago confirmado: todo automático, todo registrado. La relación con el cliente se mantiene cálida; el sistema hace el seguimiento, tanto para las limpiezas como para las cuotas mensuales de la puerta de contabilidad.",
+      bill1Title: "Factura emitida",
+      bill1Text: "Después de cada visita (o en la fecha del plan mensual), el sistema prepara y envía la factura del cliente con el importe y la fecha de vencimiento correctos.",
+      bill2Title: "Recordatorio amable",
+      bill2Text: "Antes del vencimiento, el cliente recibe un recordatorio amable por WhatsApp, con un tono de cuidado, nunca de presión.",
+      bill3Title: "Paga en línea en segundos",
+      bill3Text: "El recordatorio incluye un enlace seguro de pago. El cliente paga al momento, desde el teléfono, sin tener que pedirle los datos a nadie.",
+      bill4Title: "Confirmación automática",
+      bill4Text: "Pagado: el sistema confirma, agradece al cliente y salda la factura. Tú sigues todo en un resumen simple, cuando quieras.",
+      reminderLabel: "Ejemplo de recordatorio — el WhatsApp del cliente",
+      reminderQuote: "“¡Hola! Soy NC Clean Up. Solo un recordatorio amable de que la factura de la limpieza de esta semana vence mañana. Aquí está el enlace seguro para pagar en segundos. Si tienes alguna pregunta, responde por aquí. ¡Gracias!”",
+      reminderNote: "Así de simple: amable, a tiempo, y nadie de tu equipo tuvo que perseguirlo personalmente.",
+      accountKicker: "La segunda puerta de la misma casa",
+      accountTitle: "Y cuando llega la temporada de impuestos: Natália, la contadora",
+      accountLead: "No es un negocio aparte ni un sistema aparte: es la segunda puerta de esta misma casa. Junto a NC Clean Up, Natália Cassimiro cuida de los números de familias y empresas, y sus clientes de contabilidad entran por la misma puerta principal: la misma recepcionista 24 horas los atiende, el mismo calendario en línea reserva sus citas y la misma facturación automática cuida de sus cuotas mensuales. Una casa, dos puertas, un sistema.",
+      taxTitle: "Impuestos sobre la renta",
+      taxText: "Impuestos personales preparados con tiempo y orden, sin prisas de última hora cuando abre la temporada.",
+      corpTitle: "Corporaciones y GST/HST",
+      corpText: "Apertura y organización de tu corporación, con las declaraciones de GST/HST al día desde el principio.",
+      wsibTitle: "WSIB y nómina",
+      wsibText: "WSIB y nómina atendidos mes a mes, para que tu equipo y tu empresa se mantengan en regla.",
+      accountBook: "Reservar una cita de contabilidad",
+      accountAsk: "Preguntar por WhatsApp",
+      aboutTitle: "La empresa que ella construyó, con el sistema que merece",
+      aboutP1: "<strong>NC Clean Up</strong> fue construida por <strong>Natália Cassimiro dos Santos</strong> y su socia, y hoy un equipo de <strong>16 profesionales de limpieza</strong> atiende casas y empresas en todo Toronto y el GTA: Peel, Halton, York y Durham.",
+      aboutP2: "La demanda siempre estuvo ahí: un Instagram activo, campañas de temporada, clientes que vuelven y envían a sus amigos. Lo que faltaba nunca fue el trabajo, sino el sistema detrás del trabajo, para que ningún mensaje, reserva o pago dependa de que una persona esté libre.",
+      aboutP3: "Este es ese sistema, en su propia casa y bajo su propia marca: <strong>la NC Clean Up que ya construyó, con la operación que le faltaba</strong>, y la puerta de contabilidad que mantiene, recibida por el mismo sistema. Una casa, dos puertas.",
+      aboutBook: "Reserva tu primera limpieza",
+      founderRole: "Fundadora, NC Clean Up",
+      contactTitle: "¿Hablamos?",
+      contactLead: "Escríbenos por WhatsApp y recibe respuesta inmediata de la recepcionista de NC Clean Up, o reserva tu limpieza en línea en el mejor horario para ti.",
+      contactBook: "Reservar en línea",
+      contactInfo: "Recepcionista: 24 horas, todos los días.<br> Limpiezas: de lunes a sábado, de 7:00 a 19:00.<br> Correo electrónico: nccleanupca@gmail.com",
+      helpLabel: "¿Cómo podemos ayudarte?",
+      messagePlaceholder: "Cuéntanos en pocas palabras qué necesitas",
+      sendMessage: "Enviar mensaje",
+      contactSuccessDefault: "¡Mensaje recibido! La recepcionista registró tu contacto y NC Clean Up te responderá en tu WhatsApp. ¡Gracias!",
+      footerSample: "Sitio web de muestra preparado por Alvora — alvoradigital.ca",
+      typing: "escribiendo…",
+      pickOption: "Elige una opción arriba para continuar",
+      fillDetails: "Completa tu nombre y tu WhatsApp para confirmar",
+      contactFill: "Para que la recepcionista pueda registrar tu contacto, completa tu nombre y tu WhatsApp.",
+      contactSuccess: "¡Mensaje recibido, {name}! La recepcionista registró tu contacto y NC Clean Up te responderá en tu WhatsApp. ¡Gracias!",
+      summaryIntro: ", tu reserva está confirmada:",
+      summaryService: "Servicio",
+      summaryWhen: "Cuándo",
+      summaryAt: "a las",
+      summaryReminder: "Confirmación y recordatorio: en tu WhatsApp"
+    },
+    pt: {
+      brandSub: "Serviços de limpeza — Toronto e GTA",
+      navServices: "Serviços",
+      navReceptionist: "Recepcionista 24h",
+      navBook: "Agendar online",
+      navBilling: "Cobranças",
+      navAccounting: "Contabilidade",
+      navAbout: "Sobre",
+      navContact: "Contato",
+      heroLead: "Limpeza profissional residencial e comercial em Peel, Halton, York e Durham: limpezas regulares e profundas, de entrada e saída em mudanças, pós-obra e de escritórios. E agora, a NC Clean Up que você já conhece, com um sistema trabalhando por você 24 horas: resposta imediata no WhatsApp, agendamento online feito pelo cliente e cobrança automática. Uma casa, duas portas: o mesmo sistema também recebe os clientes de contabilidade da Natália, com a mesma recepcionista, a mesma agenda e o mesmo cuidado.",
+      heroWhatsapp: "Chamar no WhatsApp",
+      heroBook: "Agendar uma limpeza",
+      signalInsured: "Totalmente segurada",
+      signalPlans: "Planos semanais e quinzenais",
+      signalMinimum: "Mínimo de 2 horas — todos os materiais incluídos",
+      signalHours: "Seg–sáb, 7h–19h",
+      newTag: "Novo",
+      cardReceptionistTitle: "Recepcionista 24 horas",
+      cardReceptionistText: "Um cliente chama à noite ou enquanto a equipe está em uma limpeza? A recepcionista responde, começa o orçamento, agenda a visita e deixa o resumo para você. Nenhuma mensagem espera, nenhum cliente se perde.",
+      cardReceptionistLink: "Veja como funciona →",
+      cardBookingTitle: "Agendamento online",
+      cardBookingText: "O cliente agenda pelo próprio celular (serviço, dia e horário) e recebe um lembrete automático antes da visita. Nada de troca infinita de mensagens para acertar uma data.",
+      cardBookingLink: "Testar o agendamento →",
+      cardBillingTitle: "Cobrança automática",
+      cardBillingText: "Fatura enviada, lembrete gentil, pagamento online e confirmação automática, tudo sozinho. Você para de correr atrás de pagamentos; o sistema acompanha por você.",
+      cardBillingLink: "Veja o passo a passo →",
+      servicesTitle: "A limpeza em que seus clientes já confiam",
+      servicesLead: "Os mesmos serviços que a NC Clean Up entrega toda semana em Toronto e no GTA, agora agendados e acompanhados por um sistema, não na mão.",
+      serviceRegular: "Limpeza regular",
+      serviceRegularText: "Visitas semanais ou quinzenais que mantêm a casa em ordem: cozinha, banheiros, pisos, poeira e cada detalhe com que seus clientes contam.",
+      serviceDeep: "Limpeza profunda",
+      serviceDeepText: "A renovação completa: parte interna dos eletrodomésticos, rodapés, rejuntes e os cantos que a limpeza regular não alcança. Ideal como primeira visita.",
+      serviceMove: "Entrada e saída de mudança",
+      serviceMoveText: "Limpeza de imóveis vazios para mudanças e entregas: o padrão que corretores e proprietários pedem, pronto para a próxima chave.",
+      servicePost: "Pós-obra",
+      servicePostText: "Poeira, entulho e resíduos depois de uma reforma, removidos com segurança para o espaço ficar realmente pronto, não só varrido.",
+      serviceCommercial: "Comercial",
+      serviceCommercialText: "Escritórios e espaços comerciais com uma agenda confiável e o mesmo padrão de cuidado das nossas casas.",
+      serviceRules: "Regras simples, cumpridas",
+      serviceRulesText: "Mínimo de duas horas, nossa equipe leva todos os materiais e equipamentos, cobertura total de seguro: de segunda a sábado, das 7h às 19h.",
+      recepKicker: "Peça nº 1 — uma atendente, duas portas",
+      recepTitle: "Uma atendente que atende a casa inteira",
+      recepLead: "Uma única atendente para as duas frentes da casa. Ela se apresenta como a assistente da casa e reconhece, desde a primeira mensagem, se o cliente está falando de limpeza ou de contabilidade: um orçamento, uma dúvida de imposto, um prazo de folha de pagamento. Responde na hora, agenda na agenda única e encaminha cada assunto para o lugar certo: as visitas de limpeza para a operação, os itens de contabilidade direto para a Natália com um resumo completo e qualquer urgência sinalizada para ela imediatamente. À noite, nos fins de semana, enquanto você está em reunião ou a equipe está no meio de uma limpeza, ninguém espera e nada se perde.",
+      beforeLabel: "Antes",
+      beforeText: "Uma cliente chama às 21h47 pedindo um orçamento. A resposta só vem horas depois, quando alguém fica livre. <strong>Até lá, ela já fechou com outra empresa</strong> — e você nem ficou sabendo que ela chamou.",
+      withReceptionistLabel: "Com a recepcionista",
+      withReceptionistText: "A recepcionista responde em segundos, pede fotos da casa, reúne os detalhes e agenda a visita. <strong>Você acorda com uma cliente agendada e um resumo completo</strong> — não com uma cliente perdida.",
+      funnelLabel: "Seu funil real, automatizado",
+      funnelText: "Mensagem → orçamento pelas fotos → data acertada → dia da limpeza → acompanhamento. Os cinco passos que hoje você faz na mão, <strong>funcionando sozinhos</strong>, na voz da sua marca.",
+      twoDoorsLabel: "Duas portas, uma atendente",
+      twoDoorsText: "Uma cliente de limpeza às 21h e um cliente de contabilidade na época do imposto chegam à <strong>mesma atendente</strong>. Ela reconhece qual porta cada um procura, responde, agenda e encaminha: a casa fala com uma só voz, de dia e de noite.",
+      recordLabel: "Tudo fica registrado",
+      recordText: "Cada conversa vira um resumo curto: quem chamou, a qual porta pertence, do que precisa e o que foi agendado. <strong>Nada se perde</strong> entre uma mensagem e outra.",
+      phoneStatus: "online — responde na hora",
+      phoneInput: "Mensagem",
+      phoneAria: "Demonstração de conversa no WhatsApp",
+      replay: "↻ Assistir à conversa de novo",
+      demoNote: "Conversa de demonstração: é assim que seu cliente é atendido, a qualquer hora, por uma limpeza ou pela contabilidade, pela mesma atendente.",
+      bookingKicker: "Peça nº 2 — agendamento online",
+      bookingTitle: "O cliente agenda sozinho, pelo celular",
+      bookingLead: "Sem troca infinita de mensagens, sem “que horas você tem?”. O cliente escolhe o serviço (uma limpeza ou uma reunião de contabilidade, as duas portas da casa em uma só agenda), o dia e o horário, e tudo entra na agenda com um lembrete automático.",
+      bookingBullet1: "As duas portas em um só agendamento: serviços de limpeza e reuniões de contabilidade",
+      bookingBullet2: "Dias e horários reais: de segunda a sábado, das 7h às 19h; mínimo de 2 horas para as limpezas",
+      bookingBullet3: "Confirmação imediata, com lembrete antes da visita",
+      bookingBullet4: "Funciona a qualquer hora, mesmo quando a casa está fechada",
+      bookingDemoTag: "Demonstração: toque e faça um agendamento de teste",
+      step1Label: "Passo 1 de 3 — O serviço",
+      step1Title: "Do que você precisa?",
+      optRegular: "Limpeza regular",
+      optDeep: "Limpeza profunda",
+      optMove: "Mudança — entrada / saída",
+      optPost: "Pós-obra",
+      optCommercial: "Comercial",
+      optTax: "Contabilidade — Imposto de Renda",
+      optCorp: "Contabilidade — Empresas e GST/HST",
+      optPayroll: "Contabilidade — WSIB e folha de pagamento",
+      continueBtn: "Continuar",
+      step2Label: "Passo 2 de 3 — Dia e horário",
+      step2Title: "Escolha um dia",
+      step2TimeTitle: "Escolha um horário de início",
+      backBtn: "Voltar",
+      step3Label: "Passo 3 de 3 — Seus dados",
+      step3Title: "Só para confirmar a visita",
+      yourName: "Seu nome",
+      yourWhatsapp: "Seu WhatsApp",
+      namePlaceholder: "Como devemos te chamar?",
+      phonePlaceholder: "(000) 000-0000",
+      confirmBooking: "Confirmar agendamento",
+      bookedTitle: "Agendado!",
+      bookedText: "Você receberá a confirmação e um lembrete no seu WhatsApp antes do seu compromisso.",
+      anotherBooking: "Fazer outro agendamento",
+      billingKicker: "Peça nº 3 — cobrança automática",
+      billingTitle: "A cobrança funciona sozinha: você nunca corre atrás de um pagamento",
+      billingLead: "Fatura emitida, lembrete gentil enviado, link seguro de pagamento entregue e pagamento confirmado: tudo automático, tudo registrado. A relação com o cliente continua calorosa; o sistema faz o acompanhamento, tanto para as limpezas quanto para as mensalidades da porta de contabilidade.",
+      bill1Title: "Fatura emitida",
+      bill1Text: "Depois de cada visita (ou na data do plano mensal), o sistema prepara e envia a fatura do cliente com o valor e o vencimento corretos.",
+      bill2Title: "Lembrete gentil",
+      bill2Text: "Antes do vencimento, o cliente recebe um lembrete gentil pelo WhatsApp, com um tom de cuidado, nunca de pressão.",
+      bill3Title: "Pague online em segundos",
+      bill3Text: "O lembrete traz um link seguro de pagamento. O cliente paga na hora, pelo celular, sem precisar pedir dados para ninguém.",
+      bill4Title: "Confirmação automática",
+      bill4Text: "Pago: o sistema confirma, agradece ao cliente e baixa a fatura. Você acompanha tudo em um resumo simples, quando quiser.",
+      reminderLabel: "Exemplo de lembrete — o WhatsApp do cliente",
+      reminderQuote: "“Oi! Aqui é a NC Clean Up. Só um lembrete gentil de que a fatura da limpeza desta semana vence amanhã. Aqui está o link seguro para pagar em segundos. Qualquer dúvida, é só responder por aqui. Obrigada!”",
+      reminderNote: "Simples assim: gentil, na hora certa, e ninguém da sua equipe precisou correr atrás pessoalmente.",
+      accountKicker: "A segunda porta da mesma casa",
+      accountTitle: "E quando chega a época do imposto: Natália, a contadora",
+      accountLead: "Não é um negócio separado, nem um sistema separado: é a segunda porta desta mesma casa. Ao lado da NC Clean Up, Natália Cassimiro cuida dos números de famílias e empresas, e os clientes de contabilidade dela entram pela mesma porta da frente: a mesma recepcionista 24 horas os atende, a mesma agenda online marca as reuniões e a mesma cobrança automática cuida das mensalidades. Uma casa, duas portas, um sistema.",
+      taxTitle: "Imposto de renda",
+      taxText: "Imposto de renda de pessoa física preparado com tempo e organização, sem correria de última hora quando a temporada abre.",
+      corpTitle: "Empresas e GST/HST",
+      corpText: "Abertura e organização da sua empresa, com as obrigações de GST/HST em dia desde o começo.",
+      wsibTitle: "WSIB e folha de pagamento",
+      wsibText: "WSIB e folha de pagamento cuidados mês a mês, para sua equipe e sua empresa ficarem em dia.",
+      accountBook: "Agendar uma reunião de contabilidade",
+      accountAsk: "Perguntar pelo WhatsApp",
+      aboutTitle: "A empresa que ela construiu, com o sistema que ela merece",
+      aboutP1: "<strong>NC Clean Up</strong> foi construída por <strong>Natália Cassimiro dos Santos</strong> e sua sócia, e hoje uma equipe de <strong>16 profissionais de limpeza</strong> atende casas e empresas em Toronto e no GTA: Peel, Halton, York e Durham.",
+      aboutP2: "A demanda sempre esteve lá: um Instagram ativo, campanhas de temporada, clientes que voltam e indicam os amigos. O que faltava nunca foi o trabalho — foi o sistema por trás do trabalho, para que nenhuma mensagem, agendamento ou pagamento dependa de uma pessoa estar livre.",
+      aboutP3: "Este é esse sistema, na casa dela e sob a marca dela: <strong>a NC Clean Up que ela já construiu, com a operação que faltava</strong> — e a porta de contabilidade que ela mantém, recebida pelo mesmo sistema. Uma casa, duas portas.",
+      aboutBook: "Agende sua primeira limpeza",
+      founderRole: "Fundadora, NC Clean Up",
+      contactTitle: "Vamos conversar?",
+      contactLead: "Chame no WhatsApp e seja respondido na hora pela recepcionista da NC Clean Up — ou agende sua limpeza online, no melhor horário para você.",
+      contactBook: "Agendar online",
+      contactInfo: "Recepcionista: 24 horas, todos os dias.<br> Limpezas: de segunda a sábado, das 7h às 19h.<br> E-mail: nccleanupca@gmail.com",
+      helpLabel: "Como podemos ajudar?",
+      messagePlaceholder: "Conte em poucas palavras do que você precisa",
+      sendMessage: "Enviar mensagem",
+      contactSuccessDefault: "Mensagem recebida! A recepcionista registrou seu contato e a NC Clean Up responderá no seu WhatsApp. Obrigada!",
+      footerSample: "Site de amostra preparado pela Alvora — alvoradigital.ca",
+      typing: "digitando…",
+      pickOption: "Escolha uma opção acima para continuar",
+      fillDetails: "Preencha seu nome e seu WhatsApp para confirmar",
+      contactFill: "Para a recepcionista registrar seu contato, preencha seu nome e seu WhatsApp.",
+      contactSuccess: "Mensagem recebida, {name}! A recepcionista registrou seu contato e a NC Clean Up responderá no seu WhatsApp. Obrigada!",
+      summaryIntro: ", seu agendamento está confirmado:",
+      summaryService: "Serviço",
+      summaryWhen: "Quando",
+      summaryAt: "às",
+      summaryReminder: "Confirmação e lembrete: no seu WhatsApp"
+    }
+  };
+
+  var conversations = {
+    en: [
+      { de: "dela", texto: "Hi! Do you have any availability this week? I need a deep clean for a 3-bedroom house before we move in.", hora: "9:47 PM" },
+      { de: "ia", texto: "Hi, good evening! I'm the NC Clean Up assistant — I can help right away. For a move-in deep clean, could you send me a few photos of the home? That way we prepare your quote from the photos, just like always.", hora: "9:47 PM" },
+      { de: "dela", texto: "Of course — sending the photos now. We're in Mississauga.", hora: "9:49 PM" },
+      { de: "ia", texto: "Got them, thank you! We serve Mississauga (Peel). I have Thursday at 9:00 AM or Friday at 1:00 PM for the visit — the deep clean takes a minimum of 2 hours, and our team brings all supplies. Which works better for you?", hora: "9:49 PM" },
+      { de: "dela", texto: "Thursday at 9 works!", hora: "9:50 PM" },
+      { de: "ia", texto: "Booked: Thursday, 9:00 AM, move-in deep clean in Mississauga. I'll send you a reminder before the visit, and Natália already has the full summary with your photos. Anything else?", hora: "9:50 PM" },
+      { de: "dela", texto: "That's all — I can't believe you answered at this hour!", hora: "9:51 PM" },
+      { de: "ia", texto: "That's what we're here for — you are answered at any hour. See you Thursday!", hora: "9:51 PM" },
+      { de: "dela", texto: "Oh, one more thing — my husband asked if Natália also does income tax?", hora: "9:52 PM" },
+      { de: "ia", texto: "She does! I recognized it from your message — that's the accounting door of this same house, and I take care of both. Natália looks after personal income tax, corporations, GST/HST, WSIB and payroll. I can book his first appointment with her right here — would Saturday at 10:00 AM work?", hora: "9:52 PM" },
+      { de: "dela", texto: "Perfect, book it please!", hora: "9:53 PM" },
+      { de: "ia", texto: "Done: Saturday, 10:00 AM, income tax appointment with Natália — and the summary is already routed to her. One attendant, two doors, all in one conversation.", hora: "9:53 PM" }
+    ],
+    es: [
+      { de: "dela", texto: "¡Hola! ¿Tienen disponibilidad esta semana? Necesito una limpieza profunda para una casa de 3 dormitorios antes de mudarnos.", hora: "21:47" },
+      { de: "ia", texto: "¡Hola, buenas noches! Soy la asistente de NC Clean Up y puedo ayudarte ahora mismo. Para preparar tu cotización de la limpieza profunda de mudanza, ¿me puedes enviar algunas fotos de la casa? Así la preparamos a partir de las fotos, como siempre.", hora: "21:47" },
+      { de: "dela", texto: "Claro, te envío las fotos ahora. Estamos en Mississauga.", hora: "21:49" },
+      { de: "ia", texto: "¡Las recibí, gracias! Atendemos Mississauga (Peel). Tengo el jueves a las 9:00 a. m. o el viernes a la 1:00 p. m. para la visita; la limpieza profunda dura un mínimo de 2 horas y nuestro equipo lleva todos los productos y equipos. ¿Qué horario te conviene más?", hora: "21:49" },
+      { de: "dela", texto: "El jueves a las 9 está perfecto.", hora: "21:50" },
+      { de: "ia", texto: "Reservado: jueves a las 9:00 a. m., limpieza profunda de mudanza en Mississauga. Te enviaré un recordatorio antes de la visita, y Natália ya tiene el resumen completo con tus fotos. ¿Necesitas algo más?", hora: "21:50" },
+      { de: "dela", texto: "Eso es todo. ¡No puedo creer que respondieran a esta hora!", hora: "21:51" },
+      { de: "ia", texto: "Para eso estamos: te atendemos a cualquier hora. ¡Nos vemos el jueves!", hora: "21:51" },
+      { de: "dela", texto: "Ah, una cosa más: mi esposo preguntó si Natália también hace impuestos sobre la renta.", hora: "21:52" },
+      { de: "ia", texto: "¡Sí! Lo reconocí por tu mensaje: es la puerta de contabilidad de esta misma casa, y yo atiendo ambas. Natália se encarga de impuestos personales, corporaciones, GST/HST, WSIB y nómina. Puedo reservar su primera cita con ella aquí mismo. ¿Le funciona el sábado a las 10:00 a. m.?", hora: "21:52" },
+      { de: "dela", texto: "Perfecto, resérvala, por favor.", hora: "21:53" },
+      { de: "ia", texto: "Listo: sábado a las 10:00 a. m., cita de impuestos con Natália, y el resumen ya fue enviado a ella. Una sola asistente, dos puertas, todo en una conversación.", hora: "21:53" }
+    ],
+    pt: [
+      { de: "dela", texto: "Oi! Vocês têm disponibilidade esta semana? Preciso de uma limpeza profunda para uma casa de 3 quartos antes da nossa mudança.", hora: "21:47" },
+      { de: "ia", texto: "Oi, boa noite! Sou a assistente da NC Clean Up e posso te ajudar agora mesmo. Para preparar o orçamento da limpeza profunda de mudança, você pode me enviar algumas fotos da casa? Assim preparamos o orçamento pelas fotos, como sempre.", hora: "21:47" },
+      { de: "dela", texto: "Claro, vou enviar as fotos agora. Estamos em Mississauga.", hora: "21:49" },
+      { de: "ia", texto: "Recebi, obrigada! Atendemos Mississauga (Peel). Tenho quinta-feira às 9h ou sexta-feira às 13h para a visita; a limpeza profunda dura no mínimo 2 horas e nossa equipe leva todos os produtos e equipamentos. Qual horário fica melhor para você?", hora: "21:49" },
+      { de: "dela", texto: "Quinta às 9h está perfeito!", hora: "21:50" },
+      { de: "ia", texto: "Pronto: quinta-feira, às 9h, limpeza profunda de mudança em Mississauga. Vou enviar um lembrete antes da visita, e a Natália já está com o resumo completo e as suas fotos. Precisa de mais alguma coisa?", hora: "21:50" },
+      { de: "dela", texto: "É só isso. Nem acredito que responderam a essa hora!", hora: "21:51" },
+      { de: "ia", texto: "É para isso que estamos aqui: você é atendida a qualquer hora. Até quinta!", hora: "21:51" },
+      { de: "dela", texto: "Ah, mais uma coisa: meu marido perguntou se a Natália também faz imposto de renda.", hora: "21:52" },
+      { de: "ia", texto: "Faz, sim! Reconheci pelo seu recado: é a porta de contabilidade desta mesma casa, e eu atendo as duas. A Natália cuida de imposto de renda de pessoa física, abertura e organização de empresas, GST/HST, WSIB e folha de pagamento. Posso agendar a primeira reunião dele com ela por aqui mesmo. Sábado às 10h funciona?", hora: "21:52" },
+      { de: "dela", texto: "Perfeito, pode agendar, por favor!", hora: "21:53" },
+      { de: "ia", texto: "Pronto: sábado, às 10h, reunião de imposto de renda com a Natália, e o resumo já foi encaminhado para ela. Uma atendente só, duas portas, tudo em uma conversa só.", hora: "21:53" }
+    ]
+  };
+
+  var currentLang = "en";
+  var locales = { en: "en-US", es: "es", pt: "pt-BR" };
+  var htmlLangs = { en: "en", es: "es", pt: "pt-BR" };
+  var englishText = {};
+  var englishPlaceholders = {};
+  var englishAria = {};
+  var englishCollected = false;
+  var conversa = conversations.en;
+  var conversationStarted = false;
+  var contactState = { status: "none", name: "" };
+  var escolha = { servico: "", dia: "", hora: "" };
+
+  function collectEnglish() {
+    if (englishCollected) return;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (!(key in englishText)) englishText[key] = el.innerHTML;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      if (!(key in englishPlaceholders)) englishPlaceholders[key] = el.getAttribute("placeholder") || "";
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria-label");
+      if (!(key in englishAria)) englishAria[key] = el.getAttribute("aria-label") || "";
+    });
+    englishCollected = true;
+  }
+
+  function t(key) {
+    if (currentLang === "en") return dynamicEnglish[key] || englishText[key] || englishPlaceholders[key] || englishAria[key] || "";
+    var dict = translations[currentLang] || {};
+    return dict[key] || dynamicEnglish[key] || englishText[key] || englishPlaceholders[key] || englishAria[key] || "";
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function toISODate(date) {
+    return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+  }
+  function formatDay(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    var date = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return new Intl.DateTimeFormat(locales[currentLang], { weekday: "long", month: "short", day: "numeric" }).format(date);
+  }
+  function formatTime(value) {
+    if (!value) return "";
+    var p = value.split(":");
+    var date = new Date(2026, 0, 1, Number(p[0]), Number(p[1] || 0));
+    return new Intl.DateTimeFormat(locales[currentLang], { hour: "numeric", minute: "2-digit" }).format(date);
+  }
+  function renderTimes() {
+    document.querySelectorAll("[data-time-option]").forEach(function (button) {
+      button.textContent = formatTime(button.getAttribute("data-value"));
+    });
+  }
+  function renderDays() {
+    var diasEl = document.getElementById("dias");
+    if (!diasEl) return;
+    diasEl.innerHTML = "";
+    var hoje = new Date();
+    var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    var feitos = 0;
+    while (feitos < 5) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() === 0) continue;
+      var iso = toISODate(d);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opcao" + (iso === escolha.dia ? " sel" : "");
+      b.setAttribute("data-value", iso);
+      b.textContent = formatDay(iso);
+      diasEl.appendChild(b);
+      feitos++;
+    }
+  }
+  function serviceLabel(value) {
+    var button = document.querySelector('[data-grupo="servico"] .opcao[data-value="' + value + '"]');
+    return button ? button.textContent.trim() : value;
+  }
+  function updateSummary() {
+    var step4 = document.querySelector('#fluxo .etapa[data-etapa="4"]');
+    var resumo = document.getElementById("ag-resumo");
+    if (!step4 || !resumo || !step4.classList.contains("on") || !escolha.servico || !escolha.dia || !escolha.hora) return;
+    var nome = document.getElementById("ag-nome").value.trim();
+    var fone = document.getElementById("ag-fone").value.trim();
+    resumo.innerHTML =
+      "<strong>" + escapeHTML(nome) + "</strong>" + escapeHTML(t("summaryIntro")) + "<br>" +
+      t("summaryService") + ": <strong>" + escapeHTML(serviceLabel(escolha.servico)) + "</strong><br>" +
+      t("summaryWhen") + ": <strong>" + escapeHTML(formatDay(escolha.dia) + ", " + t("summaryAt") + " " + formatTime(escolha.hora)) + "</strong><br>" +
+      t("summaryReminder") + " <strong>" + escapeHTML(fone) + "</strong>.";
+  }
+  function renderContactState() {
+    var el = document.getElementById("ct-ok");
+    if (!el || contactState.status === "none") return;
+    if (contactState.status === "error") {
+      el.textContent = t("contactFill");
+    } else if (contactState.status === "success") {
+      el.textContent = t("contactSuccess").replace("{name}", contactState.name);
+    }
+    el.classList.add("on");
+  }
+
+  function applyLanguage(lang, skipStorage) {
+    if (!translations[lang] && lang !== "en") lang = "en";
+    collectEnglish();
+    currentLang = lang;
+    conversa = conversations[currentLang];
+    document.documentElement.setAttribute("lang", htmlLangs[currentLang]);
+    var meta = document.getElementById("meta-description");
+    if (meta) meta.setAttribute("content", metaDescriptions[currentLang]);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n"));
+      if (value) el.innerHTML = value;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n-placeholder"));
+      if (value) el.setAttribute("placeholder", value);
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n-aria-label"));
+      if (value) el.setAttribute("aria-label", value);
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-lang") === currentLang ? "true" : "false");
+    });
+    renderTimes();
+    renderDays();
+    updateSummary();
+    renderContactState();
+    if (!skipStorage) {
+      try { window.localStorage.setItem("nc-clean-up-language", currentLang); } catch (e) {}
+    }
+    if (conversationStarted) tocarConversa();
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (button) {
+    button.addEventListener("click", function () { applyLanguage(button.getAttribute("data-lang")); });
+  });
+
+  /* ===== Simulated receptionist conversation (WhatsApp) ===== */
+  var chatEl = document.getElementById("chat");
+  var timers = [];
+  function limparTimers() { timers.forEach(clearTimeout); timers = []; }
+  function tocarConversa() {
+    conversationStarted = true;
+    limparTimers();
+    chatEl.innerHTML = "";
+    var digitando = document.createElement("div");
+    digitando.className = "digitando";
+    digitando.textContent = t("typing");
+    var atraso = 500;
+    conversa.forEach(function (m) {
+      timers.push(setTimeout(function () {
+        if (m.de === "ia") {
+          chatEl.appendChild(digitando);
+          digitando.classList.add("on");
+          chatEl.scrollTop = chatEl.scrollHeight;
         }
-      })();
-      function irPara(n){
-        document.querySelectorAll("#fluxo .etapa").forEach(function(e){
-          e.classList.toggle("on", e.getAttribute("data-etapa") === String(n));
-        });
-      }
-      document.querySelectorAll("[data-ir]").forEach(function(botao){
-        botao.addEventListener("click", function(){
-          var precisa = botao.getAttribute("data-precisa");
-          if (precisa) {
-            var faltando = precisa.split(",").filter(function(ch){ return !escolha[ch]; });
-            if (faltando.length) {
-              botao.textContent = "Pick an option above to continue";
-              setTimeout(function(){ botao.textContent = "Continue"; }, 1800);
-              return;
-            }
-          }
-          irPara(botao.getAttribute("data-ir"));
-        });
+      }, atraso));
+      atraso += (m.de === "ia" ? 950 : 650);
+      timers.push(setTimeout(function () {
+        digitando.classList.remove("on");
+        if (digitando.parentNode) digitando.parentNode.removeChild(digitando);
+        var bolha = document.createElement("div");
+        bolha.className = "msg " + m.de;
+        bolha.textContent = m.texto;
+        var hora = document.createElement("span");
+        hora.className = "hora";
+        hora.textContent = m.hora + (m.de === "ia" ? " ✓✓" : "");
+        bolha.appendChild(hora);
+        chatEl.appendChild(bolha);
+        requestAnimationFrame(function () { bolha.classList.add("vis"); });
+        chatEl.scrollTop = chatEl.scrollHeight;
+      }, atraso));
+      atraso += 1150;
+    });
+  }
+  document.getElementById("btn-replay").addEventListener("click", tocarConversa);
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting && !conversationStarted) { tocarConversa(); obs.disconnect(); }
       });
-      document.getElementById("ag-confirmar").addEventListener("click", function(){
-        var nome = document.getElementById("ag-nome").value.trim();
-        var fone = document.getElementById("ag-fone").value.trim();
-        if (!nome || !fone) {
-          this.textContent = "Fill in your name and WhatsApp to confirm";
-          var eu = this;
-          setTimeout(function(){ eu.textContent = "Confirm booking"; }, 1800);
+    }, { threshold: 0.35 });
+    obs.observe(document.getElementById("recepcionista"));
+  } else { tocarConversa(); }
+
+  /* ===== Online booking (demonstration) ===== */
+  document.querySelectorAll("[data-grupo]").forEach(function (grupo) {
+    grupo.addEventListener("click", function (ev) {
+      var botao = ev.target.closest(".opcao");
+      if (!botao) return;
+      grupo.querySelectorAll(".opcao").forEach(function (o) { o.classList.remove("sel"); });
+      botao.classList.add("sel");
+      var groupName = grupo.getAttribute("data-grupo");
+      escolha[groupName] = botao.getAttribute("data-value") || botao.textContent.trim();
+    });
+  });
+  function irPara(n) {
+    document.querySelectorAll("#fluxo .etapa").forEach(function (e) {
+      e.classList.toggle("on", e.getAttribute("data-etapa") === String(n));
+    });
+    if (String(n) === "4") updateSummary();
+  }
+  document.querySelectorAll("[data-ir]").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      var precisa = botao.getAttribute("data-precisa");
+      if (precisa) {
+        var faltando = precisa.split(",").filter(function (ch) { return !escolha[ch]; });
+        if (faltando.length) {
+          var defaultKey = botao.getAttribute("data-i18n") || "continueBtn";
+          botao.textContent = t("pickOption");
+          setTimeout(function () { botao.textContent = t(defaultKey); }, 1800);
           return;
         }
-        document.getElementById("ag-resumo").innerHTML =
-          "<strong>" + nome + "</strong>, your booking is confirmed:<br>" +
-          "Service: <strong>" + escolha.servico + "</strong><br>" +
-          "When: <strong>" + escolha.dia + ", at " + escolha.hora + "</strong><br>" +
-          "Confirmation and reminder: on your WhatsApp <strong>" + fone + "</strong>.";
-        irPara(4);
-      });
-      document.getElementById("ag-refazer").addEventListener("click", function(){
-        escolha = { servico: "", dia: "", hora: "" };
-        document.querySelectorAll("#fluxo .opcao.sel").forEach(function(o){ o.classList.remove("sel"); });
-        document.getElementById("ag-nome").value = "";
-        document.getElementById("ag-fone").value = "";
-        irPara(1);
-      });
+      }
+      irPara(botao.getAttribute("data-ir"));
+    });
+  });
+  document.getElementById("ag-confirmar").addEventListener("click", function () {
+    var nome = document.getElementById("ag-nome").value.trim();
+    var fone = document.getElementById("ag-fone").value.trim();
+    if (!nome || !fone) {
+      var eu = this;
+      this.textContent = t("fillDetails");
+      setTimeout(function () { eu.textContent = t("confirmBooking"); }, 1800);
+      return;
+    }
+    irPara(4);
+  });
+  document.getElementById("ag-refazer").addEventListener("click", function () {
+    escolha = { servico: "", dia: "", hora: "" };
+    document.querySelectorAll("#fluxo .opcao.sel").forEach(function (o) { o.classList.remove("sel"); });
+    document.getElementById("ag-nome").value = "";
+    document.getElementById("ag-fone").value = "";
+    renderDays();
+    irPara(1);
+  });
 
-      /* ===== Contact form (demonstration) ===== */
-      document.getElementById("form-contato").addEventListener("submit", function(ev){
-        ev.preventDefault();
-        var nome = document.getElementById("ct-nome").value.trim();
-        var fone = document.getElementById("ct-fone").value.trim();
-        if (!nome || !fone) {
-          document.getElementById("ct-ok").textContent = "So the receptionist can register your contact, please fill in your name and your WhatsApp.";
-          document.getElementById("ct-ok").classList.add("on");
-          return;
-        }
-        document.getElementById("ct-ok").textContent = "Message received, " + nome + "! The receptionist has registered your contact and NC Clean Up will reply on your WhatsApp. Thank you!";
-        document.getElementById("ct-ok").classList.add("on");
-      });
-    </script>
+  /* ===== Contact form (demonstration) ===== */
+  document.getElementById("form-contato").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var nome = document.getElementById("ct-nome").value.trim();
+    var fone = document.getElementById("ct-fone").value.trim();
+    if (!nome || !fone) {
+      contactState = { status: "error", name: "" };
+      renderContactState();
+      return;
+    }
+    contactState = { status: "success", name: nome };
+    renderContactState();
+  });
+
+  var initialLang = "en";
+  try {
+    var saved = window.localStorage.getItem("nc-clean-up-language");
+    if (saved === "en" || saved === "es" || saved === "pt") initialLang = saved;
+  } catch (e) {}
+  applyLanguage(initialLang, true);
+})();
+</script>
   </body>
 </html>
