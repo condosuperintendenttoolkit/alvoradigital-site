@@ -171,7 +171,10 @@
       .replay{ margin-top:16px; text-align:center; }
       .replay button{ background:transparent; border:1.5px solid rgba(244,241,234,.4); color:var(--on-dark); font-family:"Montserrat",sans-serif; font-weight:700; font-size:.88rem; padding:10px 20px; border-radius:999px; cursor:pointer; }
       .replay button:hover{ border-color:var(--on-dark); }
-      .nota-demo{ text-align:center; color:var(--on-dark-soft); font-size:.84rem; margin-top:10px; }
+      .video-demo{ margin:0 auto 20px; max-width:360px; }
+        .video-demo video{ width:100%; display:block; aspect-ratio:9/16; background:#0b141a; border-radius:20px; border:1px solid rgba(255,255,255,.1); box-shadow:0 24px 48px rgba(0,0,0,.4); }
+        .video-note{ text-align:center; color:var(--on-dark-soft); font-size:.86rem; margin-top:10px; }
+        .nota-demo{ text-align:center; color:var(--on-dark-soft); font-size:.84rem; margin-top:10px; }
 
       /* ---------- agendamento ---------- */
       .agenda .cols{ display:grid; grid-template-columns:.92fr 1.08fr; gap:52px; align-items:start; }
@@ -385,6 +388,10 @@
               </div>
             </div>
             <div>
+              <div class="video-demo">
+                <video controls preload="none" playsinline poster="https://painel.condosuperintendenttoolkit.com/midia-atendente/video-atendente-poster.jpg" src="https://painel.condosuperintendenttoolkit.com/midia-atendente/video-atendente-pt.mp4"></video>
+                <p class="video-note" data-i18n="videoNote">Watch with sound: the full demonstration, narrated in Portuguese at a calm pace.</p>
+              </div>
               <div class="fone" aria-label="WhatsApp conversation demonstration" data-i18n-aria-label="phoneAria">
                 <div class="tela">
                   <div class="cab">
@@ -613,6 +620,7 @@
 
   var dynamicEnglish = {
     typing: "typing…",
+    playConvo: "▶ Watch the conversation",
     pickOption: "Pick an option above to continue",
     fillDetails: "Fill in your name and WhatsApp to confirm",
     contactFill: "So the receptionist can register your contact, please fill in your name and your WhatsApp.",
@@ -688,6 +696,8 @@
       phoneInput: "Mensaje",
       phoneAria: "Demostración de conversación de WhatsApp",
       replay: "↻ Ver la conversación otra vez",
+      playConvo: "▶ Ver la conversación",
+      videoNote: "Míralo con sonido: la demostración completa, narrada en portugués a un ritmo tranquilo.",
       demoNote: "Conversación de demostración: así se atiende a tu cliente, a cualquier hora, por una limpieza o por contabilidad, con la misma asistente.",
       bookingKicker: "Pieza n.º 2 — reservas en línea",
       bookingTitle: "El cliente reserva solo, desde su teléfono",
@@ -830,6 +840,8 @@
       phoneInput: "Mensagem",
       phoneAria: "Demonstração de conversa no WhatsApp",
       replay: "↻ Assistir à conversa de novo",
+      playConvo: "▶ Assistir à conversa",
+      videoNote: "Assista com som: a demonstração completa, narrada em português, em ritmo calmo.",
       demoNote: "Conversa de demonstração: é assim que seu cliente é atendido, a qualquer hora, por uma limpeza ou pela contabilidade, pela mesma atendente.",
       bookingKicker: "Peça nº 2 — agendamento online",
       bookingTitle: "O cliente agenda sozinho, pelo celular",
@@ -1102,6 +1114,7 @@
       try { window.localStorage.setItem("nc-clean-up-language", currentLang); } catch (e) {}
     }
     if (conversationStarted) { try { tocarConversa(); } catch (e) {} }
+    else { try { mostrarTeaser(); } catch (e) {} try { document.getElementById("btn-replay").textContent = t("playConvo"); } catch (e) {} }
   }
 
   document.querySelectorAll(".lang-btn").forEach(function (button) {
@@ -1121,6 +1134,8 @@
   function limparTimers() { timers.forEach(clearTimeout); timers = []; }
   function tocarConversa() {
     conversationStarted = true;
+    var btnReplay = document.getElementById("btn-replay");
+    if (btnReplay) btnReplay.textContent = t("replay");
     limparTimers();
     chatEl.innerHTML = "";
     var digitando = document.createElement("div");
@@ -1135,7 +1150,7 @@
           chatEl.scrollTop = chatEl.scrollHeight;
         }
       }, atraso));
-      atraso += (m.de === "ia" ? 950 : 650);
+      atraso += (m.de === "ia" ? 1700 : 1000);
       timers.push(setTimeout(function () {
         digitando.classList.remove("on");
         if (digitando.parentNode) digitando.parentNode.removeChild(digitando);
@@ -1150,18 +1165,25 @@
         requestAnimationFrame(function () { bolha.classList.add("vis"); });
         chatEl.scrollTop = chatEl.scrollHeight;
       }, atraso));
-      atraso += 1150;
+      atraso += 1300 + Math.min(2200, m.texto.length * 12);
     });
   }
   document.getElementById("btn-replay").addEventListener("click", tocarConversa);
-  if ("IntersectionObserver" in window) {
-    var obs = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        if (e.isIntersecting && !conversationStarted) { tocarConversa(); obs.disconnect(); }
-      });
-    }, { threshold: 0.35 });
-    obs.observe(document.getElementById("recepcionista"));
-  } else { tocarConversa(); }
+  function mostrarTeaser() {
+    limparTimers();
+    chatEl.innerHTML = "";
+    conversa.slice(0, 2).forEach(function (m) {
+      var bolha = document.createElement("div");
+      bolha.className = "msg " + m.de + " vis";
+      bolha.textContent = m.texto;
+      var hora = document.createElement("span");
+      hora.className = "hora";
+      hora.textContent = m.hora + (m.de === "ia" ? " ✓✓" : "");
+      bolha.appendChild(hora);
+      chatEl.appendChild(bolha);
+    });
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
 
   /* ===== Online booking (demonstration) ===== */
   document.querySelectorAll("[data-grupo]").forEach(function (grupo) {
@@ -1235,6 +1257,7 @@
     if (saved === "en" || saved === "es" || saved === "pt") initialLang = saved;
   } catch (e) {}
   try { applyLanguage(initialLang, true); } catch (e) {}
+  if (!conversationStarted && chatEl && !chatEl.children.length) { try { mostrarTeaser(); } catch (e) {} }
 })();
 </script>
   </body>
