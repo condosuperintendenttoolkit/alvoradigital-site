@@ -72,26 +72,77 @@ a{color:#8a6a1f}
 .erro{display:none;background:#5a2323;color:#ffd9d9;border-radius:10px;padding:11px 14px;font-size:.94rem;margin-bottom:14px}
 #fechar{display:none;margin:0 0 18px}
 .rodape{color:var(--ink-faint);font-size:.85rem;text-align:center;padding:10px 0 30px}
+.lang{display:flex;gap:8px;justify-content:flex-end}
+.lang button{background:none;border:1px solid #3a3f47;color:var(--on-dark-soft);border-radius:999px;padding:4px 13px;cursor:pointer;font-family:"Montserrat",sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.08em}
+.lang button.on{border-color:var(--ambar);color:var(--ambar)}
+.nomes{display:grid;gap:12px;margin-top:4px}
+.nome-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:17px 20px;border-radius:12px;border:1px solid var(--ambar);background:transparent;color:var(--on-dark);cursor:pointer}
+.nome-btn:hover{background:rgba(201,154,58,.13)}
+.nome-btn .nm{font-family:"Montserrat",sans-serif;font-weight:700;font-size:1.18rem;line-height:1.2}
+.nome-btn .sb{display:block;font-family:"DM Sans",sans-serif;font-weight:400;font-size:.86rem;color:var(--on-dark-soft);margin-top:2px}
+.nome-btn .seta{font-family:"Montserrat",sans-serif;font-weight:800;color:var(--ambar);font-size:1.3rem}
+#passo-senha{display:none}
+.voltar{background:none;border:0;color:var(--ambar-claro);text-decoration:underline;cursor:pointer;font:inherit;font-size:.94rem;padding:0;margin-top:16px}
+.ola{font-family:"Montserrat",sans-serif;font-weight:800;font-size:1.28rem;margin:20px 0 8px;color:var(--on-dark)}
 @media (max-width:560px){.card{padding:22px 18px}.pasta-head h1{font-size:1.6rem}.trava-card{margin-top:4vh;padding:30px 22px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="trava-card">
+    <div class="lang">
+      <button type="button" id="lang-pt" class="on">PT</button>
+      <button type="button" id="lang-en">EN</button>
+    </div>
     <img src="/alvora-logo-principal-transparente-branco.png" alt="Alvora">
-    <h1>Área do Cliente</h1>
-    <p>Bem-vinda ao seu espaço privado na Alvora. Digite a senha da sua pasta para abrir: proposta, andamento, próximos passos e entregas, tudo num lugar só.</p>
-    <div id="erro" class="erro"></div>
-    <form id="form-senha">
-      <label for="senha">Senha da sua pasta</label>
-      <input type="password" id="senha" autocomplete="current-password" required>
-      <button class="btn btn-ambar" id="abrir" type="submit">Abrir a minha pasta</button>
-    </form>
+    <div id="passo-nomes">
+      <h1 id="t-titulo">Área do Cliente</h1>
+      <p id="t-boas">Que bom ter você aqui. Este é o seu espaço privado na Alvora: toque no seu nome, digite a sua senha e tudo o que estamos construindo para você aparece na sua frente — proposta, andamento, próximos passos e entregas, num só lugar.</p>
+      <label id="t-escolha">Toque no seu nome para entrar</label>
+      <div class="nomes">
+        <button type="button" class="nome-btn" data-cliente="0"><span><span class="nm">Natália</span><span class="sb" data-sb>Toque para abrir a sua pasta</span></span><span class="seta">→</span></button>
+        <button type="button" class="nome-btn" data-cliente="1"><span><span class="nm">Andreia</span><span class="sb" data-sb>Toque para abrir a sua pasta</span></span><span class="seta">→</span></button>
+      </div>
+    </div>
+    <div id="passo-senha">
+      <div class="ola" id="t-ola">Olá, Natália.</div>
+      <p id="t-pede">Digite a senha da sua pasta para abrir o seu material.</p>
+      <div id="erro" class="erro"></div>
+      <form id="form-senha">
+        <label for="senha" id="t-senha">Senha da sua pasta</label>
+        <input type="password" id="senha" autocomplete="current-password" required>
+        <button class="btn btn-ambar" id="abrir" type="submit">Abrir a minha pasta</button>
+      </form>
+      <button type="button" class="voltar" id="voltar">← Voltar e escolher outro nome</button>
+    </div>
   </div>
   <p class="rodape">Alvora Digital · alvoradigital.ca · contact@alvoradigital.ca</p>
 </div>
 <script>const CANARIOS = [{"token":"in5i3zVY6jZ1_fShR7DAXmrUqLY","salt":"63XVQCFPUkw9nSUxydqlNw==","iv":"0RbKLoB+EsZjHQL7","data":"AMVgzFeh7neDtPPseh+IABXreXpCw20+5WoPE7lrcQCX65B6zjE="},{"token":"V2s1N3PDWLckUY6JZEwjYFm0188","salt":"Fnl82LrHNtJfiLQB5jLU9Q==","iv":"6vmsoZxhxeUP+zoR","data":"HN7tw3dsbd8lLg37lMUEYe0oJ5ZFbYocNOj9xsHVYMMe8cXkOI0="}];
+const CLIENTES = [{"nome":"Natália","token":"in5i3zVY6jZ1_fShR7DAXmrUqLY"},{"nome":"Andreia","token":"V2s1N3PDWLckUY6JZEwjYFm0188"}];
 const LOG_URL = "https://painel.condosuperintendenttoolkit.com/forms-api/cliente-acesso";
+const STR = {
+  pt: { titulo: "Área do Cliente",
+        boas: "Que bom ter você aqui. Este é o seu espaço privado na Alvora: toque no seu nome, digite a sua senha e tudo o que estamos construindo para você aparece na sua frente — proposta, andamento, próximos passos e entregas, num só lugar.",
+        escolha: "Toque no seu nome para entrar",
+        sb: "Toque para abrir a sua pasta",
+        ola: "Olá, ", pede: "Digite a senha da sua pasta para abrir o seu material.",
+        senha: "Senha da sua pasta", abrir: "Abrir a minha pasta",
+        verificando: "Verificando…",
+        voltar: "← Voltar e escolher outro nome",
+        erro: "Senha não reconhecida. Verifique e tente novamente." },
+  en: { titulo: "Client Area",
+        boas: "Welcome. This is your private space at Alvora: tap your name, enter your password, and everything we are building for you is right in front of you — proposal, progress, next steps and deliveries, all in one place.",
+        escolha: "Tap your name to enter",
+        sb: "Tap to open your folder",
+        ola: "Hello, ", pede: "Enter your folder password to open your materials.",
+        senha: "Your folder password", abrir: "Open my folder",
+        verificando: "Checking…",
+        voltar: "← Back — choose another name",
+        erro: "Password not recognised. Please check it and try again." }
+};
+let idioma = "pt";
+let selecionada = null;
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 async function deriveKey(pwd, saltB64) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pwd), "PBKDF2", false, ["deriveKey"]);
@@ -105,26 +156,59 @@ function registrar(pasta) {
       body: JSON.stringify({ pasta: pasta, evento: "abertura" }), keepalive: true }).catch(() => {});
   } catch (e) {}
 }
+function aplicarIdioma() {
+  const s = STR[idioma];
+  document.documentElement.lang = idioma === "pt" ? "pt-BR" : "en";
+  document.getElementById("t-titulo").textContent = s.titulo;
+  document.getElementById("t-boas").textContent = s.boas;
+  document.getElementById("t-escolha").textContent = s.escolha;
+  document.querySelectorAll("[data-sb]").forEach((el) => { el.textContent = s.sb; });
+  document.getElementById("t-pede").textContent = s.pede;
+  document.getElementById("t-senha").textContent = s.senha;
+  document.getElementById("abrir").textContent = s.abrir;
+  document.getElementById("voltar").textContent = s.voltar;
+  if (selecionada) document.getElementById("t-ola").textContent = s.ola + selecionada.nome + ".";
+  document.getElementById("lang-pt").classList.toggle("on", idioma === "pt");
+  document.getElementById("lang-en").classList.toggle("on", idioma === "en");
+}
+document.getElementById("lang-pt").addEventListener("click", () => { idioma = "pt"; aplicarIdioma(); });
+document.getElementById("lang-en").addEventListener("click", () => { idioma = "en"; aplicarIdioma(); });
+document.querySelectorAll(".nome-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    selecionada = CLIENTES[Number(btn.dataset.cliente)];
+    document.getElementById("t-ola").textContent = STR[idioma].ola + selecionada.nome + ".";
+    document.getElementById("erro").style.display = "none";
+    document.getElementById("senha").value = "";
+    document.getElementById("passo-nomes").style.display = "none";
+    document.getElementById("passo-senha").style.display = "block";
+    document.getElementById("senha").focus();
+  });
+});
+document.getElementById("voltar").addEventListener("click", () => {
+  selecionada = null;
+  document.getElementById("passo-senha").style.display = "none";
+  document.getElementById("passo-nomes").style.display = "block";
+});
 document.getElementById("form-senha").addEventListener("submit", async (ev) => {
   ev.preventDefault();
+  if (!selecionada) return;
   const pwd = document.getElementById("senha").value.trim();
   const btn = document.getElementById("abrir");
   const err = document.getElementById("erro");
-  btn.disabled = true; btn.textContent = "Verificando…"; err.style.display = "none";
-  for (const c of CANARIOS) {
-    try {
-      const key = await deriveKey(pwd, c.salt);
-      const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(c.iv) }, key, b64(c.data));
-      const info = JSON.parse(new TextDecoder().decode(pt));
-      try { sessionStorage.setItem("ac-" + info.pasta, pwd); } catch (e) {}
-      registrar(info.pasta);
-      location.href = c.token + "/";
-      return;
-    } catch (e) { /* senha nao e desta pasta; tenta a proxima */ }
-  }
-  err.textContent = "Senha não reconhecida. Verifique e tente novamente.";
+  btn.disabled = true; btn.textContent = STR[idioma].verificando; err.style.display = "none";
+  const c = CANARIOS.find((x) => x.token === selecionada.token);
+  try {
+    const key = await deriveKey(pwd, c.salt);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(c.iv) }, key, b64(c.data));
+    const info = JSON.parse(new TextDecoder().decode(pt));
+    try { sessionStorage.setItem("ac-" + info.pasta, pwd); } catch (e) {}
+    registrar(info.pasta);
+    location.href = c.token + "/";
+    return;
+  } catch (e) { /* senha nao e desta pasta */ }
+  err.textContent = STR[idioma].erro;
   err.style.display = "block";
-  btn.disabled = false; btn.textContent = "Abrir a minha pasta";
+  btn.disabled = false; btn.textContent = STR[idioma].abrir;
 });
 </script>
 </body>
