@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Questionário Alvora — conte pra gente como o seu escritório funciona hoje, pra prepararmos o seu projeto.">
+<link rel="icon" href="data:,">
+<title>Questionário — Alvora Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111215;
+  --bg2:#17191d;
+  --card:#1c1f24;
+  --card2:#23262d;
+  --line:#2e323a;
+  --text:#f4f1e8;
+  --muted:#b8b4a8;
+  --muted2:#8f8c84;
+  --amber:#c9a24b;
+  --amber-bright:#e3b959;
+  --amber-dark:#8a6d2a;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font:inherit}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px 34px}
+/* Header */
+.topbar{padding:26px 18px 6px;text-align:center}
+.topbar img.logo{width:min(272px,74vw);height:auto;display:block;margin:0 auto}
+.topbar .tag{margin-top:10px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:700}
+/* Progress */
+.progress-wrap{position:sticky;top:0;z-index:20;background:rgba(17,18,21,.94);backdrop-filter:blur(6px);max-width:600px;margin:10px auto 0;padding:12px 18px 10px}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.progress-meta .step-count{color:var(--text)}
+.bar{height:8px;background:#26292f;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber-dark),var(--amber-bright));border-radius:99px;transition:width .45s ease;width:0%}
+/* Hero */
+.hero{padding:16px 0 4px;text-align:center}
+.hero h1{font-size:32px;line-height:1.15;margin:10px 0 12px;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--amber-bright)}
+.hero p{color:var(--muted);font-size:18px;margin:0 auto;max-width:46ch}
+.time-note{font-size:15px;color:var(--muted2);margin-top:10px}
+/* Groups & questions */
+.group{margin-top:30px}
+.block-label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:800;margin-bottom:12px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.q-num{font-size:13px;font-weight:800;color:var(--amber);letter-spacing:.08em;margin-bottom:6px}
+.q-text{font-size:19px;font-weight:700;line-height:1.35;margin:0 0 16px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.yn button{
+  appearance:none;cursor:pointer;width:100%;
+  background:var(--card2);border:1.5px solid var(--line);color:var(--text);
+  border-radius:14px;padding:15px 10px;min-height:58px;
+  font-size:18px;font-weight:700;
+  transition:border-color .15s ease, background .15s ease, transform .1s ease;
+}
+.yn button:active{transform:scale(.985)}
+.yn button.selected{border-color:var(--amber);background:#26241c;color:var(--amber-bright)}
+/* Fields */
+.field{margin:18px 0 4px}
+.field label{display:block;font-weight:700;font-size:16.5px;margin-bottom:6px}
+.field label span{color:var(--muted);font-weight:500;font-size:14.5px}
+.field .hint{color:var(--muted);font-size:15px;margin:0 0 10px}
+.field input,.field textarea{
+  width:100%;background:var(--card);border:1.5px solid var(--line);color:var(--text);
+  border-radius:13px;padding:15px 16px;font-size:18px;outline:none;min-height:56px;
+}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--amber)}
+.field input::placeholder,.field textarea::placeholder{color:#6f6d66}
+/* Submit */
+.btn{
+  appearance:none;border:0;cursor:pointer;width:100%;
+  background:var(--amber);color:#17140a;font-weight:800;font-size:18px;
+  padding:16px 20px;border-radius:14px;min-height:58px;margin-top:24px;
+  display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+  transition:transform .12s ease, opacity .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.submit-note{font-size:14.5px;color:var(--muted2);text-align:center;margin-top:10px;min-height:22px}
+.error-box{
+  display:none;background:#2a1d1a;border:1px solid #6e3a30;color:#ffb4a3;
+  border-radius:14px;padding:15px 16px;font-size:16px;font-weight:600;margin-top:16px;
+}
+.error-box.show{display:block}
+/* Success */
+.success{display:none;text-align:center;padding:44px 0 10px}
+.success.show{display:block;animation:fadeSlide .38s ease both}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.success .check{
+  width:84px;height:84px;border-radius:50%;margin:0 auto 20px;
+  background:rgba(201,162,75,.16);border:2px solid var(--amber);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--amber-bright);font-size:42px;font-weight:900;
+}
+.success h2{font-size:29px;line-height:1.2;margin:0 0 12px;font-weight:800}
+.success p{color:var(--muted);margin:0 auto;max-width:44ch}
+.footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted2)}
+.footer a{color:var(--amber);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <img class="logo" src="../alvora-logo-principal-transparente-branco.png" alt="Alvora Digital">
+  <div class="tag">Marketing &amp; Tecnologia</div>
+</header>
+
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-meta">
+    <span>Seu progresso</span>
+    <span class="step-count" id="stepCount">0 de 12 respondidas</span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</div>
+
+<main class="wrap">
+
+  <div id="formArea">
+    <section class="hero">
+      <h1>Olá, <em>Marília</em>.</h1>
+      <p>Este questionário rápido ajuda a Alvora a preparar o seu projeto: queremos entender como o seu escritório funciona hoje, pra desenhar a solução certa pra você.</p>
+      <p class="time-note">São 12 perguntas de tocar e responder — leva menos de 2 minutos.</p>
+    </section>
+
+    <section class="group">
+      <div class="block-label">Seu atendimento hoje</div>
+
+      <div class="qcard" data-q="1">
+        <div class="q-num">PERGUNTA 1</div>
+        <p class="q-text">Você recebe clientes e novos contatos pelo WhatsApp?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="qcard" data-q="2">
+        <div class="q-num">PERGUNTA 2</div>
+        <p class="q-text">Já aconteceu de perder uma ligação ou mensagem por estar em reunião ou em atendimento?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="qcard" data-q="3">
+        <div class="q-num">PERGUNTA 3</div>
+        <p class="q-text">Hoje alguém atende seus clientes fora do horário comercial — à noite ou no fim de semana?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="qcard" data-q="4">
+        <div class="q-num">PERGUNTA 4</div>
+        <p class="q-text">Você tem uma pessoa dedicada só para atender telefone e WhatsApp?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="block-label">Sua presença online</div>
+
+      <div class="qcard" data-q="5">
+        <div class="q-num">PERGUNTA 5</div>
+        <p class="q-text">Seu escritório já tem um site próprio?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="qcard" data-q="6">
+        <div class="q-num">PERGUNTA 6</div>
+        <p class="q-text">Seu escritório tem Instagram ativo, com postagens recentes?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="qcard" data-q="7">
+        <div class="q-num">PERGUNTA 7</div>
+        <p class="q-text">Você quer captar novos clientes pela internet?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="block-label">Sua organização</div>
+
+      <div class="qcard" data-q="8">
+        <div class="q-num">PERGUNTA 8</div>
+        <p class="q-text">Você usa agendamento online — o cliente marca sozinho, pelo celular?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="qcard" data-q="9">
+        <div class="q-num">PERGUNTA 9</div>
+        <p class="q-text">Você envia cobranças e boletos de forma online ou automatizada?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="qcard" data-q="10">
+        <div class="q-num">PERGUNTA 10</div>
+        <p class="q-text">Uma recepcionista com inteligência artificial, atendendo 24 horas — atendendo, agendando e respondendo dúvidas — resolveria um problema real do seu escritório hoje?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="block-label">Canais</div>
+
+      <div class="qcard" data-q="11">
+        <div class="q-num">PERGUNTA 11</div>
+        <p class="q-text">Seu escritório tem TikTok?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="qcard" data-q="12">
+        <div class="q-num">PERGUNTA 12</div>
+        <p class="q-text">Seu escritório tem canal no YouTube?</p>
+        <div class="yn"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
+      </div>
+
+      <div class="field">
+        <label for="siteField">Se o seu escritório já tem site, qual é o endereço? <span>(opcional)</span></label>
+        <input id="siteField" type="text" inputmode="url" autocomplete="off" placeholder="ex.: www.meuescritorio.com.br">
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="field">
+        <label for="noteField">Quer acrescentar algo? <span>(opcional)</span></label>
+        <p class="hint">Se houver algo importante sobre o seu escritório, escreva aqui em uma frase.</p>
+        <textarea id="noteField" placeholder="Escreva aqui, se quiser."></textarea>
+      </div>
+    </section>
+
+    <button class="btn" id="submitBtn" type="button" disabled>Enviar respostas</button>
+    <p class="submit-note" id="submitNote">Responda as 12 perguntas pra liberar o envio.</p>
+    <div class="error-box" id="errorBox">Algo não saiu como esperado e suas respostas não foram enviadas. Confira sua conexão e toque em “Enviar respostas” pra tentar de novo. Se continuar, fale com a gente: contact@alvoradigital.ca</div>
+  </div>
+
+  <section class="success" id="successArea" aria-live="polite">
+    <div class="check">✓</div>
+    <h2>Respostas enviadas. Obrigado, Marília!</h2>
+    <p>A Alvora recebeu as suas respostas e já vai preparar o seu projeto. Se precisar falar com a gente, é só escrever para contact@alvoradigital.ca.</p>
+  </section>
+
+  <footer class="footer">
+    Alvora Digital · <a href="https://www.alvoradigital.ca">alvoradigital.ca</a> · <a href="mailto:contact@alvoradigital.ca">contact@alvoradigital.ca</a>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var TOTAL = 12;
+  var answers = {};
+  var stepCount = document.getElementById('stepCount');
+  var barFill = document.getElementById('barFill');
+  var submitBtn = document.getElementById('submitBtn');
+  var submitNote = document.getElementById('submitNote');
+  var errorBox = document.getElementById('errorBox');
+
+  function refresh(){
+    var n = Object.keys(answers).length;
+    stepCount.textContent = n + ' de ' + TOTAL + ' respondidas';
+    barFill.style.width = (n / TOTAL * 100) + '%';
+    submitBtn.disabled = n < TOTAL;
+    submitNote.textContent = n < TOTAL
+      ? 'Responda as 12 perguntas pra liberar o envio.'
+      : 'Tudo respondido — é só tocar em enviar.';
+  }
+
+  var cards = document.querySelectorAll('.qcard');
+  cards.forEach(function(card){
+    var q = card.getAttribute('data-q');
+    var btns = card.querySelectorAll('.yn button');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        answers[q] = btn.getAttribute('data-v');
+        btns.forEach(function(b){ b.classList.toggle('selected', b === btn); });
+        refresh();
+      });
+    });
+  });
+
+  submitBtn.addEventListener('click', function(){
+    if (Object.keys(answers).length < TOTAL) return;
+    errorBox.classList.remove('show');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando…';
+    var payload = {
+      answers: answers,
+      note: document.getElementById('noteField').value || '',
+      site: document.getElementById('siteField').value || ''
+    };
+    fetch('https://painel.condosuperintendenttoolkit.com/forms-api/questionario-marilia', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(j){
+        if (r.ok && j && j.ok) {
+          document.getElementById('formArea').style.display = 'none';
+          document.getElementById('progressWrap').style.display = 'none';
+          document.getElementById('successArea').classList.add('show');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          throw new Error('bad response');
+        }
+      });
+    }).catch(function(){
+      errorBox.classList.add('show');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar respostas';
+    });
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
