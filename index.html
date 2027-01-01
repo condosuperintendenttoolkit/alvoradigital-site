@@ -593,6 +593,21 @@
       .case-links a{ color:#8a6d2f; font-weight:700; text-decoration:none; border-bottom:1px solid rgba(201,154,58,.55); padding-bottom:2px; }
       .case-links a:hover{ color:var(--ink); border-bottom-color:var(--ink); }
       @media (max-width:860px){ .examples-grid{ grid-template-columns:1fr; } }
+      .prog-list{ display:grid; gap:18px; margin-top:26px; }
+      .prog-hint{ margin-top:12px; color:var(--ink-faint); font-style:italic; }
+      .prog-card .prog-spec{ margin-top:10px; color:var(--ink-soft); }
+      .prog-toggle{ margin-top:18px; align-self:flex-start; }
+      .prog-detail{ margin-top:18px; border-top:1px solid var(--line); padding-top:18px; }
+      .prog-detail h4{ margin-top:18px; font-size:1rem; }
+      .prog-detail h4:first-of-type{ margin-top:14px; }
+      .prog-price{ font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.6rem; }
+      .prog-price small{ font-size:.9rem; font-weight:600; color:var(--ink-faint); }
+      .prog-price-ag{ font-size:1.25rem; }
+      .prog-annual{ margin-top:6px; font-weight:600; }
+      .prog-detail ul.buy-inc{ margin:10px 0 0; padding-left:18px; }
+      .prog-detail ul.buy-inc li{ margin-top:6px; }
+      .prog-detail .det{ color:var(--ink-soft); margin-top:8px; }
+      .prog-detail .btns{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
 </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GPYEKX898H"></script>
@@ -691,6 +706,7 @@
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" data-lang="fr" aria-pressed="false">FR</button>
             <button type="button" data-lang="es" aria-pressed="false">ES</button>
+            <button type="button" data-lang="pt" aria-pressed="false">PT</button>
           </div>
         </nav>
       </div>
@@ -709,7 +725,7 @@
               <a class="btn btn-amber" href="#auditoria" data-i18n="heroCta2">Get the free audit</a>
             </div>
             <div class="hero-proof">
-              <div><strong>EN · FR · ES</strong><span data-i18n="proof1">service in all three languages</span></div>
+              <div><strong>EN · FR · ES · PT</strong><span data-i18n="proof1">service in all four languages</span></div>
               <div><strong>4</strong><span data-i18n="proof2">client cases, live and public</span></div>
               <div><strong data-i18n="proof3n">Process</strong><span data-i18n="proof3">deadlines and reporting, no empty promises</span></div>
               <div><strong data-i18n="proof4n">Global</strong><span data-i18n="proof4">campaigns across several countries, from Canada</span></div>
@@ -893,8 +909,8 @@
           <div class="buy-rec">
             <h3 data-i18n="buyRecTitle">The AI receptionist, on its own</h3>
             <div class="buy-btns">
-              <a class="btn btn-amber" href="https://buy.stripe.com/dRm28jeF8dSi0SHcGH48002" data-i18n="buyRecBtnM">Subscribe · US$79/month</a>
-              <a class="btn btn-grafite" href="https://buy.stripe.com/00w7sD7cGaG6bxl5ef48003" data-i18n="buyRecBtnY">Subscribe · US$499/year</a>
+              <a class="btn btn-amber" href="https://buy.stripe.com/dRm28jeF8dSi0SHcGH48002" data-i18n="buyRecBtnM">Pay here · US$79/month</a>
+              <a class="btn btn-grafite" href="https://buy.stripe.com/00w7sD7cGaG6bxl5ef48003" data-i18n="buyRecBtnY">Pay here · US$499/year</a>
             </div>
             <p class="pay-fine" data-i18n="payConditions">Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.</p>
           </div>
@@ -942,7 +958,7 @@
           <div class="global-line">
             <div><strong data-i18n="globS1n">Several countries</strong><span data-i18n="globS1">one strategy, adapted per market</span></div>
             <div><strong data-i18n="globS2n">Millions of businesses</strong><span data-i18n="globS2">the market a well-targeted campaign can reach</span></div>
-            <div><strong data-i18n="globS3n">EN · FR · ES +</strong><span data-i18n="globS3">service and content in each audience's language</span></div>
+            <div><strong data-i18n="globS3n">EN · FR · ES · PT</strong><span data-i18n="globS3">service and content in each audience's language</span></div>
           </div>
         </div>
       </section>
@@ -997,11 +1013,98 @@
             <span class="stair" aria-hidden="true"></span>
             <p data-i18n-html="pkgPlus"><b>The plus, at no entry cost:</b> on the monthly plans, the AI receptionist can be demonstrated in your own business before it joins the package — you hear her answering with your company's name and decide calmly. What sustains the partnership remains the essential: marketing, service and the follow-through of every month.</p>
           </div>
-          <div class="buy-prog">
-            <h3 data-i18n="buyProgTitle">The Full Program</h3>
-            <p class="price">US$799 <small data-i18n="perMonth">/month</small></p>
-            <a class="btn btn-amber" href="https://buy.stripe.com/7sYdR140u01s1WL4ab48001" data-i18n="buyProgBtn">Buy the Full Program</a>
-            <p class="pay-fine" data-i18n="payConditions">Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.</p>
+          <p class="kicker" style="margin-top:54px;" data-i18n="progKicker">The programs, in detail</p>
+          <h3 class="title" style="font-size:1.7rem;" data-i18n="progTitle">What each program does, in full.</h3>
+          <p class="prog-hint" data-i18n="progHint">Open a program to see its price and everything it includes — all of it, one tap away.</p>
+          <div class="prog-list">
+            <article class="pkg prog-card">
+              <p class="step" data-i18n="buyRecStep">On its own</p>
+              <h3 data-i18n="progRecTitle">AI Receptionist</h3>
+              <p class="prog-spec" data-i18n="progRecSpec">Your phone answered 24/7, in your company's name — English, French, Spanish and Portuguese. Questions answered, appointments booked, urgencies passed to you at once, and a written summary of every call. Your number stays the same.</p>
+              <button type="button" class="btn btn-grafite prog-toggle" data-prog-toggle aria-expanded="false" aria-controls="progRecDetail" data-i18n="detBtn">Discover this program</button>
+              <div class="prog-detail" id="progRecDetail" hidden>
+                <p class="prog-price">US$79 <small data-i18n="perMonth">/month</small></p>
+                <p class="prog-annual" data-i18n="progRecAnnual">Or US$499 for the year — the same receptionist, one payment instead of US$948, with a pro-rated refund if you leave early.</p>
+                <p class="det" data-i18n="progRecIntro">The phone rings at 9 p.m., on a Sunday, while you are with a client. Nobody answers — and the caller tries the next company. The Alvora AI Receptionist answers your line around the clock, in the caller's language, so that call is never the one you lose.</p>
+                <h4 data-i18n="buyIncludes">What you receive</h4>
+                <ul class="buy-inc">
+                <li data-i18n="buyRecI1">A receptionist that answers 24/7, in English, French, Spanish and Portuguese — without changing your number</li>
+                <li data-i18n="buyRecI2">Every caller greeted with your company's name</li>
+                <li data-i18n="buyRecI3">Answers to the everyday questions callers ask about your business — your opening hours, your prices, and how to schedule a visit or a service</li>
+                <li data-i18n="buyRecI4">Messages and requests taken, with the caller's name and contact recorded</li>
+                <li data-i18n="buyRecI5">Urgencies passed to you, or to whoever you name, immediately</li>
+                <li data-i18n="buyRecI6">A morning summary of every call, by e-mail or WhatsApp</li>
+                </ul>
+                <h4 data-i18n="detHow">How it works</h4>
+                <p class="det" data-i18n="progRecHow">When you cannot answer, the call is forwarded to the receptionist. She answers, takes the message or the request, and passes urgencies on to a person right away. Your number stays the same.</p>
+                <h4 data-i18n="detTerms">Terms</h4>
+                <p class="det" data-i18n="progRecTerms">The monthly plan starts with a three-month initial term; after that it runs month to month, and you can end it with 30 days' notice by e-mail — no penalty. On the annual plan, if you end early, the unused months are refunded, with only the time used charged at the monthly rate.</p>
+                <p class="det" data-i18n="progRecHear">Hear her first: the receptionist can be demonstrated live, answering as your company, before you decide anything.</p>
+                <div class="btns">
+                  <a class="btn btn-amber" href="https://buy.stripe.com/dRm28jeF8dSi0SHcGH48002" data-i18n="buyRecBtnM">Pay here · US$79/month</a>
+                  <a class="btn btn-grafite" href="https://buy.stripe.com/00w7sD7cGaG6bxl5ef48003" data-i18n="buyRecBtnY">Pay here · US$499/year</a>
+                </div>
+                <p class="pay-fine" data-i18n="payMethods">Pay by card or Apple Pay — secure checkout by Stripe.</p>
+                <p class="pay-fine" data-i18n="buyRecFineM">Billed monthly, US$79. Prices in US dollars, before taxes.</p>
+                <p class="pay-fine" data-i18n="buyRecFineY">Billed once a year, US$499. Prices in US dollars, before taxes.</p>
+              </div>
+            </article>
+            <article class="pkg prog-card">
+              <p class="step" data-i18n="buyProgStep">The program</p>
+              <h3 data-i18n="buyProgTitle">The Full Program</h3>
+              <p class="prog-spec" data-i18n="progFullSpec">Your whole presence, run for you: website built and kept current, Google profile completed and cared for, the AI receptionist included, your billing on your own Stripe, content from your real work, campaigns managed, and a one-page report every month. Live in 14 days, or your first month is free.</p>
+              <button type="button" class="btn btn-grafite prog-toggle" data-prog-toggle aria-expanded="false" aria-controls="progFullDetail" data-i18n="detBtn">Discover this program</button>
+              <div class="prog-detail" id="progFullDetail" hidden>
+                <p class="prog-price">US$799 <small data-i18n="perMonth">/month</small></p>
+                <p class="det" data-i18n="progFullIntro">Monday, 8 a.m.: a client searches for your company on Google and finds your competitor. That afternoon, another client calls while you are with a client — and nobody answers. By Friday, the two silences have cost you work you never knew existed.</p>
+                <p class="det" data-i18n="progFullIntro2">From the day the program starts, your company is answered, found and presented the way established companies are — every day, without you hiring anyone to do it. The Full Program is our complete digital presence and growth program.</p>
+                <h4 data-i18n="buyProgIncludes">What the program brings together</h4>
+                <ul class="buy-inc">
+                <li data-i18n="buyProgI1">Website built or rebuilt and kept current, with online scheduling for your clients</li>
+                <li data-i18n="buyProgI2">Your client billing set up on your own Stripe account: plans by frequency, invoices and receipts, charges on the day you set</li>
+                <li data-i18n="buyProgI3">Google Business Profile completed and cared for, with review requests sent after completed work — the same honest ask to every client</li>
+                <li data-i18n="buyProgI4">A content engine from your real work: before-and-after posts, with photos used only with your authorization</li>
+                <li data-i18n="buyProgI5">An annual campaign calendar, and your Meta campaigns managed for you in your market (your advertising budget is always yours, paid by you directly — never through Alvora)</li>
+                <li data-i18n="buyProgI6">The Alvora AI receptionist included, answering your line 24/7 in the caller's language</li>
+                <li data-i18n="buyProgI7">A simple monthly report of what was done for you</li>
+                </ul>
+                <h4 data-i18n="detStart">Getting started</h4>
+                <p class="det" data-i18n="progFullSprint">The program starts with the Launch Sprint, our named onboarding stage, with a fee of US$499. We build or rebuild your website, clean up and complete your Google Business Profile, train your receptionist on your services, your hours and your rules, run live test calls with you, and set up your review requests. The fee is waived in full when you prepay six months of the program, and credited in full against your fourth month on monthly billing. From the day your list is complete, your website, your Google Business Profile and your receptionist go live within 14 days — if we miss that date, your first month costs you nothing.</p>
+                <h4 data-i18n="detHowFull">How the program is built</h4>
+                <p class="det" data-i18n="progFullHow">Your accounts are always yours: website, profiles, billing and data are opened in your name, from day one. The program starts with a three-month minimum term; after that, it runs month to month.</p>
+                <h4 data-i18n="detTerms">Terms</h4>
+                <p class="det" data-i18n="progFullTerms">After the first three months, you may pause when your season slows down, and your unused days stay banked for up to twelve months, ready for when you return. You can also step down to the Receptionist on its own and keep your phones answered. The program covers one business, one website and one location profile: up to eight social media posts per month, up to two advertising campaigns managed at a time and up to four website content updates per month. Work beyond those limits is quoted in writing before it begins, so your monthly price never changes by surprise.</p>
+                <p class="det" data-i18n="progFullHear">Start by hearing it: the receptionist can be demonstrated live, answering as your company, before you decide anything.</p>
+                <div class="btns">
+                  <a class="btn btn-amber" href="https://buy.stripe.com/7sYdR140u01s1WL4ab48001" data-i18n="buyProgBtn">Pay here · US$799/month</a>
+                </div>
+                <p class="pay-fine" data-i18n="payMethods">Pay by card or Apple Pay — secure checkout by Stripe.</p>
+                <p class="pay-fine" data-i18n="buyProgFine">Billed monthly, US$799. Prices in US dollars, before taxes.</p>
+              </div>
+            </article>
+            <article class="pkg prog-card">
+              <p class="step" data-i18n="progAgStep">Custom</p>
+              <h3 data-i18n="progAgTitle">Custom AI Agents</h3>
+              <p class="prog-spec" data-i18n="progAgSpec">One AI agent built for one job in your business, on a written scope and fixed price you approve before we build — supervised by a named Canadian team, with a monthly report.</p>
+              <button type="button" class="btn btn-grafite prog-toggle" data-prog-toggle aria-expanded="false" aria-controls="progAgDetail" data-i18n="detBtn">Discover this program</button>
+              <div class="prog-detail" id="progAgDetail" hidden>
+                <p class="prog-price prog-price-ag" data-i18n="progAgPrice">Agent Build, from US$5,900 · Agent Care, US$399/month</p>
+                <p class="det" data-i18n="progAgLead">Picture a Tuesday, three months from now. Every enquiry answered. Every lead followed up. Every routine checked before you arrive. That is not more software on your shelf. That is an agent, built around one job in your business, trained on how you work, and supervised by people whose names you know.</p>
+                <h4 data-i18n="buyIncludes">What you receive</h4>
+                <ul class="buy-inc">
+                <li data-i18n="progAgI1">Answers, follows up and reports: the job done daily, without reminding</li>
+                <li data-i18n="progAgI2">Written scope and a fixed price, approved by you before we build</li>
+                <li data-i18n="progAgI3">A monthly report you can read in two minutes: what it handled, what it found, what needs you</li>
+                </ul>
+                <h4 data-i18n="detHow">How it works</h4>
+                <p class="det" data-i18n="progAgHow">One agent, one job, a written scope you approve before we build, and human approval where it matters. We run our own companies on a supervised agent team, and we build for you only what already works for us.</p>
+                <h4 data-i18n="detTerms">Terms</h4>
+                <p class="det" data-i18n="progAgTerms">Priced above the market average, deliberately. Cheap agents get expensive later. Supervision, safety and a named Canadian team are included from day one, never sold separately. We accept a small number of agent builds each quarter, and we build them one at a time.</p>
+                <div class="btns">
+                  <a class="btn btn-amber" href="offer.html#custom-ai-agents" data-i18n="progAgCta">Request a Discovery Call</a>
+                </div>
+              </div>
+            </article>
           </div>
           <p class="pkg-note" data-i18n="pkgNote">Prices in US dollars, before taxes. Every proposal confirms the values in writing. An honest three-month minimum, then month to month, with no predatory lock-in.</p>
         </div>
@@ -1084,8 +1187,8 @@
               <p data-i18n="ex1Desc">Our own product, answering real calls for real businesses, 24 hours a day, in the caller's language — and reporting every call in the morning. The film is a demonstration in one trade; the work behind it is real.</p>
               <p class="example-price" data-i18n="ex1Price">US$79/month, or US$499/year, on its own · US$799/month inside the Full Program</p>
               <div class="buy-btns">
-                <a class="btn btn-amber" href="https://buy.stripe.com/dRm28jeF8dSi0SHcGH48002" data-i18n="buyRecBtnM">Subscribe · US$79/month</a>
-                <a class="btn btn-grafite" href="https://buy.stripe.com/00w7sD7cGaG6bxl5ef48003" data-i18n="buyRecBtnY">Subscribe · US$499/year</a>
+                <a class="btn btn-amber" href="https://buy.stripe.com/dRm28jeF8dSi0SHcGH48002" data-i18n="buyRecBtnM">Pay here · US$79/month</a>
+                <a class="btn btn-grafite" href="https://buy.stripe.com/00w7sD7cGaG6bxl5ef48003" data-i18n="buyRecBtnY">Pay here · US$499/year</a>
               </div>
               <p class="case-links"><a href="video-uk.html" data-film-link data-i18n="ex1Link">Watch the demonstration film</a></p>
             </article>
@@ -1233,6 +1336,7 @@
                   <option value="English">English</option>
                   <option value="Français">Français</option>
                   <option value="Español">Español</option>
+                  <option value="Português">Português</option>
                 </select>
               </div>
               <div class="consent">
@@ -1335,7 +1439,7 @@
             heroTitle: "Your work, presented at the <em>level</em> it deserves.",
             heroSub: "See the work we delivered for our clients, live, company by company, before asking for a quote: that is what proves what we know how to do.",
             heroCta1: "See the live portfolio", heroCta2: "Get the free audit", proofLabel: "Live work, public and verifiable:",
-            proof1: "service in all three languages", proof2: "client cases, live and public", proof3n: "Process", proof3: "deadlines and reporting, no empty promises",
+            proof1: "service in all four languages", proof2: "client cases, live and public", proof3n: "Process", proof3: "deadlines and reporting, no empty promises",
             heroCaption: "Alvora: daybreak. The start of a new day for your business.",
             bandQuote: "In 50 milliseconds, a visitor has already judged your website's look — before reading a single word.",
             bandSub: "What is your website saying today? Find out in the free quick audit: three concrete fixes for your website and your Google, on us.",
@@ -1371,7 +1475,7 @@
             reg6Title: "Canada & the United States", reg6Desc: "Our base: this is where the live cases on this page come from, and this is the standard we take into every new market.",
             globS1n: "Several countries", globS1: "one strategy, adapted per market",
             globS2n: "Millions of businesses", globS2: "the market a well-targeted campaign can reach",
-            globS3n: "EN · FR · ES +", globS3: "service and content in each audience's language",
+            globS3n: "EN · FR · ES · PT", globS3: "service and content in each audience's language",
             pkgPlus: "<b>The plus, at no entry cost:</b> on the monthly plans, the AI receptionist can be demonstrated in your own business before it joins the package — you hear her answering with your company's name and decide calmly. What sustains the partnership remains the essential: marketing, service and the follow-through of every month.",
             faq5Q: "How does the AI receptionist work?",
             faq5A: "Without changing your number: when you cannot answer, the call is forwarded to the receptionist, who answers with your company's name, handles the basics, takes messages and requests and passes urgencies to a person. In the morning, you receive the report of who called and what was handled, by e-mail or WhatsApp. It is a plus of the monthly plans — it can be demonstrated in your business before you decide.",
@@ -1417,9 +1521,64 @@
             pkgStep5: "Premium", pkg5Title: "Growth Partner", perMonth3: "/month",
             pkg5Desc: "Strategy, execution and technology together, with few spots: the method behind our success cases, applied to your business, with a monthly strategy meeting.",
             pkgNote: "Prices in US dollars, before taxes. Every proposal confirms the values in writing. An honest three-month minimum, then month to month, with no predatory lock-in.", pkgFree: "Free", pkgCtaAudit: "Start with the free audit", pkgCtaCall: "Book a call",
-            buyProgTitle: "The Full Program", buyProgBtn: "Buy the Full Program",
+            buyProgTitle: "The Full Program", buyProgBtn: "Pay here · US$799/month",
             payConditions: "Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.",
-            buyRecTitle: "The AI receptionist, on its own", buyRecBtnM: "Subscribe · US$79/month", buyRecBtnY: "Subscribe · US$499/year",
+            buyRecTitle: "The AI receptionist, on its own", buyRecBtnM: "Pay here · US$79/month", buyRecBtnY: "Pay here · US$499/year",
+            perYear: "/year",
+            buyRecStep: "On its own",
+            buyProgStep: "The program",
+            buyIncludes: "What you receive",
+            buyProgIncludes: "What the program brings together",
+            buyRecI1: "A receptionist that answers 24/7, in English, French, Spanish and Portuguese — without changing your number",
+            buyRecI2: "Every caller greeted with your company's name",
+            buyRecI3: "Answers to the everyday questions callers ask about your business — your opening hours, your prices, and how to schedule a visit or a service",
+            buyRecI4: "Messages and requests taken, with the caller's name and contact recorded",
+            buyRecI5: "Urgencies passed to you, or to whoever you name, immediately",
+            buyRecI6: "A morning summary of every call, by e-mail or WhatsApp",
+            buyProgI1: "Website built or rebuilt and kept current, with online scheduling for your clients",
+            buyProgI2: "Your client billing set up on your own Stripe account: plans by frequency, invoices and receipts, charges on the day you set",
+            buyProgI3: "Google Business Profile completed and cared for, with review requests sent after completed work — the same honest ask to every client",
+            buyProgI4: "A content engine from your real work: before-and-after posts, with photos used only with your authorization",
+            buyProgI5: "An annual campaign calendar, and your Meta campaigns managed for you in your market (your advertising budget is always yours, paid by you directly — never through Alvora)",
+            buyProgI6: "The Alvora AI receptionist included, answering your line 24/7 in the caller's language",
+            buyProgI7: "A simple monthly report of what was done for you",
+            buyRecFineM: "Billed monthly, US$79. Prices in US dollars, before taxes.",
+            buyRecFineY: "Billed once a year, US$499. Prices in US dollars, before taxes.",
+            buyProgFine: "Billed monthly, US$799. Prices in US dollars, before taxes.",
+            payMethods: "Pay by card or Apple Pay — secure checkout by Stripe.",
+            progKicker: "The programs, in detail",
+            progTitle: "What each program does, in full.",
+            detHow: "How it works",
+            detHowFull: "How the program is built",
+            detTerms: "Terms",
+            detStart: "Getting started",
+            progRecTitle: "AI Receptionist",
+            progRecSpec: "Your phone answered 24/7, in your company's name — English, French, Spanish and Portuguese. Questions answered, appointments booked, urgencies passed to you at once, and a written summary of every call. Your number stays the same.",
+            progRecIntro: "The phone rings at 9 p.m., on a Sunday, while you are with a client. Nobody answers — and the caller tries the next company. The Alvora AI Receptionist answers your line around the clock, in the caller's language, so that call is never the one you lose.",
+            progRecAnnual: "Or US$499 for the year — the same receptionist, one payment instead of US$948, with a pro-rated refund if you leave early.",
+            progRecHow: "When you cannot answer, the call is forwarded to the receptionist. She answers, takes the message or the request, and passes urgencies on to a person right away. Your number stays the same.",
+            progRecTerms: "The monthly plan starts with a three-month initial term; after that it runs month to month, and you can end it with 30 days' notice by e-mail — no penalty. On the annual plan, if you end early, the unused months are refunded, with only the time used charged at the monthly rate.",
+            progRecHear: "Hear her first: the receptionist can be demonstrated live, answering as your company, before you decide anything.",
+            progFullSpec: "Your whole presence, run for you: website built and kept current, Google profile completed and cared for, the AI receptionist included, your billing on your own Stripe, content from your real work, campaigns managed, and a one-page report every month. Live in 14 days, or your first month is free.",
+            progFullIntro: "Monday, 8 a.m.: a client searches for your company on Google and finds your competitor. That afternoon, another client calls while you are with a client — and nobody answers. By Friday, the two silences have cost you work you never knew existed.",
+            progFullIntro2: "From the day the program starts, your company is answered, found and presented the way established companies are — every day, without you hiring anyone to do it. The Full Program is our complete digital presence and growth program.",
+            progFullHow: "Your accounts are always yours: website, profiles, billing and data are opened in your name, from day one. The program starts with a three-month minimum term; after that, it runs month to month.",
+            progFullSprint: "The program starts with the Launch Sprint, our named onboarding stage, with a fee of US$499. We build or rebuild your website, clean up and complete your Google Business Profile, train your receptionist on your services, your hours and your rules, run live test calls with you, and set up your review requests. The fee is waived in full when you prepay six months of the program, and credited in full against your fourth month on monthly billing. From the day your list is complete, your website, your Google Business Profile and your receptionist go live within 14 days — if we miss that date, your first month costs you nothing.",
+            progFullTerms: "After the first three months, you may pause when your season slows down, and your unused days stay banked for up to twelve months, ready for when you return. You can also step down to the Receptionist on its own and keep your phones answered. The program covers one business, one website and one location profile: up to eight social media posts per month, up to two advertising campaigns managed at a time and up to four website content updates per month. Work beyond those limits is quoted in writing before it begins, so your monthly price never changes by surprise.",
+            progFullHear: "Start by hearing it: the receptionist can be demonstrated live, answering as your company, before you decide anything.",
+            progAgStep: "Custom",
+            progAgTitle: "Custom AI Agents",
+            progAgSpec: "One AI agent built for one job in your business, on a written scope and fixed price you approve before we build — supervised by a named Canadian team, with a monthly report.",
+            progAgLead: "Picture a Tuesday, three months from now. Every enquiry answered. Every lead followed up. Every routine checked before you arrive. That is not more software on your shelf. That is an agent, built around one job in your business, trained on how you work, and supervised by people whose names you know.",
+            progAgPrice: "Agent Build, from US$5,900 · Agent Care, US$399/month",
+            progAgI1: "Answers, follows up and reports: the job done daily, without reminding",
+            progAgI2: "Written scope and a fixed price, approved by you before we build",
+            progAgI3: "A monthly report you can read in two minutes: what it handled, what it found, what needs you",
+            progAgHow: "One agent, one job, a written scope you approve before we build, and human approval where it matters. We run our own companies on a supervised agent team, and we build for you only what already works for us.",
+            progAgTerms: "Priced above the market average, deliberately. Cheap agents get expensive later. Supervision, safety and a named Canadian team are included from day one, never sold separately. We accept a small number of agent builds each quarter, and we build them one at a time.",
+            progAgCta: "Request a Discovery Call",
+            detBtn: "Discover this program",
+            progHint: "Open a program to see its price and everything it includes — all of it, one tap away.",
             howKicker: "How it works", howTitle: "Value first. Sales later, if it makes sense.",
             howLead: "The same method we use in our clients' launches: show your situation with facts, prove it in a small step, and only then talk about a package.",
             how1Title: "Free quick audit",
@@ -1534,7 +1693,7 @@
             heroSub: "Voyez le travail livré à nos clients, en ligne, entreprise par entreprise, avant de demander un devis : c'est lui qui prouve ce que nous savons faire.",
             heroCta1: "Voir le portfolio en ligne",
             heroCta2: "Demander l'audit gratuit", proofLabel: "Travaux réels, publics et vérifiables :",
-            proof1: "service dans les trois langues",
+            proof1: "service dans les quatre langues",
             proof2: "réussites clients, en ligne et publiques",
             proof3n: "Processus",
             proof3: "délais et rapports, sans promesses vides",
@@ -1599,7 +1758,7 @@
             globS1: "une seule stratégie, adaptée à chaque marché",
             globS2n: "Des millions d'entreprises",
             globS2: "le marché qu'une campagne bien ciblée peut atteindre",
-            globS3n: "EN · FR · ES +",
+            globS3n: "EN · FR · ES · PT",
             globS3: "service et contenu dans la langue de chaque public",
             pkgPlus: "<b>Le plus, sans frais d'entrée :</b> dans les forfaits mensuels, la réceptionniste IA peut être démontrée dans votre propre entreprise avant de rejoindre le forfait, vous l'entendez répondre au nom de votre entreprise et vous décidez en toute tranquillité. Ce qui fait durer le partenariat reste l'essentiel : le marketing, le service et le suivi de chaque mois.",
             faq5Q: "Comment fonctionne la réceptionniste IA ?",
@@ -1663,11 +1822,66 @@
             pkg5Desc: "Stratégie, exécution et technologie réunies, avec peu de places : la méthode derrière nos réussites, appliquée à votre entreprise, avec une rencontre stratégique mensuelle.",
             pkgNote: "Prix en dollars américains, avant taxes. Chaque proposition confirme les montants par écrit. Un minimum honnête de trois mois, puis au mois, sans engagement abusif.", pkgFree: "Gratuit", pkgCtaAudit: "Commencer par l'audit gratuit", pkgCtaCall: "Réserver un appel",
             buyProgTitle: "Le programme complet",
-            buyProgBtn: "Acheter le programme complet",
+            buyProgBtn: "Payez ici · US$799/mois",
             payConditions: "Options de paiement : par carte, par facture ou sur consultation. Veuillez consulter les conditions applicables.",
             buyRecTitle: "La réceptionniste IA, à elle seule",
-            buyRecBtnM: "S'abonner · US$79/mois",
-            buyRecBtnY: "S'abonner · US$499/an",
+            buyRecBtnM: "Payez ici · US$79/mois",
+            buyRecBtnY: "Payez ici · US$499/an",
+            perYear: "/an",
+            buyRecStep: "À elle seule",
+            buyProgStep: "Le programme",
+            buyIncludes: "Ce que vous recevez",
+            buyProgIncludes: "Ce que le programme réunit",
+            buyRecI1: "Une réceptionniste qui répond 24/7, en anglais, français, espagnol et portugais — sans changer votre numéro",
+            buyRecI2: "Chaque appelant accueilli au nom de votre entreprise",
+            buyRecI3: "Des réponses aux questions courantes de vos appelants — vos heures d'ouverture, vos prix et comment réserver une visite ou un service",
+            buyRecI4: "Messages et demandes pris, avec le nom et les coordonnées de l'appelant enregistrés",
+            buyRecI5: "Les urgences transmises à vous, ou à la personne que vous nommez, immédiatement",
+            buyRecI6: "Un résumé matinal de chaque appel, par courriel ou WhatsApp",
+            buyProgI1: "Site web construit ou reconstruit et tenu à jour, avec prise de rendez-vous en ligne pour vos clients",
+            buyProgI2: "Votre facturation client configurée sur votre propre compte Stripe : formules par fréquence, factures et reçus, prélèvements le jour que vous fixez",
+            buyProgI3: "Profil d'entreprise Google complété et entretenu, avec demandes d'avis envoyées après chaque travail terminé — la même demande honnête à chaque client",
+            buyProgI4: "Un moteur de contenu à partir de votre travail réel : des publications avant et après, avec des photos utilisées uniquement avec votre autorisation",
+            buyProgI5: "Un calendrier annuel de campagnes, et vos campagnes Meta gérées pour vous dans votre marché (votre budget publicitaire est toujours le vôtre, payé directement par vous — jamais par l'intermédiaire d'Alvora)",
+            buyProgI6: "La réceptionniste IA Alvora incluse, qui répond à votre ligne 24/7 dans la langue de l'appelant",
+            buyProgI7: "Un rapport mensuel simple de ce qui a été fait pour vous",
+            buyRecFineM: "Facturé chaque mois, US$79. Prix en dollars américains, avant taxes.",
+            buyRecFineY: "Facturé une fois par an, US$499. Prix en dollars américains, avant taxes.",
+            buyProgFine: "Facturé chaque mois, US$799. Prix en dollars américains, avant taxes.",
+            payMethods: "Payez par carte ou Apple Pay — paiement sécurisé par Stripe.",
+            progKicker: "Les programmes, en détail",
+            progTitle: "Ce que chaque programme fait, au complet.",
+            detHow: "Comment ça fonctionne",
+            detHowFull: "Comment le programme est bâti",
+            detTerms: "Conditions",
+            detStart: "Le démarrage",
+            progRecTitle: "Réceptionniste IA",
+            progRecSpec: "Votre téléphone répondu 24/7, au nom de votre entreprise — en anglais, français, espagnol et portugais. Questions répondues, rendez-vous pris, urgences transmises à vous sur-le-champ, et un résumé écrit de chaque appel. Votre numéro reste le même.",
+            progRecIntro: "Le téléphone sonne à 21 h, un dimanche, pendant que vous êtes avec un client. Personne ne répond — et l'appelant essaie la prochaine entreprise. La réceptionniste IA d'Alvora répond à votre ligne jour et nuit, dans la langue de l'appelant, pour que cet appel ne soit jamais celui que vous perdez.",
+            progRecAnnual: "Ou US$499 pour l'année — la même réceptionniste, un seul paiement au lieu de US$948, avec un remboursement au prorata si vous partez plus tôt.",
+            progRecHow: "Quand vous ne pouvez pas répondre, l'appel est transféré à la réceptionniste. Elle répond, prend le message ou la demande, et transmet les urgences à une personne sur-le-champ. Votre numéro reste le même.",
+            progRecTerms: "Le plan mensuel commence par une période initiale de trois mois; ensuite il se poursuit mois par mois, et vous pouvez le terminer avec un préavis de 30 jours par courriel — sans pénalité. Sur le plan annuel, si vous terminez plus tôt, les mois non utilisés sont remboursés, en ne facturant que le temps utilisé au tarif mensuel.",
+            progRecHear: "Écoutez-la d'abord : la réceptionniste peut être démontrée en direct, répondant comme votre entreprise, avant que vous décidiez quoi que ce soit.",
+            progFullSpec: "Votre présence entière, gérée pour vous : site web construit et tenu à jour, profil Google complété et entretenu, la réceptionniste IA incluse, votre facturation sur votre propre Stripe, du contenu à partir de votre travail réel, vos campagnes gérées, et un rapport d'une page chaque mois. En ligne en 14 jours, ou votre premier mois est gratuit.",
+            progFullIntro: "Lundi, 8 h : un client cherche votre entreprise sur Google et trouve votre concurrent. Cet après-midi-là, un autre client appelle pendant que vous êtes avec un client — et personne ne répond. Le vendredi, ces deux silences vous ont coûté du travail dont vous n'avez jamais su l'existence.",
+            progFullIntro2: "Dès le jour où le programme commence, votre entreprise est répondue, trouvée et présentée comme le sont les entreprises établies — chaque jour, sans que vous ayez à embaucher qui que ce soit pour le faire. Le Programme complet est notre programme complet de présence numérique et de croissance.",
+            progFullHow: "Vos comptes sont toujours les vôtres : site web, profils, facturation et données sont ouverts à votre nom, dès le premier jour. Le programme commence par une période minimale de trois mois; ensuite, il se poursuit mois par mois.",
+            progFullSprint: "Le programme commence par le Sprint de lancement, notre étape d'intégration nommée, au tarif de US$499. Nous construisons ou reconstruisons votre site web, nettoyons et complétons votre profil d'entreprise Google, formons votre réceptionniste sur vos services, vos heures et vos règles, faisons des appels d'essai en direct avec vous et mettons en place vos demandes d'avis. Le tarif est entièrement annulé lorsque vous prépayez six mois du programme, et entièrement crédité sur votre quatrième mois en facturation mensuelle. À partir du jour où votre liste est complète, votre site web, votre profil d'entreprise Google et votre réceptionniste sont en ligne en 14 jours — si nous manquons cette date, votre premier mois ne vous coûte rien.",
+            progFullTerms: "Après les trois premiers mois, vous pouvez mettre le programme en pause lorsque votre saison ralentit, et vos jours non utilisés restent en réserve jusqu'à douze mois, prêts pour votre retour. Vous pouvez aussi redescendre à la Réceptionniste seule et garder vos téléphones répondus. Le programme couvre une entreprise, un site web et un profil d'emplacement : jusqu'à huit publications sur les réseaux sociaux par mois, jusqu'à deux campagnes publicitaires gérées à la fois et jusqu'à quatre mises à jour de contenu du site par mois. Le travail au-delà de ces limites est chiffré par écrit avant de commencer, pour que votre prix mensuel ne change jamais par surprise.",
+            progFullHear: "Commencez par l'écouter : la réceptionniste peut être démontrée en direct, répondant comme votre entreprise, avant que vous décidiez quoi que ce soit.",
+            progAgStep: "Sur mesure",
+            progAgTitle: "Agents IA sur mesure",
+            progAgSpec: "Un agent IA bâti pour un seul travail dans votre entreprise, sur une portée écrite et un prix fixe que vous approuvez avant que nous construisions — supervisé par une équipe canadienne nommée, avec un rapport mensuel.",
+            progAgLead: "Imaginez un mardi, dans trois mois. Chaque demande répondue. Chaque prospect suivi. Chaque routine vérifiée avant votre arrivée. Ce n'est pas un logiciel de plus sur votre étagère. C'est un agent, bâti autour d'un seul travail dans votre entreprise, formé à votre façon de travailler et supervisé par des personnes dont vous connaissez les noms.",
+            progAgPrice: "Construction d'agent, à partir de US$5,900 · Entretien d'agent, US$399/mois",
+            progAgI1: "Répond, fait le suivi et rapporte : le travail fait chaque jour, sans qu'on le lui rappelle",
+            progAgI2: "Portée écrite et prix fixe, approuvés par vous avant que nous construisions",
+            progAgI3: "Un rapport mensuel lisible en deux minutes : ce qu'il a traité, ce qu'il a trouvé, ce qui a besoin de vous",
+            progAgHow: "Un agent, un travail, une portée écrite que vous approuvez avant que nous construisions, et une approbation humaine là où ça compte. Nous faisons rouler nos propres entreprises sur une équipe d'agents supervisée, et nous ne construisons pour vous que ce qui fonctionne déjà pour nous.",
+            progAgTerms: "Chiffré au-dessus de la moyenne du marché, délibérément. Les agents bon marché coûtent cher plus tard. La supervision, la sécurité et une équipe canadienne nommée sont incluses dès le premier jour, jamais vendues séparément. Nous acceptons un petit nombre de constructions d'agents chaque trimestre, et nous les construisons une à la fois.",
+            progAgCta: "Demander un appel découverte",
+            detBtn: "Découvrir ce programme",
+            progHint: "Ouvrez un programme pour voir son prix et tout ce qu'il inclut — le tout, en un seul toucher.",
             howKicker: "Comment ça fonctionne",
             howTitle: "La valeur d'abord. La vente ensuite, si elle a du sens.",
             howLead: "La même méthode que celle des lancements de nos clients : montrer votre situation avec des faits, faire la preuve sur un petit pas, et seulement ensuite parler de forfait.",
@@ -1807,7 +2021,7 @@
             heroTitle: "Su trabajo, presentado a la <em>altura</em> que merece.",
             heroSub: "Vea el trabajo que entregamos a nuestros clientes, en vivo, empresa por empresa, antes de pedir un presupuesto: eso es lo que prueba lo que sabemos hacer.",
             heroCta1: "Ver el portafolio en vivo", heroCta2: "Pedir la auditoría gratuita", proofLabel: "Trabajo real, público y verificable:",
-            proof1: "atención en los tres idiomas", proof2: "casos de clientes, en vivo y públicos", proof3n: "Proceso", proof3: "plazos e informes, sin promesas vacías",
+            proof1: "atención en los cuatro idiomas", proof2: "casos de clientes, en vivo y públicos", proof3n: "Proceso", proof3: "plazos e informes, sin promesas vacías",
             heroCaption: "Alvora: el amanecer. El comienzo de un nuevo día para su empresa.",
             bandQuote: "En 50 milisegundos, un visitante ya juzgó el aspecto de su sitio, antes de leer una sola palabra.",
             bandSub: "¿Qué está diciendo su sitio hoy? Descúbralo en la auditoría rápida y gratuita: tres correcciones concretas para su sitio y su Google, por nuestra cuenta.",
@@ -1843,7 +2057,7 @@
             reg6Title: "Canadá y Estados Unidos", reg6Desc: "Nuestra base: de aquí vienen los casos en vivo de esta página, y es este estándar el que llevamos a cada nuevo mercado.",
             globS1n: "Varios países", globS1: "una sola estrategia, adaptada por mercado",
             globS2n: "Millones de empresas", globS2: "el mercado que una campaña bien segmentada puede alcanzar",
-            globS3n: "EN · FR · ES +", globS3: "atención y contenido en el idioma de cada público",
+            globS3n: "EN · FR · ES · PT", globS3: "atención y contenido en el idioma de cada público",
             pkgPlus: "<b>El plus, sin costo de entrada:</b> en los planes mensuales, la recepcionista con IA puede demostrarse en su propia empresa antes de entrar en el paquete — usted la escucha atendiendo con el nombre de su empresa y decide con calma. Lo que sostiene la alianza sigue siendo lo esencial: marketing, servicio y el acompañamiento de cada mes.",
             faq5Q: "¿Cómo funciona la recepcionista con IA?",
             faq5A: "Sin cambiar su número: cuando usted no puede atender, la llamada se deriva a la recepcionista, que atiende con el nombre de su empresa, responde lo básico, anota recados y pedidos y pasa las urgencias a una persona. Por la mañana, usted recibe el informe de quién llamó y de qué se trató, por correo o WhatsApp. Es un plus de los planes mensuales — se puede demostrar en su empresa antes de decidir.",
@@ -1889,9 +2103,64 @@
             pkgStep5: "Premium", pkg5Title: "Socio de Crecimiento", perMonth3: "/mes",
             pkg5Desc: "Estrategia, ejecución y tecnología juntas, con pocos cupos: el método detrás de nuestros casos de éxito, aplicado a su empresa, con reunión estratégica mensual.",
             pkgNote: "Precios en dólares estadounidenses, antes de impuestos. Cada propuesta confirma los valores por escrito. Mínimo honesto de tres meses y, después, mes a mes, sin fidelidad depredadora.", pkgFree: "Gratis", pkgCtaAudit: "Empezar con la auditoría gratuita", pkgCtaCall: "Reservar una llamada",
-            buyProgTitle: "El programa completo", buyProgBtn: "Comprar el programa completo",
+            buyProgTitle: "El programa completo", buyProgBtn: "Pague aquí · US$799/mes",
             payConditions: "Opciones de pago: con tarjeta, por factura o previa consulta. Consulte las condiciones aplicables.",
-            buyRecTitle: "La recepcionista con IA, por separado", buyRecBtnM: "Suscribirse · US$79/mes", buyRecBtnY: "Suscribirse · US$499/año",
+            buyRecTitle: "La recepcionista con IA, por separado", buyRecBtnM: "Pague aquí · US$79/mes", buyRecBtnY: "Pague aquí · US$499/año",
+            perYear: "/año",
+            buyRecStep: "Por separado",
+            buyProgStep: "El programa",
+            buyIncludes: "Lo que usted recibe",
+            buyProgIncludes: "Lo que reúne el programa",
+            buyRecI1: "Una recepcionista que responde 24/7, en inglés, francés, español y portugués — sin cambiar su número",
+            buyRecI2: "Cada llamada atendida con el nombre de su empresa",
+            buyRecI3: "Respuestas a las preguntas habituales de quienes llaman — sus horarios, sus precios y cómo agendar una visita o un servicio",
+            buyRecI4: "Mensajes y solicitudes tomados, con el nombre y el contacto de quien llama registrados",
+            buyRecI5: "Las urgencias pasadas a usted, o a quien usted nombre, de inmediato",
+            buyRecI6: "Un resumen en la mañana de cada llamada, por correo electrónico o WhatsApp",
+            buyProgI1: "Sitio web construido o reconstruido y mantenido al día, con agendamiento en línea para sus clientes",
+            buyProgI2: "La facturación de sus clientes configurada en su propia cuenta de Stripe: planes por frecuencia, facturas y recibos, cargos el día que usted fije",
+            buyProgI3: "Perfil de Empresa de Google completado y cuidado, con solicitudes de reseñas enviadas después de cada trabajo terminado — la misma petición honesta a cada cliente",
+            buyProgI4: "Un motor de contenido a partir de su trabajo real: publicaciones de antes y después, con fotos utilizadas solo con su autorización",
+            buyProgI5: "Un calendario anual de campañas y sus campañas de Meta gestionadas para usted en su mercado (su presupuesto publicitario es siempre suyo, pagado directamente por usted — nunca a través de Alvora)",
+            buyProgI6: "La recepcionista con IA de Alvora incluida, que responde en su línea 24/7 en el idioma de quien llama",
+            buyProgI7: "Un informe mensual sencillo de lo que se hizo para usted",
+            buyRecFineM: "Facturado mensualmente, US$79. Precios en dólares estadounidenses, antes de impuestos.",
+            buyRecFineY: "Facturado una vez al año, US$499. Precios en dólares estadounidenses, antes de impuestos.",
+            buyProgFine: "Facturado mensualmente, US$799. Precios en dólares estadounidenses, antes de impuestos.",
+            payMethods: "Pague con tarjeta o Apple Pay — pago seguro con Stripe.",
+            progKicker: "Los programas, en detalle",
+            progTitle: "Lo que hace cada programa, completo.",
+            detHow: "Cómo funciona",
+            detHowFull: "Cómo se construye el programa",
+            detTerms: "Condiciones",
+            detStart: "El inicio",
+            progRecTitle: "Recepcionista con IA",
+            progRecSpec: "Su teléfono respondido 24/7, con el nombre de su empresa — en inglés, francés, español y portugués. Preguntas respondidas, citas agendadas, urgencias pasadas a usted de inmediato, y un resumen escrito de cada llamada. Su número se mantiene igual.",
+            progRecIntro: "El teléfono suena a las 9 p.m., un domingo, mientras usted está con un cliente. Nadie responde — y quien llama prueba con la siguiente empresa. La Recepcionista con IA de Alvora responde en su línea las 24 horas, en el idioma de quien llama, para que esa llamada nunca sea la que usted pierde.",
+            progRecAnnual: "O US$499 por el año — la misma recepcionista, un solo pago en lugar de US$948, con reembolso prorrateado si usted sale antes.",
+            progRecHow: "Cuando usted no puede responder, la llamada se transfiere a la recepcionista. Ella responde, toma el mensaje o la solicitud, y pasa las urgencias a una persona de inmediato. Su número se mantiene igual.",
+            progRecTerms: "El plan mensual comienza con un período inicial de tres meses; después funciona mes a mes, y usted puede terminarlo con 30 días de aviso por correo electrónico — sin multa. En el plan anual, si usted termina antes, los meses no usados se reembolsan, cobrando solo el tiempo usado a la tarifa mensual.",
+            progRecHear: "Escúchela primero: la recepcionista puede demostrarse en vivo, respondiendo como su empresa, antes de que usted decida nada.",
+            progFullSpec: "Toda su presencia, gestionada por usted: sitio web construido y mantenido al día, perfil de Google completado y cuidado, la recepcionista con IA incluida, su facturación en su propio Stripe, contenido a partir de su trabajo real, campañas gestionadas, y un informe de una página cada mes. En vivo en 14 días, o su primer mes es gratis.",
+            progFullIntro: "Lunes, 8 a.m.: un cliente busca su empresa en Google y encuentra a su competidor. Esa tarde, otro cliente llama mientras usted está con un cliente — y nadie responde. Para el viernes, esos dos silencios le han costado trabajo que usted nunca supo que existía.",
+            progFullIntro2: "Desde el día en que comienza el programa, su empresa es respondida, encontrada y presentada como lo son las empresas establecidas — cada día, sin que usted contrate a nadie para hacerlo. El Programa Completo es nuestro programa completo de presencia digital y crecimiento.",
+            progFullHow: "Sus cuentas son siempre suyas: sitio web, perfiles, facturación y datos se abren a su nombre, desde el primer día. El programa comienza con un período mínimo de tres meses; después, funciona mes a mes.",
+            progFullSprint: "El programa comienza con el Sprint de Lanzamiento, nuestra etapa de incorporación con nombre propio, con un costo de US$499. Construimos o reconstruimos su sitio web, limpiamos y completamos su Perfil de Empresa de Google, entrenamos a su recepcionista en sus servicios, sus horarios y sus reglas, hacemos llamadas de prueba en vivo con usted y configuramos sus solicitudes de reseñas. El costo se elimina por completo cuando usted prepaga seis meses del programa, y se acredita por completo contra su cuarto mes en la facturación mensual. Desde el día en que su lista está completa, su sitio web, su Perfil de Empresa de Google y su recepcionista están en vivo en 14 días — si no cumplimos esa fecha, su primer mes no le cuesta nada.",
+            progFullTerms: "Después de los primeros tres meses, usted puede pausar el programa cuando su temporada se desacelera, y sus días no usados quedan guardados hasta doce meses, listos para cuando regrese. También puede bajar a la Recepcionista por separado y mantener sus teléfonos respondidos. El programa cubre una empresa, un sitio web y un perfil de ubicación: hasta ocho publicaciones en redes sociales por mes, hasta dos campañas publicitarias gestionadas a la vez y hasta cuatro actualizaciones de contenido del sitio por mes. El trabajo más allá de esos límites se cotiza por escrito antes de comenzar, para que su precio mensual nunca cambie por sorpresa.",
+            progFullHear: "Empiece escuchándola: la recepcionista puede demostrarse en vivo, respondiendo como su empresa, antes de que usted decida nada.",
+            progAgStep: "A medida",
+            progAgTitle: "Agentes de IA a medida",
+            progAgSpec: "Un agente de IA construido para un trabajo en su empresa, con un alcance escrito y un precio fijo que usted aprueba antes de construir — supervisado por un equipo canadiense con nombre, con un informe mensual.",
+            progAgLead: "Imagine un martes, dentro de tres meses. Cada consulta respondida. Cada cliente potencial seguido. Cada rutina verificada antes de que usted llegue. Eso no es más software en su estante. Eso es un agente, construido alrededor de un trabajo en su empresa, entrenado en su forma de trabajar y supervisado por personas cuyos nombres usted conoce.",
+            progAgPrice: "Construcción de Agente, desde US$5,900 · Cuidado del Agente, US$399/mes",
+            progAgI1: "Responde, hace seguimiento e informa: el trabajo hecho a diario, sin que haya que recordárselo",
+            progAgI2: "Alcance escrito y precio fijo, aprobados por usted antes de construir",
+            progAgI3: "Un informe mensual que se lee en dos minutos: qué atendió, qué encontró, qué necesita de usted",
+            progAgHow: "Un agente, un trabajo, un alcance escrito que usted aprueba antes de construir, y aprobación humana donde importa. Dirigimos nuestras propias empresas con un equipo de agentes supervisado, y construimos para usted solo lo que ya funciona para nosotros.",
+            progAgTerms: "Con precio por encima del promedio del mercado, deliberadamente. Los agentes baratos salen caros después. Supervisión, seguridad y un equipo canadiense con nombre están incluidos desde el primer día, nunca vendidos por separado. Aceptamos un número pequeño de construcciones de agentes cada trimestre, y las construimos de una en una.",
+            progAgCta: "Solicitar una llamada de descubrimiento",
+            detBtn: "Descubrir este programa",
+            progHint: "Abra un programa para ver su precio y todo lo que incluye — todo, a un toque.",
             howKicker: "Cómo funciona", howTitle: "Valor primero. Venta después, si tiene sentido.",
             howLead: "El mismo método que usamos en los lanzamientos de nuestros clientes: mostrar su situación con hechos, probar en un paso pequeño y solo entonces hablar de paquete.",
             how1Title: "Auditoría rápida gratuita",
@@ -1979,6 +2248,353 @@
             ex3Title: "Asesoría empresarial",
             ex3Desc: "Para quien abre su propia empresa digital: una asesoría personal, atendida por WhatsApp, que empieza por la persona — tiempo, talentos, reserva y apoyo — antes de hablar de negocios. Sin promesa de ingresos garantizados, nunca.",
             ex3Link: "Responder el cuestionario de perfil"
+          },
+          pt: {
+            navServices: "Serviços",
+            navPackages: "Pacotes",
+            navCases: "Casos",
+            navPlatform: "Plataforma",
+            navAudit: "Auditoria gratuita",
+            navOffer: "A oferta",
+            navClient: "Área do Cliente",
+            navServices2: "Serviços",
+            navPackages2: "Pacotes",
+            navCases2: "Casos de sucesso",
+            navPlatform2: "A plataforma",
+            navAudit2: "Auditoria gratuita",
+            navOffer2: "A oferta",
+            navClient2: "Área do Cliente",
+            heroKicker: "Empresa de marketing e tecnologia · Canadá",
+            stdKicker: "O diferencial Alvora",
+            stdTitle: "Uma casa boutique, não uma linha de produção.",
+            stdLead: "A Alvora atende poucas empresas por vez, de propósito. É assim que cada cliente recebe o que o mercado costuma reservar às grandes contas: estratégia pensada para o seu caso, execução cuidada em cada detalhe e um único padrão de qualidade — o mesmo que você vê nos casos ao vivo desta página.",
+            stdSign: "O premium nunca se anuncia. Ele se reconhece: no acabamento, no cuidado e no trabalho entregue.",
+            std1: "<b>Carteira limitada, atenção total.</b> Aceitamos um número pequeno de clientes por vez. Quem entra é atendido pela equipe que construiu os nossos casos — nunca por uma fila de atendimento.",
+            std2: "<b>Quem planeja, entrega.</b> Nada de vender com uma equipe e entregar com outra: a mesma equipe acompanha a sua empresa, da primeira análise ao relatório de cada mês.",
+            std3: "<b>Um só padrão, em tudo.</b> Site, vídeo, textos e relatórios seguem a mesma exigência dos nossos casos ao vivo. O que não estiver nesse nível, não sai da casa.",
+            std4: "<b>Discrição, sem alarde.</b> Não gritamos promessas nem fazemos barulho. Uma empresa premium se reconhece pelo trabalho — e o nosso está ao vivo, para quem quiser conferir.",
+            heroTitle: "Seu trabalho, apresentado no <em>nível</em> que ele merece.",
+            heroSub: "Veja o trabalho que entregamos aos nossos clientes, ao vivo, empresa por empresa, antes de pedir um orçamento: é isso que prova o que sabemos fazer.",
+            heroCta1: "Ver o portfólio ao vivo",
+            heroCta2: "Pedir a auditoria gratuita",
+            proofLabel: "Trabalho real, público e verificável:",
+            proof1: "atendimento nas quatro línguas",
+            proof2: "casos de clientes, ao vivo e públicos",
+            proof3n: "Processo",
+            proof3: "prazos e relatórios, sem promessas vazias",
+            heroCaption: "Alvora: o amanhecer. O começo de um novo dia para a sua empresa.",
+            bandQuote: "Em 50 milissegundos, um visitante já julgou a aparência do seu site — antes de ler uma única palavra.",
+            bandSub: "O que o seu site está dizendo hoje? Descubra na auditoria rápida e gratuita: três correções concretas para o seu site e o seu Google, por nossa conta.",
+            bandCta: "Pedir minha auditoria",
+            bandSource: "Fonte: Lindgaard et al. (2006), Behaviour & Information Technology — Carleton University, Ottawa.",
+            strip1: "Automação e IA",
+            strip2: "Vídeo curto",
+            strip3: "Presença mensal",
+            strip4: "Um site que traz pedidos",
+            strip5: "Auditoria gratuita como porta de entrada",
+            navGlobal: "Alcance global",
+            navGlobal2: "Alcance global",
+            proof4n: "Global",
+            proof4: "campanhas em vários países, a partir do Canadá",
+            strip6: "Recepcionista de IA, 24/7",
+            strip7: "Campanhas em vários países",
+            aboutP4: "<b>Do Canadá para o mundo.</b> A operação é canadense e remota: o mesmo sistema de marketing, atendimento e acompanhamento mensal foi desenhado para campanhas em vários países ao mesmo tempo, com a mensagem adaptada a cada mercado, língua e fuso horário.",
+            svc1i0: "Uma recepcionista de IA na linha telefônica da sua empresa: atende 24/7, anota recados e pedidos e passa as urgências para uma pessoa — sem você trocar de número",
+            plusKicker: "Um plus da Alvora",
+            plusTitle: "Recepcionista de IA: nenhuma chamada sem resposta.",
+            plusLead: "Este é o nosso plus demonstrável: em uma conversa curta, mostramos a recepcionista atendendo pela sua empresa, ao vivo. Ela não substitui o nosso trabalho de marketing e de fidelização mensal — ela o completa, cuidando do telefone enquanto você cuida da operação.",
+            plusS1: "<b>Sua linha, sem trocar de número.</b> As chamadas são transferidas para a recepcionista sempre que você não puder atender — à noite, nos fins de semana ou no meio de um serviço. Nenhum sistema telefônico novo para aprender.",
+            plusS2: "<b>Ela atende como a sua empresa atende.</b> Recebe quem liga com o nome da sua empresa, responde o que foi treinada para responder e registra nome, pedido e contato — na língua de quem ligou.",
+            plusS3: "<b>Urgências não esperam.</b> Tudo o que é urgente é passado na hora para você ou para quem você indicar, por ligação ou mensagem.",
+            plusS4: "<b>De manhã, o resumo na sua mão.</b> Você recebe o relatório das chamadas por e-mail ou WhatsApp: quem ligou, o que pediu e qual é o próximo passo. Nada se perde, nada fica sem resposta.",
+            plusNote: "Um atendimento que nunca falta e nunca se atrasa — e que deixa em cada cliente a sensação de ter chegado a uma empresa maior e mais bem organizada.",
+            rcTitle: "O relatório da manhã",
+            rcTag: "Exemplo de demonstração",
+            rcSub: "É assim que chega o resumo das chamadas da sua empresa — por e-mail ou WhatsApp, no começo do dia.",
+            rc1Who: "08:12 · Pedido de orçamento",
+            rc1St: "Lead novo",
+            rc1What: "Um cliente pediu um orçamento e deixou telefone e e-mail. Retorno sugerido: hoje, até o meio-dia.",
+            rc2Who: "09:47 · Dúvida sobre horários",
+            rc2St: "Respondida",
+            rc2What: "Respondida na própria chamada, com as informações da sua empresa. Nenhuma ação necessária.",
+            rc3Who: "21:36 · Chamada fora de horário",
+            rc3St: "Recado anotado",
+            rc3What: "Atendida pela recepcionista, recado completo registrado. Antes, essa chamada simplesmente se perdia.",
+            rc4Who: "Urgente · um vazamento",
+            rc4St: "Transferida",
+            rc4What: "Passada na hora para a pessoa de plantão que você indicou, com o resumo da conversa.",
+            rcFoot: "Exemplo ilustrativo de demonstração, com dados fictícios — o relatório real traz as chamadas da sua empresa.",
+            globKicker: "Alcance internacional",
+            globTitle: "Uma campanha, vários países.",
+            globLead: "A Alvora opera a partir do Canadá, de forma remota, e foi desenhada para ir além de um único mercado. O mesmo sistema — site, Google, conteúdo, atendimento com IA e acompanhamento mensal — pode ser lançado em vários países ao mesmo tempo, com a mensagem adaptada a cada língua, cultura e fuso horário. É assim que uma empresa local passa a falar com um mercado de milhões de empresas, em centenas de segmentos.",
+            reg1Title: "Europa",
+            reg1Desc: "Mercados com alta demanda por atendimento e serviços bem organizados — o perfil em que a presença digital e a resposta rápida fazem mais diferença.",
+            reg2Title: "América Latina e Caribe",
+            reg2Desc: "O francês e o espanhol são línguas da casa: campanhas escritas na língua do cliente, nunca traduzidas às pressas.",
+            reg3Title: "África",
+            reg3Desc: "Mercados em crescimento acelerado, onde o celular é o primeiro — muitas vezes o único — canal entre a empresa e os seus clientes.",
+            reg4Title: "Oriente Médio",
+            reg4Desc: "Empresas de serviços em expansão acelerada, com expectativa alta de atendimento: a resposta imediata vira vantagem competitiva.",
+            reg5Title: "Ásia e Oceania",
+            reg5Desc: "Fusos horários diferentes deixam de ser problema quando o atendimento funciona 24/7 e o relatório chega de manhã, onde quer que você esteja.",
+            reg6Title: "Canadá e Estados Unidos",
+            reg6Desc: "A nossa base: é daqui que vêm os casos ao vivo desta página, e é esse padrão que levamos a cada novo mercado.",
+            globS1n: "Vários países",
+            globS1: "uma só estratégia, adaptada a cada mercado",
+            globS2n: "Milhões de empresas",
+            globS2: "o mercado que uma campanha bem direcionada pode alcançar",
+            globS3n: "EN · FR · ES · PT",
+            globS3: "atendimento e conteúdo na língua de cada público",
+            pkgPlus: "<b>O plus, sem custo de entrada:</b> nos planos mensais, a recepcionista de IA pode ser demonstrada na sua própria empresa antes de entrar no pacote — você a ouve atendendo com o nome da sua empresa e decide com calma. O que sustenta a parceria continua sendo o essencial: marketing, atendimento e o acompanhamento de cada mês.",
+            faq5Q: "Como funciona a recepcionista de IA?",
+            faq5A: "Sem trocar o seu número: quando você não pode atender, a chamada é transferida para a recepcionista, que atende com o nome da sua empresa, resolve o básico, anota recados e pedidos e passa as urgências para uma pessoa. De manhã, você recebe o relatório de quem ligou e do que foi tratado, por e-mail ou WhatsApp. É um plus dos planos mensais — e pode ser demonstrado na sua empresa antes de você decidir.",
+            faq6Q: "Vocês atendem empresas em outros países?",
+            faq6A: "Sim. Operamos a partir do Canadá, de forma remota, e o nosso sistema foi desenhado para campanhas em vários países ao mesmo tempo — Europa, América Latina, África, Oriente Médio, Ásia e Oceania — com conteúdo e atendimento adaptados à língua e ao fuso horário de cada mercado.",
+            aboutKicker: "Quem somos",
+            aboutTitle: "Um portfólio real: o trabalho dos nossos clientes, ao vivo.",
+            aboutLead: "Somos a Alvora, uma empresa canadense de marketing e tecnologia. Nada de teoria nem de casos emprestados: o nosso portfólio é o trabalho entregue a clientes reais, ao vivo e público, para você conferir empresa por empresa. Um deles é a CST, uma escola de formação de superintendentes: marca, site trilíngue, funil de conteúdo, curso completo e aplicativo, construídos para o seu lançamento mundial — um caso de sucesso que você pode verificar agora mesmo.",
+            aboutP1: "<b>Começamos pelo setor que conhecemos por dentro.</b> Condomínios e gestão imobiliária são a nossa porta de entrada: é de lá que vêm alguns dos nossos casos mais fortes, a CST entre eles. A partir daí, a oferta se abre para qualquer segmento, em qualquer país que possamos atender bem.",
+            aboutP2: "<b>Empresas de imigrantes, na própria língua.</b> Atendemos em francês e espanhol quem está construindo uma empresa no Canadá, nos Estados Unidos e na Europa — uma diferença que quase nenhuma agência local oferece.",
+            aboutP3: "<b>Serviços primeiro, plataforma com o tempo.</b> Hoje entregamos com as melhores ferramentas do mercado. Amanhã, as automações que se repetem viram a nossa própria plataforma.",
+            svcKicker: "O que fazemos",
+            svcTitle: "Marketing, presença e atendimento — um único sistema.",
+            svcLead: "O coração da Alvora é marketing, atendimento e acompanhamento mensal: é isso que faz a sua empresa ser encontrada, bem apresentada e lembrada. Cada frente resolve uma dor real de quem tem pouco tempo — clientes esperando resposta, ninguém vendo a empresa, uma presença parada no tempo. E, dentro desse sistema, a recepcionista de IA entra como um plus: pode ser demonstrada na sua empresa, ao vivo, antes de qualquer decisão.",
+            svc1Title: "Automação e IA",
+            svc1Tag: "Nenhum cliente esperando resposta.",
+            svc1Desc: "Sistemas que atendem, respondem e organizam enquanto você cuida da operação. Tudo configurado na sua conta, com os seus dados e o seu conteúdo.",
+            svc1i1: "Um agente de atendimento no seu site, que responde a partir do conteúdo da sua própria empresa e passa para uma pessoa o que não souber responder",
+            svc1i2: "Leads novos respondidos em minutos e registrados em um CRM organizado",
+            svc1i3: "Pedidos automáticos de avaliação no Google, com respostas assistidas",
+            svc1i4: "Cuidado mensal das automações, com um relatório do que elas fizeram por você",
+            svc2Title: "Vídeo curto como serviço",
+            svc2Tag: "Reels que ensinam, em vez de gritar.",
+            svc2Desc: "Vídeos mensais produzidos pela mesma linha de produção que faz os vídeos dos nossos clientes: roteiros profissionais, narração cuidada e versões na língua do seu público.",
+            svc2i1: "Roteiros que mostram o que a sua empresa sabe fazer, sem truques e sem exagero",
+            svc2i2: "Produção completa: roteiro, narração, edição e legendas",
+            svc2i3: "Versões em inglês, francês, espanhol e português, quando o seu público pedir",
+            svc2PriceN: "Dentro do pacote Presença",
+            svc3Title: "Presença mensal",
+            svc3Tag: "Sua empresa bem apresentada, todo mês.",
+            svc3Desc: "O essencial bem feito, sem você precisar pensar nisso: site em ordem, Google cuidado, canais sociais vivos e um relatório mensal simples.",
+            svc3i1: "Site profissional mantido e atualizado",
+            svc3i2: "O perfil da sua empresa no Google cuidado e atualizado",
+            svc3i3: "Dois canais sociais com 8 a 12 peças por mês, no padrão que você vê nos nossos casos",
+            svc3i4: "Um relatório mensal simples, agradável de ler",
+            pkgKicker: "Pacotes e preços",
+            pkgTitle: "Preço fechado, escopo por escrito.",
+            pkgLead: "Trabalhamos com pacotes, nunca com horas avulsas. Você sabe desde o início o que está incluído, o que não está e quanto custa. As suas contas são sempre suas: site, anúncios, perfis e dados ficam no seu nome.",
+            pkg0Badge: "Comece aqui",
+            pkgStep0: "Entrada",
+            pkg0Title: "Auditoria rápida",
+            pkg0Desc: "Uma análise breve da sua presença pública, site, perfil do Google e canais sociais, com três correções práticas para usar de imediato. Chega em até dois dias úteis e é sua, você trabalhe conosco ou não.",
+            pkgStep1: "Piloto pago",
+            pkg1Title: "Auditoria Digital Completa",
+            pkg1Desc: "Site, Google, canais sociais e concorrência local em um relatório por escrito, com um plano de 90 dias e uma reunião de entrega. O valor é abatido integralmente se você fechar um pacote em até 30 dias.",
+            pkgStep2: "Projeto",
+            pkg2Title: "Site que Gera Pedidos",
+            pkg2Desc: "Um site profissional de 5 a 10 páginas, perfil do Google configurado, formulário com resposta automática e uma hora de treinamento para você usar tudo sem depender de ninguém — construído para transformar visitas em pedidos de orçamento.",
+            pkgStep3: "Mensal",
+            pkg3Title: "Presença",
+            perMonth: "/mês",
+            pkg3Desc: "Site cuidado, perfil do Google em ordem, dois canais sociais com conteúdo regular, vídeo curto e o relatório mensal simples.",
+            pkgStep3b: "Mensal",
+            pkg4Title: "Crescimento",
+            perMonth2: "/mês",
+            pkg4Desc: "Tudo o que há no Presença, mais gestão de anúncios no Meta e no Google e conteúdo reforçado, com reunião mensal. O orçamento de anúncios é seu, pago por você, na sua conta.",
+            pkgStep5: "Premium",
+            pkg5Title: "Parceiro de Crescimento",
+            perMonth3: "/mês",
+            pkg5Desc: "Estratégia, execução e tecnologia juntas, com poucas vagas: o método por trás dos nossos casos de sucesso, aplicado à sua empresa, com reunião estratégica mensal.",
+            pkgNote: "Preços em dólares americanos, antes dos impostos. Cada proposta confirma os valores por escrito. Um mínimo honesto de três meses e, depois, mês a mês, sem fidelidade predatória.",
+            pkgFree: "Grátis",
+            pkgCtaAudit: "Começar pela auditoria gratuita",
+            pkgCtaCall: "Agendar uma chamada",
+            buyProgTitle: "O Programa Completo",
+            buyProgBtn: "Pague aqui · US$799/mês",
+            payConditions: "Formas de pagamento: no cartão, por fatura ou mediante consulta. Consulte as condições aplicáveis.",
+            buyRecTitle: "A recepcionista de IA, avulsa",
+            buyRecBtnM: "Pague aqui · US$79/mês",
+            buyRecBtnY: "Pague aqui · US$499/ano",
+            perYear: "/ano",
+            buyRecStep: "Avulsa",
+            buyProgStep: "O programa",
+            buyIncludes: "O que você recebe",
+            buyProgIncludes: "O que o programa reúne",
+            buyRecI1: "Uma recepcionista que atende 24/7, em inglês, francês, espanhol e português — sem trocar o seu número",
+            buyRecI2: "Toda chamada atendida com o nome da sua empresa",
+            buyRecI3: "Respostas às perguntas do dia a dia de quem liga — os seus horários, os seus preços e como agendar uma visita ou um serviço",
+            buyRecI4: "Recados e pedidos anotados, com o nome e o contato de quem ligou registrados",
+            buyRecI5: "Urgências passadas para você, ou para quem você indicar, na hora",
+            buyRecI6: "Um resumo de manhã de cada chamada, por e-mail ou WhatsApp",
+            buyProgI1: "Site construído ou reconstruído e mantido atualizado, com agendamento online para os seus clientes",
+            buyProgI2: "A cobrança dos seus clientes configurada na sua própria conta Stripe: planos por frequência, faturas e recibos, cobranças no dia que você definir",
+            buyProgI3: "Perfil de Empresa do Google completo e cuidado, com pedidos de avaliação enviados depois de cada trabalho concluído — o mesmo pedido honesto a cada cliente",
+            buyProgI4: "Um motor de conteúdo a partir do seu trabalho real: publicações de antes e depois, com fotos usadas somente com a sua autorização",
+            buyProgI5: "Um calendário anual de campanhas e as suas campanhas da Meta gerenciadas para você no seu mercado (o seu orçamento de publicidade é sempre seu, pago diretamente por você — nunca por meio da Alvora)",
+            buyProgI6: "A recepcionista de IA da Alvora incluída, atendendo a sua linha 24/7 na língua de quem liga",
+            buyProgI7: "Um relatório mensal simples do que foi feito para você",
+            buyRecFineM: "Cobrança mensal, US$79. Preços em dólares americanos, antes de impostos.",
+            buyRecFineY: "Cobrança uma vez por ano, US$499. Preços em dólares americanos, antes de impostos.",
+            buyProgFine: "Cobrança mensal, US$799. Preços em dólares americanos, antes de impostos.",
+            payMethods: "Pague com cartão ou Apple Pay — pagamento seguro pela Stripe.",
+            progKicker: "Os programas, em detalhe",
+            progTitle: "O que cada programa faz, por completo.",
+            detHow: "Como funciona",
+            detHowFull: "Como o programa é construído",
+            detTerms: "Condições",
+            detStart: "O começo",
+            progRecTitle: "Recepcionista de IA",
+            progRecSpec: "O seu telefone atendido 24/7, com o nome da sua empresa — em inglês, francês, espanhol e português. Perguntas respondidas, compromissos agendados, urgências passadas para você na hora, e um resumo escrito de cada chamada. O seu número continua o mesmo.",
+            progRecIntro: "O telefone toca às 9 da noite, num domingo, enquanto você está com um cliente. Ninguém atende — e quem ligou tenta a próxima empresa. A Recepcionista de IA da Alvora atende a sua linha dia e noite, na língua de quem liga, para que essa chamada nunca seja a que você perde.",
+            progRecAnnual: "Ou US$499 pelo ano — a mesma recepcionista, um pagamento só em vez de US$948, com reembolso proporcional se você sair antes.",
+            progRecHow: "Quando você não pode atender, a chamada é transferida para a recepcionista. Ela atende, anota o recado ou o pedido, e passa as urgências para uma pessoa na hora. O seu número continua o mesmo.",
+            progRecTerms: "O plano mensal começa com um período inicial de três meses; depois ele roda mês a mês, e você pode encerrar com 30 dias de aviso por e-mail — sem multa. No plano anual, se você encerrar antes, os meses não usados são reembolsados, cobrando só o tempo usado na taxa mensal.",
+            progRecHear: "Ouça ela primeiro: a recepcionista pode ser demonstrada ao vivo, atendendo como a sua empresa, antes de você decidir qualquer coisa.",
+            progFullSpec: "A sua presença inteira, cuidada para você: site construído e mantido atualizado, perfil do Google completo e cuidado, a recepcionista de IA incluída, a sua cobrança no seu próprio Stripe, conteúdo a partir do seu trabalho real, campanhas gerenciadas, e um relatório de uma página todo mês. No ar em 14 dias, ou o seu primeiro mês é grátis.",
+            progFullIntro: "Segunda-feira, 8 da manhã: um cliente procura a sua empresa no Google e encontra o seu concorrente. Naquela tarde, outro cliente liga enquanto você está com um cliente — e ninguém atende. Na sexta-feira, esses dois silêncios custaram a você trabalho que você nunca soube que existia.",
+            progFullIntro2: "Do dia em que o programa começa, a sua empresa é atendida, encontrada e apresentada do jeito que as empresas estabelecidas são — todo dia, sem você contratar ninguém para fazer isso. O Programa Completo é o nosso programa completo de presença digital e crescimento.",
+            progFullHow: "As suas contas são sempre suas: site, perfis, cobrança e dados são abertos no seu nome, desde o primeiro dia. O programa começa com um período mínimo de três meses; depois disso, ele roda mês a mês.",
+            progFullSprint: "O programa começa com o Sprint de Lançamento, a nossa etapa de entrada com nome próprio, com uma taxa de US$499. Nós construímos ou reconstruímos o seu site, organizamos e completamos o seu Perfil de Empresa do Google, treinamos a sua recepcionista nos seus serviços, horários e regras, fazemos chamadas de teste ao vivo com você e configuramos os seus pedidos de avaliação. A taxa é cancelada por completo quando você antecipa seis meses do programa, e creditada por completo no seu quarto mês na cobrança mensal. Do dia em que a sua lista fica completa, o seu site, o seu Perfil de Empresa do Google e a sua recepcionista entram no ar em 14 dias — se a gente perder essa data, o seu primeiro mês não custa nada.",
+            progFullTerms: "Depois dos primeiros três meses, você pode pausar quando a sua temporada desacelera, e os seus dias não usados ficam guardados por até doze meses, prontos para quando você voltar. Você também pode descer para a Recepcionista avulsa e manter os seus telefones atendidos. O programa cobre uma empresa, um site e um perfil de localização: até oito publicações em redes sociais por mês, até duas campanhas de publicidade gerenciadas por vez e até quatro atualizações de conteúdo do site por mês. Trabalho além desses limites é orçado por escrito antes de começar, para que o seu preço mensal nunca mude de surpresa.",
+            progFullHear: "Comece ouvindo ela: a recepcionista pode ser demonstrada ao vivo, atendendo como a sua empresa, antes de você decidir qualquer coisa.",
+            progAgStep: "Sob medida",
+            progAgTitle: "Agentes de IA sob medida",
+            progAgSpec: "Um agente de IA construído para um trabalho na sua empresa, com escopo por escrito e preço fixo que você aprova antes de construirmos — supervisionado por uma equipe canadense com nome, com um relatório mensal.",
+            progAgLead: "Imagine uma terça-feira, daqui a três meses. Toda consulta respondida. Todo contato acompanhado. Toda rotina conferida antes de você chegar. Isso não é mais um software na sua prateleira. Isso é um agente, construído em torno de um trabalho na sua empresa, treinado no seu jeito de trabalhar e supervisionado por pessoas cujos nomes você conhece.",
+            progAgPrice: "Construção de Agente, a partir de US$5,900 · Cuidado do Agente, US$399/mês",
+            progAgI1: "Responde, acompanha e relata: o trabalho feito todo dia, sem precisar lembrar",
+            progAgI2: "Escopo por escrito e preço fixo, aprovados por você antes de construirmos",
+            progAgI3: "Um relatório mensal que você lê em dois minutos: o que ele tratou, o que ele encontrou, do que ele precisa de você",
+            progAgHow: "Um agente, um trabalho, um escopo por escrito que você aprova antes de construirmos, e aprovação humana onde importa. Nós rodamos as nossas próprias empresas com uma equipe de agentes supervisionada, e construímos para você somente o que já funciona para nós.",
+            progAgTerms: "Preço acima da média do mercado, de propósito. Agente barato sai caro depois. Supervisão, segurança e uma equipe canadense com nome estão incluídos desde o primeiro dia, nunca vendidos à parte. Nós aceitamos um número pequeno de construções de agentes por trimestre, e construímos uma de cada vez.",
+            progAgCta: "Pedir uma chamada de descoberta",
+            detBtn: "Conhecer este programa",
+            progHint: "Abra um programa para ver o preço e tudo o que ele inclui — tudo, a um toque.",
+            howKicker: "Como funciona",
+            howTitle: "Valor primeiro. Venda depois, se fizer sentido.",
+            howLead: "O mesmo método que usamos nos lançamentos dos nossos clientes: mostrar a sua situação com fatos, provar em um passo pequeno e só então falar de pacote.",
+            how1Title: "Auditoria rápida gratuita",
+            how1Desc: "Você pede pelo formulário desta página. Analisamos a presença pública da sua empresa e devolvemos três correções práticas por e-mail, em até dois dias úteis. Preparada por uma pessoa, não por um robô.",
+            how2Title: "Auditoria Completa",
+            how2Desc: "Se a rápida for útil e você quiser o quadro completo, a Auditoria Completa entrega um relatório por escrito e um plano de 90 dias. O relatório é seu, você feche ou não.",
+            how3Title: "Pacote mensal",
+            how3Desc: "Escopo fechado por escrito, execução todo mês e um relatório simples. Você acompanha tudo e pode sair depois do terceiro mês, sem taxa escondida.",
+            caseKicker: "Casos de sucesso",
+            caseTitle: "Não escute promessas. Veja a máquina funcionando.",
+            caseLead: "Cada caso abaixo é trabalho real, ao vivo: marcas, sites, conteúdo, funis e lançamentos construídos pela mesma equipe que vai cuidar da sua empresa. Confira você mesmo — site, Google e redes, do jeito que o seu cliente veria.",
+            case1Tag: "Formação profissional",
+            case1Desc: "Cliente da Alvora: uma escola de formação de superintendentes. Para o seu lançamento mundial, construímos marca, site trilíngue, funil de conteúdo gratuito, curso completo e aplicativo nas lojas.",
+            case1a: "Marca e site trilíngue",
+            case1b: "Funil e base de contatos",
+            case1c: "Curso e aplicativo",
+            case2Tag: "Método para condomínios · Brasil",
+            case2Desc: "Um produto de método canadense para síndicos e gestores de condomínios no Brasil, construído e lançado pela Alvora: marca, site completo em português, funil de vendas e um curso com certificado verificável.",
+            case2a: "Marca e site",
+            case2b: "Lançamento e funil de vendas",
+            case2c: "Curso e certificado",
+            case3Tag: "Empresa de limpeza · Toronto",
+            case3Desc: "O primeiro projeto de cliente da Alvora: uma empresa de limpeza de Toronto recebendo o seu novo site, a área do cliente e a gestão das redes sociais, com o mesmo padrão que aplicamos às nossas próprias marcas.",
+            case3a: "Site e área do cliente",
+            case3b: "Gestão de redes sociais",
+            case3c: "Fluxo de agendamento e contato",
+            case4Tag: "Boutique feminina · loja online",
+            case4Desc: "Uma boutique feminina estreando online com a Alvora: apresentação da marca, loja online e conteúdo, construídos no padrão premium da casa.",
+            case4a: "Marca e loja",
+            case4b: "Apresentação de produtos",
+            case4c: "Conteúdo",
+            platKicker: "A plataforma Alvora",
+            platTitle: "Serviços primeiro. Plataforma com o tempo.",
+            platLead: "A Alvora está sendo construída para virar uma plataforma, não para ficar só no serviço. O desenho combina o melhor de três referências mundiais, sem copiar o peso de nenhuma delas.",
+            model1Ref: "Referência: HubSpot",
+            model1Title: "Entrada simples e gratuita",
+            model1Desc: "Uma única plataforma, fácil de começar, com conteúdo que ensina o mercado. A nossa auditoria gratuita é essa porta: a empresa entra sem custo e cresce conosco.",
+            model2Ref: "Referência: Salesforce",
+            model2Title: "O cliente no centro",
+            model2Desc: "O cadastro do cliente organiza tudo: histórico, serviços, relatórios e próximos passos em um só lugar, com um ecossistema ao redor, sem a complexidade das plataformas gigantes.",
+            model3Ref: "Referência: Apollo.io",
+            model3Title: "Prospecção com dados reais",
+            model3Desc: "Um motor de prospecção com dados verificados e contato organizado, para que a Alvora e os seus clientes encontrem as empresas certas, na hora certa, sem listas compradas e sem spam.",
+            phase1Ph: "Fase 1 · Agora",
+            phase1Title: "Serviços",
+            phase1Desc: "Pacotes entregues com as melhores ferramentas do mercado. Caixa, prova e casos reais.",
+            phase2Ph: "Fase 2",
+            phase2Title: "Ferramentas próprias",
+            phase2Desc: "As automações e os agentes que mais se repetem entre os clientes viram ferramentas da casa.",
+            phase3Ph: "Fase 3",
+            phase3Title: "Plataforma",
+            phase3Desc: "Tudo junto em um único sistema, o cliente no centro e uma assinatura pelo uso. Com clientes esperando, não no escuro.",
+            honestKicker: "Transparência",
+            honestTitle: "O que não fazemos, dito antes de você perguntar.",
+            honestLead: "Marketing bom não precisa de truques. Estas são as regras da casa, para o primeiro cliente e para o centésimo.",
+            no1: "<b>Garantimos o que está nas nossas mãos: processo, prazos e relatórios honestos</b> — e os casos dos nossos clientes, ao vivo, para você conferir antes de gastar um dólar. Vendas e prazos de retorno, ninguém pode garantir com honestidade. Desconfie de quem promete.",
+            no2: "<b>Nada de listas compradas ou e-mails coletados.</b> Cada comunicação segue o consentimento de quem a recebe, com identificação e cancelamento em cada mensagem.",
+            no3: "<b>As suas contas nunca ficam reféns.</b> Site, conta de anúncios, perfis sociais e dados são seus, no seu nome, desde o primeiro dia.",
+            no4: "<b>Sem fidelidade predatória.</b> Três meses para provar o trabalho e, depois, mês a mês. Quem fica, fica pelo resultado do processo, não por uma multa.",
+            faq1Q: "Vocês atendem empresas fora do setor de condomínios?",
+            faq1A: "Sim. Condomínios e gestão imobiliária são a nossa porta de entrada, porque é de lá que vêm alguns dos nossos casos mais fortes. Os pacotes foram desenhados para qualquer tipo de empresa, em qualquer país que possamos atender digitalmente, em inglês, francês, espanhol e português.",
+            faq2Q: "Já tenho quem faça o meu marketing. A auditoria ainda vale a pena?",
+            faq2A: "Vale. A auditoria gratuita compara a sua presença pública com o que o seu setor faz de melhor. Se estiver tudo certo, você ganha a confirmação de graça. Se houver falhas, você recebe três correções práticas, faça o trabalho com quem fizer.",
+            faq3Q: "O orçamento de anúncios está incluído nos pacotes?",
+            faq3A: "Não, e é de propósito: o orçamento é sempre seu, pago por você, na sua própria conta de anúncios. Nós o gerenciamos; você continua dono da conta e do histórico dela.",
+            faq4Q: "Em quanto tempo chega a auditoria gratuita?",
+            faq4A: "Em até dois dias úteis, por e-mail. É preparada por uma pessoa, a partir de fatos que qualquer um pode conferir na sua presença pública, sem discurso de vendas em anexo.",
+            auditMail: "Prefere escrever diretamente?",
+            auditKicker: "Auditoria gratuita",
+            auditTitle: "Como a sua empresa parece para um cliente que a encontra hoje?",
+            auditLead: "Em até dois dias úteis, você recebe 3 correções concretas para o seu site e o seu Google — suas para usar, você nos contrate ou não. Sem compromisso e sem letras miúdas: só pedimos o endereço do seu site.",
+            auditP1: "<b>Site, Google e redes</b> analisados do jeito que um cliente novo os vê.",
+            auditP2: "<b>Três correções práticas</b>, escritas para você aplicar mesmo que não contrate nada.",
+            auditP3: "<b>Em até dois dias úteis</b>, por e-mail, preparada por uma pessoa.",
+            formTitle: "Peça a sua, sem custo",
+            formName: "Seu nome",
+            formBiz: "Nome da empresa",
+            formEmail: "E-mail",
+            formSite: "Site da empresa ou Instagram",
+            formLang: "Idioma da auditoria",
+            formConsent: "Concordo em receber a minha auditoria gratuita e, de vez em quando, conteúdo útil da Alvora por e-mail. Posso cancelar a qualquer momento. A Alvora é uma empresa canadense.",
+            formBtn: "Enviar minha auditoria gratuita",
+            formFine: "Sem discurso de vendas em anexo. Nunca garantimos resultados: mostramos fatos sobre a sua própria presença.",
+            successTitle: "Pedido enviado!",
+            successText: "Obrigado. O seu pedido foi enviado e a nossa equipe entrará em contato em breve. Este é o resumo do seu pedido de auditoria gratuita. Copie e guarde: são esses os dados que a nossa equipe usa para preparar a sua análise.",
+            copyBtn: "Copiar o pedido",
+            againBtn: "Fazer outro pedido",
+            copyDone: "Pedido copiado.",
+            footAbout: "Site, Google e automação para pequenas e médias empresas, com casos reais de clientes ao vivo.",
+            footNav: "Navegação",
+            footGroup: "Clientes",
+            footCst: "formação de superintendentes",
+            footTeal: "método para condomínios no Brasil",
+            footClean: "empresa de limpeza em Toronto",
+            footKey: "boutique feminina, loja online",
+            footLegal: "A Alvora é uma marca de uma corporação canadense. Preços em USD, antes dos impostos, confirmados por escrito em cada proposta.",
+            errFill: "Preencha todos os campos e aceite o consentimento para que possamos preparar o seu pedido.",
+            errEmail: "Confira o endereço de e-mail: ele não parece completo.",
+            sumTitle: "Pedido de auditoria gratuita",
+            sumName: "Nome",
+            sumBiz: "Empresa",
+            sumEmail: "E-mail",
+            sumSite: "Site / Instagram",
+            sumLang: "Idioma",
+            case1LinkSite: "Visitar o site da CST",
+            case3LinkSite: "Visitar o site da NC Clean Up",
+            case2LinkSite: "Visitar o site do Síndico com Evidência",
+            case1LinkDemo: "Ver a demonstração da plataforma",
+            exKicker: "Alvora em ação",
+            exTitle: "Os nossos próprios produtos, no mesmo padrão.",
+            exLead: "Antes de construir para um cliente, a Alvora constrói para si mesma. Estes são os produtos e serviços da casa, ao vivo e em uso diário — as mesmas mãos, o mesmo acabamento.",
+            ex1Tag: "Produto Alvora · Automação e IA",
+            ex1Title: "A recepcionista de IA",
+            ex1Desc: "O nosso próprio produto, atendendo chamadas reais de empresas reais, 24 horas por dia, na língua de quem liga — e relatando cada chamada pela manhã. O filme é uma demonstração em um ofício; o trabalho por trás dele é real.",
+            ex1Price: "US$79/mês, ou US$499/ano, avulsa · US$799/mês dentro do Programa Completo",
+            ex1Link: "Ver o filme de demonstração",
+            ex2Tag: "Serviço Alvora · Presença",
+            ex2Title: "Sites, Google e automação",
+            ex2Desc: "O sistema por trás dos casos acima — e por trás desta página. Um site que apresenta o trabalho no nível que ele merece, um perfil do Google que mantém a empresa encontrada e automações que respondem enquanto o dono trabalha.",
+            ex2Link: "Começar pela auditoria gratuita",
+            ex3Tag: "Serviço Alvora · Assessoria",
+            ex3Title: "Assessoria empresarial",
+            ex3Desc: "Para quem está abrindo a própria empresa digital: uma assessoria pessoal, atendida pelo WhatsApp, que começa pela pessoa — tempo, talentos, reserva e apoio — antes de falar de negócios. Sem promessa de renda garantida, nunca.",
+            ex3Link: "Responder o questionário de perfil"
           }
         };
         var currentLang = 'en';
@@ -1988,7 +2604,7 @@
 
         function setLang(lang){
           currentLang = lang;
-          document.documentElement.lang = lang === 'fr' ? 'fr-CA' : lang;
+          document.documentElement.lang = lang === 'fr' ? 'fr-CA' : (lang === 'pt' ? 'pt-BR' : lang);
           document.querySelectorAll('[data-i18n]').forEach(function(el){
             var key = el.getAttribute('data-i18n');
             var val = lang === 'en' ? enFallback[key] : (I18N[lang] && I18N[lang][key]);
@@ -2004,7 +2620,7 @@
           });
           document.querySelectorAll('[data-film-link]').forEach(function(el){ el.href = lang === 'fr' ? 'video-fr.html' : (lang === 'es' ? 'video-es.html' : 'video-uk.html'); });
           var sel = document.getElementById('fLang');
-          if (sel) sel.value = lang === 'fr' ? 'Français' : (lang === 'en' ? 'English' : 'Español');
+          if (sel) sel.value = lang === 'fr' ? 'Français' : (lang === 'en' ? 'English' : (lang === 'pt' ? 'Português' : 'Español'));
         }
         document.querySelectorAll('.lang-switch button').forEach(function(b){
           b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
@@ -2106,5 +2722,16 @@
       })();
     </script>
     <script src="https://painel.condosuperintendenttoolkit.com/lia/widget/lia-widget.js" data-tenant="alvora" data-page="home" data-api="https://painel.condosuperintendenttoolkit.com/lia-api" defer></script>
+    <script>
+      document.querySelectorAll('[data-prog-toggle]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var panel = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!panel) return;
+          var open = panel.hasAttribute('hidden');
+          if (open) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+    </script>
 </body>
 </html>
