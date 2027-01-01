@@ -165,6 +165,11 @@
 
       /* ---------- Marquee strip ---------- */
       .strip{ background:var(--grafite-2); color:var(--on-dark-soft); border-top:1px solid #363b43; }
+      .proof-strip{ background:var(--grafite); color:var(--on-dark); padding:20px 0; border-top:1px solid #363b43; }
+      .proof-strip .wrap{ display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; }
+      .proof-strip .proof-label{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ambar-claro); }
+      .proof-strip a{ color:#fff; font-weight:600; text-decoration:none; }
+      .proof-strip a:hover{ text-decoration:underline; }
       .strip .wrap{ display:flex; gap:14px 34px; flex-wrap:wrap; padding-top:16px; padding-bottom:16px; font-family:"Montserrat",sans-serif; font-weight:600; font-size:.86rem; letter-spacing:.06em; }
       .strip b{ color:var(--ambar-claro); font-weight:700; }
 
@@ -677,11 +682,9 @@
         </button>
         <nav class="main" id="mainNav" aria-label="Main navigation">
           <a href="#servicos" data-i18n="navServices">Services</a>
-          <a href="#alcance" data-i18n="navGlobal">Global reach</a>
           <a href="#pacotes" data-i18n="navPackages">Packages</a>
-          <a href="#cases" data-i18n="navCases">Success cases</a>
-          <a href="#plataforma" data-i18n="navPlatform">The platform</a>
-          <a href="#auditoria" data-i18n="navAudit">Free audit</a>
+          <a href="#cases" data-i18n="navCases">Cases</a>
+          <a href="#plataforma" data-i18n="navPlatform">Platform</a>
           <a href="offer.html" data-i18n="navOffer">The offer</a>
           <a href="https://www.alvoradigital.ca/clientes/" class="nav-client" data-i18n="navClient">Client Area</a>
           <div class="lang-switch" role="group" aria-label="Language">
@@ -698,12 +701,12 @@
       <section class="hero">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="kicker" data-i18n="heroKicker">Boutique marketing and technology company · Canada</p>
+            <p class="kicker" data-i18n="heroKicker">Marketing & technology company · Canada</p>
             <h1 data-i18n-html="heroTitle">Your work, presented at the <em>level</em> it deserves.</h1>
             <p class="sub" data-i18n="heroSub">See the work we delivered for our clients, live, company by company, before asking for a quote: that is what proves what we know how to do.</p>
             <div class="hero-ctas">
-              <a class="btn btn-amber" href="#cases" data-i18n="heroCta1">See the live portfolio</a>
-              <a class="btn btn-ghost-dark" href="#auditoria" data-i18n="heroCta2">Get the free audit</a>
+              <a class="btn btn-ghost-dark" href="#cases" data-i18n="heroCta1">See the live portfolio</a>
+              <a class="btn btn-amber" href="#auditoria" data-i18n="heroCta2">Get the free audit</a>
             </div>
             <div class="hero-proof">
               <div><strong>EN · FR · ES</strong><span data-i18n="proof1">service in all three languages</span></div>
@@ -718,6 +721,16 @@
           </figure>
         </div>
       </section>
+
+      <div class="proof-strip">
+        <div class="wrap">
+          <span class="proof-label" data-i18n="proofLabel">Live work, public and verifiable:</span>
+          <a href="#cases">CST</a>
+          <a href="#cases">Síndico com Evidência</a>
+          <a href="#cases">NC Clean Up</a>
+          <a href="#cases">Bloom Again</a>
+        </div>
+      </div>
 
       <div class="strip" aria-hidden="true">
         <div class="wrap">
@@ -1308,9 +1321,9 @@
 
         var I18N = {
           en: {
-            navServices: "Services", navPackages: "Packages", navCases: "Success cases", navPlatform: "The platform", navAudit: "Free audit", navOffer: "The offer", navClient: "Client Area",
+            navServices: "Services", navPackages: "Packages", navCases: "Cases", navPlatform: "Platform", navAudit: "Free audit", navOffer: "The offer", navClient: "Client Area",
             navServices2: "Services", navPackages2: "Packages", navCases2: "Success cases", navPlatform2: "The platform", navAudit2: "Free audit", navOffer2: "The offer", navClient2: "Client Area",
-            heroKicker: "Boutique marketing and technology company · Canada",
+            heroKicker: "Marketing & technology company · Canada",
             stdKicker: "The Alvora difference",
             stdTitle: "A boutique house, not a production line.",
             stdLead: "Alvora serves only a few businesses at a time, on purpose. That is how each client receives what the market usually reserves for large accounts: strategy designed for their case, execution cared for in every detail, and a single standard of quality — the same one you see in the live cases on this page.",
@@ -1321,7 +1334,7 @@
             std4: "<b>Discretion, no noise.</b> We do not shout promises or make a fuss. A premium company is recognized by its work — and ours is live, for anyone to check.",
             heroTitle: "Your work, presented at the <em>level</em> it deserves.",
             heroSub: "See the work we delivered for our clients, live, company by company, before asking for a quote: that is what proves what we know how to do.",
-            heroCta1: "See the live portfolio", heroCta2: "Get the free audit",
+            heroCta1: "See the live portfolio", heroCta2: "Get the free audit", proofLabel: "Live work, public and verifiable:",
             proof1: "service in all three languages", proof2: "client cases, live and public", proof3n: "Process", proof3: "deadlines and reporting, no empty promises",
             heroCaption: "Alvora: daybreak. The start of a new day for your business.",
             bandQuote: "In 50 milliseconds, a visitor has already judged your website's look — before reading a single word.",
@@ -1498,8 +1511,8 @@
           fr: {
             navServices: "Services",
             navPackages: "Forfaits",
-            navCases: "Réussites clients",
-            navPlatform: "La plateforme",
+            navCases: "Réussites",
+            navPlatform: "Plateforme",
             navAudit: "Audit gratuit",
             navOffer: "L'offre", navClient: "Espace client",
             navServices2: "Services",
@@ -1508,7 +1521,7 @@
             navPlatform2: "La plateforme",
             navAudit2: "Audit gratuit",
             navOffer2: "L'offre", navClient2: "Espace client",
-            heroKicker: "Entreprise boutique de marketing et de technologie · Canada",
+            heroKicker: "Marketing et technologie · Canada",
             stdKicker: "La différence Alvora",
             stdTitle: "Une maison boutique, pas une chaîne de production.",
             stdLead: "Alvora ne sert que quelques entreprises à la fois, et c'est un choix. C'est ainsi que chaque client reçoit ce que le marché réserve habituellement aux grands comptes : une stratégie pensée pour son cas, une exécution soignée dans chaque détail et un seul standard de qualité, le même que celui des réussites en ligne sur cette page.",
@@ -1520,7 +1533,7 @@
             heroTitle: "Votre travail, présenté à la <em>hauteur</em> qu'il mérite.",
             heroSub: "Voyez le travail livré à nos clients, en ligne, entreprise par entreprise, avant de demander un devis : c'est lui qui prouve ce que nous savons faire.",
             heroCta1: "Voir le portfolio en ligne",
-            heroCta2: "Demander l'audit gratuit",
+            heroCta2: "Demander l'audit gratuit", proofLabel: "Travaux réels, publics et vérifiables :",
             proof1: "service dans les trois langues",
             proof2: "réussites clients, en ligne et publiques",
             proof3n: "Processus",
@@ -1780,9 +1793,9 @@
             ex3Link: "Répondre au questionnaire de profil"
           },
           es: {
-            navServices: "Servicios", navPackages: "Paquetes", navCases: "Casos de éxito", navPlatform: "La plataforma", navAudit: "Auditoría gratuita", navOffer: "La oferta", navClient: "Área de clientes",
+            navServices: "Servicios", navPackages: "Paquetes", navCases: "Casos", navPlatform: "Plataforma", navAudit: "Auditoría gratuita", navOffer: "La oferta", navClient: "Área de clientes",
             navServices2: "Servicios", navPackages2: "Paquetes", navCases2: "Casos de éxito", navPlatform2: "La plataforma", navAudit2: "Auditoría gratuita", navOffer2: "La oferta", navClient2: "Área de clientes",
-            heroKicker: "Empresa boutique de marketing y tecnología · Canadá",
+            heroKicker: "Marketing y tecnología · Canadá",
             stdKicker: "El diferencial Alvora",
             stdTitle: "Una casa boutique, no una línea de producción.",
             stdLead: "Alvora atiende pocas empresas a la vez, a propósito. Así es como cada cliente recibe lo que el mercado suele reservar a las grandes cuentas: estrategia pensada para su caso, ejecución cuidada en los detalles y un único estándar de calidad — el mismo que se ve en los casos en vivo de esta página.",
@@ -1793,7 +1806,7 @@
             std4: "<b>Discreción, sin alardes.</b> No gritamos promesas ni hacemos ruido. Una empresa premium se reconoce por su trabajo — y el nuestro está en vivo, para que cualquiera lo compruebe.",
             heroTitle: "Su trabajo, presentado a la <em>altura</em> que merece.",
             heroSub: "Vea el trabajo que entregamos a nuestros clientes, en vivo, empresa por empresa, antes de pedir un presupuesto: eso es lo que prueba lo que sabemos hacer.",
-            heroCta1: "Ver el portafolio en vivo", heroCta2: "Pedir la auditoría gratuita",
+            heroCta1: "Ver el portafolio en vivo", heroCta2: "Pedir la auditoría gratuita", proofLabel: "Trabajo real, público y verificable:",
             proof1: "atención en los tres idiomas", proof2: "casos de clientes, en vivo y públicos", proof3n: "Proceso", proof3: "plazos e informes, sin promesas vacías",
             heroCaption: "Alvora: el amanecer. El comienzo de un nuevo día para su empresa.",
             bandQuote: "En 50 milisegundos, un visitante ya juzgó el aspecto de su sitio, antes de leer una sola palabra.",
