@@ -64,12 +64,12 @@
       .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 20px; }
       section{ padding:84px 0; }
       .kicker{
-        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.78rem;
+        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.85rem;
         letter-spacing:.22em; text-transform:uppercase; color:var(--ambar);
         display:flex; align-items:center; gap:12px; margin-bottom:18px;
       }
       .kicker::before{ content:""; width:34px; height:2px; background:var(--ambar); flex:none; }
-      h2.title{ font-size:clamp(1.7rem, 4.2vw, 2.6rem); font-weight:800; letter-spacing:-.01em; max-width:22ch; }
+      h2.title{ font-size:clamp(1.7rem, 4.2vw, 2.6rem); font-weight:700; letter-spacing:-.01em; line-height:1.12; max-width:22ch; }
       .lead{ color:var(--ink-soft); font-size:1.08rem; max-width:62ch; margin-top:16px; }
 
       /* ---------- Header ---------- */
@@ -96,7 +96,7 @@
       .lang-switch{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-left:10px; flex:none; }
       .lang-switch button{
         border:0; background:transparent; color:var(--ink-faint); cursor:pointer;
-        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.78rem; padding:8px 13px; min-height:2.25rem;
+        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.85rem; padding:8px 13px; min-height:2.25rem;
       }
       .lang-switch button[aria-pressed="true"]{ background:var(--grafite); color:#fff; }
       @media (prefers-color-scheme: dark){ .lang-switch button[aria-pressed="true"]{ background:var(--ambar); color:#221a05; } }
@@ -108,6 +108,7 @@
         nav.main a{ padding:9px 8px; font-size:.92rem; }
         nav.main a.nav-client{ padding:8px 12px; margin-left:4px; }
         .lang-switch button{ padding:8px 10px; }
+        .hero-proof strong{ font-size:1.05rem; }
       }
       @media (max-width:1100px){
         nav.main{ display:none; position:absolute; top:100%; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; padding:10px 20px 18px; gap:2px; }
@@ -122,7 +123,7 @@
       .btn{
         display:inline-flex; align-items:center; justify-content:center; gap:9px;
         font-family:"Montserrat",sans-serif; font-weight:700; font-size:.95rem;
-        text-decoration:none; border-radius:10px; padding:13px 24px; cursor:pointer; border:1px solid transparent;
+        text-decoration:none; border-radius:999px; padding:13px 24px; cursor:pointer; border:1px solid transparent;
         transition:transform .15s ease, background .15s ease;
       }
       .btn:active{ transform:scale(.98); }
@@ -138,7 +139,7 @@
       .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; min-height:600px; }
       .hero-copy{ padding:76px 48px 76px max(20px, calc((100vw - var(--maxw))/2 + 20px)); display:flex; flex-direction:column; justify-content:center; position:relative; z-index:2; }
       .hero-copy .kicker{ color:var(--ambar-claro); }
-      .hero h1{ font-size:clamp(2.1rem, 5vw, 3.4rem); font-weight:700; letter-spacing:-.01em; color:#fff; }
+      .hero h1{ font-size:clamp(2.1rem, 5vw, 3.4rem); font-weight:600; letter-spacing:-.015em; line-height:1.04; color:#fff; }
       .hero h1 em{ font-style:normal; color:var(--ambar-claro); }
       .hero .sub{ margin-top:22px; color:var(--on-dark-soft); font-size:1.13rem; max-width:34em; }
       .hero-ctas{ display:flex; gap:12px; margin-top:34px; flex-wrap:wrap; }
@@ -208,9 +209,12 @@
         background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
         padding:28px 26px; display:flex; flex-direction:column; gap:0;
       }
+      .pkg-price{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:1.3rem; margin-top:16px; }
+      .pkg-cta{ margin-top:14px; }
+      .pkg-cta a{ font-weight:700; text-decoration:underline; text-underline-offset:3px; }
       .pkg .step{ font-family:"Montserrat",sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); }
       .pkg h3{ font-size:1.22rem; font-weight:800; margin-top:10px; }
-      .pkg .price{ font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.45rem; margin-top:14px; }
+      .pkg .price{ font-family:"Montserrat",sans-serif; font-size:2rem; font-weight:700; } .price small{ font-size:.95rem; font-weight:500; margin-left:6px; }
       .pkg .price small{ font-size:.85rem; font-weight:600; color:var(--ink-faint); }
       .pkg p{ color:var(--ink-soft); font-size:.95rem; margin-top:12px; flex:1; }
       .pkg.featured{ background:var(--grafite); color:var(--on-dark); border-color:var(--grafite); }
@@ -251,14 +255,14 @@
       .models{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:46px; }
       .model{ border-top:3px solid var(--ambar); background:var(--bg); border-radius:0 0 var(--radius) var(--radius); padding:28px 26px; border-left:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
       .model .ref{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); }
-      .model h3{ font-size:1.18rem; font-weight:800; margin-top:10px; }
+      .model h3{ font-size:1.18rem; font-weight:700; margin-top:10px; }
       .model p{ color:var(--ink-soft); margin-top:10px; font-size:.96rem; }
       .roadmap{ margin-top:44px; display:flex; align-items:stretch; gap:0; flex-wrap:wrap; }
       .roadmap .phase{ flex:1 1 200px; padding:20px 22px; border:1px solid var(--line); background:var(--bg); }
       .roadmap .phase:first-child{ border-radius:var(--radius) 0 0 var(--radius); }
       .roadmap .phase:last-child{ border-radius:0 var(--radius) var(--radius) 0; }
       .roadmap .phase + .phase{ border-left:0; }
-      .roadmap .ph{ font-family:"Montserrat",sans-serif; font-weight:800; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ambar); }
+      .roadmap .ph{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ambar); }
       @media (prefers-color-scheme: light){ .roadmap .ph, .model .ref{ color:#9a741f; } .roadmap .ph{ color:#9a741f; } }
       .roadmap h4{ font-family:"Montserrat",sans-serif; margin:8px 0 6px; font-size:1.02rem; }
       .roadmap p{ color:var(--ink-soft); font-size:.92rem; }
@@ -350,7 +354,7 @@
       .canada-line svg{ flex:none; }
       .footer-bottom{ border-top:1px solid #2a2d33; margin-top:44px; padding-top:22px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:.85rem; color:#8b9098; }
       @media (max-width:760px){ footer.site .cols{ grid-template-columns:1fr; gap:30px; } }
-      section{ scroll-margin-top:76px; }
+      section{ scroll-margin-top:96px; }
     </style>
     <style>
       /* ===== Visual elevation: sophistication, depth and motion ===== */
@@ -943,31 +947,37 @@
               <p class="step" data-i18n="pkgStep0">Entry</p>
               <h3 data-i18n="pkg0Title">Quick audit</h3>
               <p data-i18n="pkg0Desc">A brief review of your public presence, website, Google profile and social channels, with three practical fixes you can use right away. It arrives within two business days and it is yours whether you work with us or not.</p>
+            <p class="pkg-price" data-i18n="pkgFree">Free</p><p class="pkg-cta"><a href="#auditoria" data-i18n="pkgCtaAudit">Start with the free audit</a></p>
             </article>
             <article class="pkg">
               <p class="step" data-i18n="pkgStep1">Paid pilot</p>
               <h3 data-i18n="pkg1Title">Full Digital Audit</h3>
               <p data-i18n="pkg1Desc">Website, Google, social channels and local competition in a written report, with a 90-day plan and one delivery meeting. The fee is fully credited if you sign a package within 30 days.</p>
+            <p class="pkg-cta"><a href="#auditoria" data-i18n="pkgCtaCall">Book a call</a></p>
             </article>
             <article class="pkg">
               <p class="step" data-i18n="pkgStep2">Project</p>
               <h3 data-i18n="pkg2Title">Website That Generates Requests</h3>
               <p data-i18n="pkg2Desc">A professional 5 to 10 page website, Google profile set up, a form with automatic reply and one hour of training so you can use everything without depending on anyone — built to turn visits into quote requests.</p>
+            <p class="pkg-cta"><a href="#auditoria" data-i18n="pkgCtaCall">Book a call</a></p>
             </article>
             <article class="pkg">
               <p class="step" data-i18n="pkgStep3">Monthly</p>
               <h3 data-i18n="pkg3Title">Presence</h3>
               <p data-i18n="pkg3Desc">Website cared for, Google profile in order, two social channels with regular content, short video and the simple monthly report.</p>
+            <p class="pkg-cta"><a href="#auditoria" data-i18n="pkgCtaCall">Book a call</a></p>
             </article>
             <article class="pkg">
               <p class="step" data-i18n="pkgStep3b">Monthly</p>
               <h3 data-i18n="pkg4Title">Growth</h3>
               <p data-i18n="pkg4Desc">Everything in Presence, plus Meta and Google ads management and reinforced content, with a monthly meeting. The ad budget is yours, paid by you, in your account.</p>
+            <p class="pkg-cta"><a href="#auditoria" data-i18n="pkgCtaCall">Book a call</a></p>
             </article>
             <article class="pkg">
               <p class="step" data-i18n="pkgStep5">Premium</p>
               <h3 data-i18n="pkg5Title">Growth Partner</h3>
               <p data-i18n="pkg5Desc">Strategy, execution and technology together, with few spots: the method behind our success cases, applied to your business, with a monthly strategy meeting.</p>
+            <p class="pkg-cta"><a href="#auditoria" data-i18n="pkgCtaCall">Book a call</a></p>
             </article>
           </div>
           <div class="pkg-plus">
@@ -1015,7 +1025,7 @@
         <div class="wrap">
           <p class="kicker" data-i18n="caseKicker">Success cases</p>
           <h2 class="title" data-i18n="caseTitle">Do not listen to promises. Watch the machine running.</h2>
-          <p class="lead" data-i18n="caseLead">Each case below is an Alvora client: independent businesses, with brand, website, content, funnel and launch built by the same team that will take care of your business. Check for yourself — website, Google and social, the way your customer would see them.</p>
+          <p class="lead" data-i18n="caseLead">Each case below is real, live work: brands, websites, content, funnels and launches built by the same team that will take care of your business. Check for yourself — website, Google and social, the way your customer would see them.</p>
           <div class="cases-grid">
             <article class="case">
               <p class="case-tag" data-i18n="case1Tag">Professional training</p>
@@ -1025,22 +1035,24 @@
               <p class="case-links"><a href="https://condosuperintendenttoolkit.com/" target="_blank" rel="noopener" data-i18n="case1LinkSite">Visit the CST website</a><a href="https://condosuperintendenttoolkit.com/platform-demo.html" target="_blank" rel="noopener" data-i18n="case1LinkDemo">See the platform demonstration</a></p>
             </article>
             <article class="case">
-              <p class="case-tag" data-i18n="case2Tag">Management platform</p>
-              <h3><span class="bar" style="background:#256d85"></span>Teal Tower</h3>
-              <p data-i18n="case2Desc">A condo management platform designed from the sector's real life, with the Time Clock GPS check-in app for cleaning teams.</p>
-              <ul><li data-i18n="case2a">Identity and product</li><li data-i18n="case2b">Platform</li><li data-i18n="case2c">Time Clock app</li></ul>
+              <p class="case-tag" data-i18n="case2Tag">Condominium method · Brazil</p>
+              <h3><span class="bar" style="background:#256d85"></span>Síndico com Evidência</h3>
+              <p data-i18n="case2Desc">A Canadian method product for Brazilian condominium managers, built and launched by Alvora: brand, complete website in Portuguese, sales funnel and a course with a verifiable certificate.</p>
+              <ul><li data-i18n="case2a">Brand and website</li><li data-i18n="case2b">Launch and sales funnel</li><li data-i18n="case2c">Course and certificate</li></ul>
+              <p class="case-links"><a href="https://sindicocomevidencia.com" target="_blank" rel="noopener" data-i18n="case2LinkSite">Visit the Síndico com Evidência website</a></p>
             </article>
             <article class="case">
-              <p class="case-tag" data-i18n="case3Tag">Technical cleaning</p>
-              <h3><span class="bar" style="background:#5b7a3a"></span>CST Cleaners</h3>
-              <p data-i18n="case3Desc">A technical cleaning client: brand, positioning and launch built with the same visual standard and the same content discipline.</p>
-              <ul><li data-i18n="case3a">Brand</li><li data-i18n="case3b">Launch</li><li data-i18n="case3c">Content</li></ul>
+              <p class="case-tag" data-i18n="case3Tag">Cleaning company · Toronto</p>
+              <h3><span class="bar" style="background:#5b7a3a"></span>NC Clean Up</h3>
+              <p data-i18n="case3Desc">Alvora's first client project: a Toronto cleaning company receiving its new website, client area and social media management, with the same standard we apply to our own brands.</p>
+              <ul><li data-i18n="case3a">Website and client area</li><li data-i18n="case3b">Social media management</li><li data-i18n="case3c">Booking and contact flow</li></ul>
+              <p class="case-links"><a href="https://nccleanup.com" target="_blank" rel="noopener" data-i18n="case3LinkSite">Visit the NC Clean Up website</a></p>
             </article>
             <article class="case">
-              <p class="case-tag" data-i18n="case4Tag">Business mentoring</p>
-              <h3><span class="bar" style="background:#8a6d2f"></span>Keystone Advisory</h3>
-              <p data-i18n="case4Desc">A mentoring client for those opening their own digital business: brand, intake questionnaire and funnel built for a business with its own brand and operation.</p>
-              <ul><li data-i18n="case4a">Brand</li><li data-i18n="case4b">Questionnaire</li><li data-i18n="case4c">Funnel</li></ul>
+              <p class="case-tag" data-i18n="case4Tag">Women's boutique · online store</p>
+              <h3><span class="bar" style="background:#8a6d2f"></span>Bloom Again</h3>
+              <p data-i18n="case4Desc">A women's boutique launching online with Alvora: brand presentation, online store and content, built to the house's premium standard.</p>
+              <ul><li data-i18n="case4a">Brand and store</li><li data-i18n="case4b">Product presentation</li><li data-i18n="case4c">Content</li></ul>
             </article>
           </div>
         </div>
@@ -1269,9 +1281,9 @@
             <h4 data-i18n="footGroup">Clients</h4>
             <ul>
               <li>CST — <span data-i18n="footCst">superintendent training</span></li>
-              <li>Teal Tower — <span data-i18n="footTeal">condo management platform</span></li>
-              <li>CST Cleaners — <span data-i18n="footClean">technical cleaning</span></li>
-              <li>Keystone Advisory — <span data-i18n="footKey">business mentoring</span></li>
+              <li>Síndico com Evidência — <span data-i18n="footTeal">condominium method in Brazil</span></li>
+              <li>NC Clean Up — <span data-i18n="footClean">cleaning company in Toronto</span></li>
+              <li>Bloom Again — <span data-i18n="footKey">women's boutique, online store</span></li>
             </ul>
           </div>
         </div>
@@ -1391,7 +1403,7 @@
             pkg4Desc: "Everything in Presence, plus Meta and Google ads management and reinforced content, with a monthly meeting. The ad budget is yours, paid by you, in your account.",
             pkgStep5: "Premium", pkg5Title: "Growth Partner", perMonth3: "/month",
             pkg5Desc: "Strategy, execution and technology together, with few spots: the method behind our success cases, applied to your business, with a monthly strategy meeting.",
-            pkgNote: "Prices in US dollars, before taxes. Every proposal confirms the values in writing. An honest three-month minimum, then month to month, with no predatory lock-in.",
+            pkgNote: "Prices in US dollars, before taxes. Every proposal confirms the values in writing. An honest three-month minimum, then month to month, with no predatory lock-in.", pkgFree: "Free", pkgCtaAudit: "Start with the free audit", pkgCtaCall: "Book a call",
             buyProgTitle: "The Full Program", buyProgBtn: "Buy the Full Program",
             payConditions: "Payment options: by card, by invoice, or on consultation. Please consult the applicable conditions.",
             buyRecTitle: "The AI receptionist, on its own", buyRecBtnM: "Subscribe · US$79/month", buyRecBtnY: "Subscribe · US$499/year",
@@ -1404,19 +1416,19 @@
             how3Title: "Monthly package",
             how3Desc: "Scope closed in writing, execution every month and a simple report. You follow everything and can leave after the third month, with no hidden fee.",
                         caseKicker: "Success cases", caseTitle: "Do not listen to promises. Watch the machine running.",
-            caseLead: "Each case below is an Alvora client: independent businesses, with brand, website, content, funnel and launch built by the same team that will take care of your business. Check for yourself — website, Google and social, the way your customer would see them.",
+            caseLead: "Each case below is real, live work: brands, websites, content, funnels and launches built by the same team that will take care of your business. Check for yourself — website, Google and social, the way your customer would see them.",
             case1Tag: "Professional training",
             case1Desc: "An Alvora client: a superintendent training school. For its worldwide launch, we built the brand, trilingual website, free content funnel, full course and app in the stores.",
             case1a: "Brand and trilingual website", case1b: "Funnel and contact base", case1c: "Course and app",
-            case2Tag: "Management platform",
-            case2Desc: "A condo management platform designed from the sector's real life, with the Time Clock GPS check-in app for cleaning teams.",
-            case2a: "Identity and product", case2b: "Platform", case2c: "Time Clock app",
-            case3Tag: "Technical cleaning",
-            case3Desc: "A technical cleaning client: brand, positioning and launch built with the same visual standard and the same content discipline.",
-            case3a: "Brand", case3b: "Launch", case3c: "Content",
-            case4Tag: "Business mentoring",
-            case4Desc: "A mentoring client for those opening their own digital business: brand, intake questionnaire and funnel built for a business with its own brand and operation.",
-            case4a: "Brand", case4b: "Questionnaire", case4c: "Funnel",
+            case2Tag: "Condominium method · Brazil",
+            case2Desc: "A Canadian method product for Brazilian condominium managers, built and launched by Alvora: brand, complete website in Portuguese, sales funnel and a course with a verifiable certificate.",
+            case2a: "Brand and website", case2b: "Launch and sales funnel", case2c: "Course and certificate",
+            case3Tag: "Cleaning company · Toronto",
+            case3Desc: "Alvora's first client project: a Toronto cleaning company receiving its new website, client area and social media management, with the same standard we apply to our own brands.",
+            case3a: "Website and client area", case3b: "Social media management", case3c: "Booking and contact flow",
+            case4Tag: "Women's boutique · online store",
+            case4Desc: "A women's boutique launching online with Alvora: brand presentation, online store and content, built to the house's premium standard.",
+            case4a: "Brand and store", case4b: "Product presentation", case4c: "Content",
             platKicker: "The Alvora platform", platTitle: "Services first. Platform over time.",
             platLead: "Alvora is being built to become a platform, not to stay a service forever. The design combines the best of three world references, without copying the weight of any of them.",
             model1Ref: "Reference: HubSpot", model1Title: "Simple, free entry",
@@ -1458,13 +1470,13 @@
             copyBtn: "Copy the request", againBtn: "Make another request", copyDone: "Request copied.",
             footAbout: "Website, Google and automation for small and mid-sized businesses, with real client cases live.",
             footNav: "Navigation", footGroup: "Clients",
-            footCst: "superintendent training", footTeal: "condo management platform", footClean: "technical cleaning", footKey: "business mentoring",
+            footCst: "superintendent training", footTeal: "condominium method in Brazil", footClean: "cleaning company in Toronto", footKey: "women's boutique, online store",
             footLegal: "Alvora is a brand of a Canadian corporation. Prices in USD, before taxes, confirmed in writing in each proposal.",
             errFill: "Please fill in all fields and accept the consent so we can prepare your request.",
             errEmail: "Please check the e-mail address: it does not look complete.",
             sumTitle: "Free audit request",
             sumName: "Name", sumBiz: "Business", sumEmail: "E-mail", sumSite: "Website / Instagram", sumLang: "Language",
-            case1LinkSite: "Visit the CST website",
+            case1LinkSite: "Visit the CST website", case3LinkSite: "Visit the NC Clean Up website", case2LinkSite: "Visit the Síndico com Evidência website",
             case1LinkDemo: "See the platform demonstration",
             exKicker: "Alvora at work",
             exTitle: "Our own products, held to the same standard.",
@@ -1636,7 +1648,7 @@
             pkg5Title: "Partenaire de croissance",
             perMonth3: "/mois",
             pkg5Desc: "Stratégie, exécution et technologie réunies, avec peu de places : la méthode derrière nos réussites, appliquée à votre entreprise, avec une rencontre stratégique mensuelle.",
-            pkgNote: "Prix en dollars américains, avant taxes. Chaque proposition confirme les montants par écrit. Un minimum honnête de trois mois, puis au mois, sans engagement abusif.",
+            pkgNote: "Prix en dollars américains, avant taxes. Chaque proposition confirme les montants par écrit. Un minimum honnête de trois mois, puis au mois, sans engagement abusif.", pkgFree: "Gratuit", pkgCtaAudit: "Commencer par l'audit gratuit", pkgCtaCall: "Réserver un appel",
             buyProgTitle: "Le programme complet",
             buyProgBtn: "Acheter le programme complet",
             payConditions: "Options de paiement : par carte, par facture ou sur consultation. Veuillez consulter les conditions applicables.",
@@ -1654,27 +1666,27 @@
             how3Desc: "Une portée fermée par écrit, une exécution chaque mois et un rapport simple. Vous suivez tout et pouvez partir après le troisième mois, sans frais cachés.",
                         caseKicker: "Réussites clients",
             caseTitle: "N'écoutez pas les promesses. Voyez la machine en marche.",
-            caseLead: "Chaque réussite ci-dessous est un client d'Alvora : des entreprises indépendantes, avec marque, site, contenu, entonnoir et lancement bâtis par la même équipe qui prendra soin de la vôtre. Vérifiez par vous-même : site, Google et réseaux, tels que votre client les verrait.",
+            caseLead: "Chaque cas ci-dessous est un travail réel et en ligne : marques, sites, contenu, entonnoirs et lancements bâtis par la même équipe qui prendra soin de votre entreprise. Vérifiez par vous-même — site, Google et réseaux, comme votre client les verrait.",
             case1Tag: "Formation professionnelle",
             case1Desc: "Un client d'Alvora : une école de formation de surintendants. Pour son lancement mondial, nous avons bâti la marque, le site trilingue, l'entonnoir de contenu gratuit, la formation complète et l'application dans les boutiques.",
             case1a: "Marque et site trilingue",
             case1b: "Entonnoir et base de contacts",
             case1c: "Formation et application",
-            case2Tag: "Plateforme de gestion",
-            case2Desc: "Une plateforme de gestion de condos conçue à partir de la vie réelle du secteur, avec l'application Time Clock de pointage GPS pour les équipes de nettoyage.",
-            case2a: "Identité et produit",
-            case2b: "Plateforme",
-            case2c: "Application Time Clock",
-            case3Tag: "Nettoyage technique",
-            case3Desc: "Un client en nettoyage technique : marque, positionnement et lancement bâtis avec le même standard visuel et la même discipline de contenu.",
-            case3a: "Marque",
-            case3b: "Lancement",
-            case3c: "Contenu",
-            case4Tag: "Mentorat d'affaires",
-            case4Desc: "Un client en mentorat pour celles et ceux qui ouvrent leur propre entreprise numérique : marque, questionnaire d'entrée et entonnoir bâtis pour une entreprise avec sa propre marque et sa propre opération.",
-            case4a: "Marque",
-            case4b: "Questionnaire",
-            case4c: "Entonnoir",
+            case2Tag: "Méthode condos · Brésil",
+            case2Desc: "Un produit de méthode canadien pour les gestionnaires de condos au Brésil, bâti et lancé par Alvora : marque, site complet en portugais, entonnoir de vente et cours avec certificat vérifiable.",
+            case2a: "Marque et site",
+            case2b: "Lancement et entonnoir de vente",
+            case2c: "Cours et certificat",
+            case3Tag: "Entreprise de nettoyage · Toronto",
+            case3Desc: "Le premier projet client d'Alvora : une entreprise de nettoyage de Toronto qui reçoit son nouveau site, son espace client et la gestion de ses réseaux sociaux, avec le même standard que nous appliquons à nos propres marques.",
+            case3a: "Site et espace client",
+            case3b: "Gestion des réseaux sociaux",
+            case3c: "Parcours de réservation et de contact",
+            case4Tag: "Boutique féminine · boutique en ligne",
+            case4Desc: "Une boutique féminine qui se lance en ligne avec Alvora : présentation de marque, boutique en ligne et contenu, bâtis au standard premium de la maison.",
+            case4a: "Marque et boutique",
+            case4b: "Présentation des produits",
+            case4c: "Contenu",
             platKicker: "La plateforme Alvora",
             platTitle: "Les services d'abord. La plateforme avec le temps.",
             platLead: "Alvora se construit pour devenir une plateforme, pas pour rester un simple service. Le design combine le meilleur de trois références mondiales, sans copier la lourdeur d'aucune d'elles.",
@@ -1736,9 +1748,9 @@
             footNav: "Navigation",
             footGroup: "Clients",
             footCst: "formation de surintendants",
-            footTeal: "plateforme de gestion de condos",
-            footClean: "nettoyage technique",
-            footKey: "mentorat d'affaires",
+            footTeal: "méthode condos au Brésil",
+            footClean: "entreprise de nettoyage à Toronto",
+            footKey: "boutique féminine, boutique en ligne",
             footLegal: "Alvora est une marque d'une société canadienne. Prix en dollars américains, avant taxes, confirmés par écrit dans chaque proposition.",
             errFill: "Veuillez remplir tous les champs et accepter le consentement pour que nous puissions préparer votre demande.",
             errEmail: "Veuillez vérifier le courriel : il semble incomplet.",
@@ -1748,7 +1760,7 @@
             sumEmail: "Courriel",
             sumSite: "Site / Instagram",
             sumLang: "Langue",
-            case1LinkSite: "Visiter le site de CST",
+            case1LinkSite: "Visiter le site de CST", case3LinkSite: "Visiter le site de NC Clean Up", case2LinkSite: "Visiter le site du Síndico com Evidência",
             case1LinkDemo: "Voir la démonstration de la plateforme",
             exKicker: "Alvora à l'œuvre",
             exTitle: "Nos propres produits, tenus au même standard.",
@@ -1863,7 +1875,7 @@
             pkg4Desc: "Todo lo de Presencia, más gestión de anuncios en Meta y Google y contenido reforzado, con reunión mensual. El presupuesto de anuncios es suyo, pagado por usted, en su cuenta.",
             pkgStep5: "Premium", pkg5Title: "Socio de Crecimiento", perMonth3: "/mes",
             pkg5Desc: "Estrategia, ejecución y tecnología juntas, con pocos cupos: el método detrás de nuestros casos de éxito, aplicado a su empresa, con reunión estratégica mensual.",
-            pkgNote: "Precios en dólares estadounidenses, antes de impuestos. Cada propuesta confirma los valores por escrito. Mínimo honesto de tres meses y, después, mes a mes, sin fidelidad depredadora.",
+            pkgNote: "Precios en dólares estadounidenses, antes de impuestos. Cada propuesta confirma los valores por escrito. Mínimo honesto de tres meses y, después, mes a mes, sin fidelidad depredadora.", pkgFree: "Gratis", pkgCtaAudit: "Empezar con la auditoría gratuita", pkgCtaCall: "Reservar una llamada",
             buyProgTitle: "El programa completo", buyProgBtn: "Comprar el programa completo",
             payConditions: "Opciones de pago: con tarjeta, por factura o previa consulta. Consulte las condiciones aplicables.",
             buyRecTitle: "La recepcionista con IA, por separado", buyRecBtnM: "Suscribirse · US$79/mes", buyRecBtnY: "Suscribirse · US$499/año",
@@ -1876,19 +1888,19 @@
             how3Title: "Paquete mensual",
             how3Desc: "Alcance cerrado por escrito, ejecución cada mes e informe simple. Usted sigue todo y puede salir después del tercer mes, sin multas escondidas.",
                         caseKicker: "Casos de éxito", caseTitle: "No escuche promesas. Vea la máquina funcionando.",
-            caseLead: "Cada caso a continuación es un cliente de Alvora: empresas independientes, con marca, sitio, contenido, embudo y lanzamiento construidos por el mismo equipo que cuidará de su empresa. Compruébelo usted mismo: sitio, Google y redes, como los vería su cliente.",
+            caseLead: "Cada caso a continuación es trabajo real y en vivo: marcas, sitios, contenido, embudos y lanzamientos construidos por el mismo equipo que cuidará de su empresa. Compruébelo usted mismo: sitio, Google y redes, como lo vería su cliente.",
             case1Tag: "Formación profesional",
             case1Desc: "Cliente de Alvora: una escuela de formación de superintendentes. Para su lanzamiento mundial, construimos marca, sitio trilingüe, embudo de contenido gratuito, curso completo y aplicación en las tiendas.",
             case1a: "Marca y sitio trilingüe", case1b: "Embudo y base de contactos", case1c: "Curso y app",
-            case2Tag: "Plataforma de gestión",
-            case2Desc: "Plataforma de gestión de condominios diseñada desde la vida real del sector, con la aplicación Time Clock de registro con GPS para los equipos de limpieza.",
-            case2a: "Identidad y producto", case2b: "Plataforma", case2c: "App Time Clock",
-            case3Tag: "Limpieza técnica",
-            case3Desc: "Cliente de limpieza técnica: marca, posicionamiento y lanzamiento construidos con el mismo estándar visual y la misma disciplina de contenido.",
-            case3a: "Marca", case3b: "Lanzamiento", case3c: "Contenido",
-            case4Tag: "Mentoría de negocios",
-            case4Desc: "Cliente de mentoría para quien está abriendo su propia empresa digital: marca, cuestionario de entrada y embudo construidos para una empresa con marca y operación propias.",
-            case4a: "Marca", case4b: "Cuestionario", case4c: "Embudo",
+            case2Tag: "Método condominial · Brasil",
+            case2Desc: "Un producto de método canadiense para administradores de condominios en Brasil, construido y lanzado por Alvora: marca, sitio completo en portugués, embudo de ventas y curso con certificado verificable.",
+            case2a: "Marca y sitio", case2b: "Lanzamiento y embudo de ventas", case2c: "Curso y certificado",
+            case3Tag: "Empresa de limpieza · Toronto",
+            case3Desc: "El primer proyecto cliente de Alvora: una empresa de limpieza de Toronto que recibe su nuevo sitio web, área de clientes y gestión de redes sociales, con el mismo estándar que aplicamos a nuestras propias marcas.",
+            case3a: "Sitio y área de clientes", case3b: "Gestión de redes sociales", case3c: "Flujo de reserva y contacto",
+            case4Tag: "Boutique femenina · tienda en línea",
+            case4Desc: "Una boutique femenina que se lanza en línea con Alvora: presentación de marca, tienda en línea y contenido, construidos con el estándar premium de la casa.",
+            case4a: "Marca y tienda", case4b: "Presentación de productos", case4c: "Contenido",
             platKicker: "La plataforma Alvora", platTitle: "Servicios primero. Plataforma con el tiempo.",
             platLead: "Alvora se está construyendo para convertirse en una plataforma, no para quedarse solo en un servicio. El diseño combina lo mejor de tres referencias mundiales, sin copiar el peso de ninguna.",
             model1Ref: "Referencia: HubSpot", model1Title: "Entrada simple y gratuita",
@@ -1930,13 +1942,13 @@
             copyBtn: "Copiar la solicitud", againBtn: "Hacer otra solicitud", copyDone: "Solicitud copiada.",
             footAbout: "Sitio, Google y automatización para pymes, con casos reales de clientes en vivo.",
             footNav: "Navegación", footGroup: "Clientes",
-            footCst: "formación de superintendentes", footTeal: "plataforma de gestión de condominios", footClean: "limpieza técnica", footKey: "mentoría de negocios",
+            footCst: "formación de superintendentes", footTeal: "método condominial en Brasil", footClean: "empresa de limpieza en Toronto", footKey: "boutique femenina, tienda en línea",
             footLegal: "Alvora es una marca de una corporación canadiense. Precios en USD, antes de impuestos, confirmados por escrito en cada propuesta.",
             errFill: "Complete todos los campos y acepte el consentimiento para que podamos preparar su solicitud.",
             errEmail: "Revise el correo electrónico: no parece completo.",
             sumTitle: "Solicitud de auditoría gratuita",
             sumName: "Nombre", sumBiz: "Empresa", sumEmail: "Correo", sumSite: "Sitio / Instagram", sumLang: "Idioma",
-            case1LinkSite: "Visitar el sitio de CST",
+            case1LinkSite: "Visitar el sitio de CST", case3LinkSite: "Visitar el sitio de NC Clean Up", case2LinkSite: "Visitar el sitio de Síndico com Evidência",
             case1LinkDemo: "Ver la demostración de la plataforma",
             exKicker: "Alvora en acción",
             exTitle: "Nuestros propios productos, con el mismo estándar.",

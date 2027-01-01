@@ -64,12 +64,12 @@
       .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 20px; }
       section{ padding:84px 0; }
       .kicker{
-        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.78rem;
+        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.85rem;
         letter-spacing:.22em; text-transform:uppercase; color:var(--ambar);
         display:flex; align-items:center; gap:12px; margin-bottom:18px;
       }
       .kicker::before{ content:""; width:34px; height:2px; background:var(--ambar); flex:none; }
-      h2.title{ font-size:clamp(1.7rem, 4.2vw, 2.6rem); font-weight:800; letter-spacing:-.01em; max-width:22ch; }
+      h2.title{ font-size:clamp(1.7rem, 4.2vw, 2.6rem); font-weight:700; letter-spacing:-.01em; line-height:1.12; max-width:22ch; }
       .lead{ color:var(--ink-soft); font-size:1.08rem; max-width:62ch; margin-top:16px; }
 
       /* ---------- Header ---------- */
@@ -96,7 +96,7 @@
       .lang-switch{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-left:10px; flex:none; }
       .lang-switch button{
         border:0; background:transparent; color:var(--ink-faint); cursor:pointer;
-        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.78rem; padding:8px 13px; min-height:2.25rem;
+        font-family:"Montserrat",sans-serif; font-weight:700; font-size:.85rem; padding:8px 13px; min-height:2.25rem;
       }
       .lang-switch button[aria-pressed="true"]{ background:var(--grafite); color:#fff; }
       @media (prefers-color-scheme: dark){ .lang-switch button[aria-pressed="true"]{ background:var(--ambar); color:#221a05; } }
@@ -122,7 +122,7 @@
       .btn{
         display:inline-flex; align-items:center; justify-content:center; gap:9px;
         font-family:"Montserrat",sans-serif; font-weight:700; font-size:.95rem;
-        text-decoration:none; border-radius:10px; padding:13px 24px; cursor:pointer; border:1px solid transparent;
+        text-decoration:none; border-radius:999px; padding:13px 24px; cursor:pointer; border:1px solid transparent;
         transition:transform .15s ease, background .15s ease;
       }
       .btn:active{ transform:scale(.98); }
@@ -138,7 +138,7 @@
       .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; min-height:600px; }
       .hero-copy{ padding:76px 48px 76px max(20px, calc((100vw - var(--maxw))/2 + 20px)); display:flex; flex-direction:column; justify-content:center; position:relative; z-index:2; }
       .hero-copy .kicker{ color:var(--ambar-claro); }
-      .hero h1{ font-size:clamp(2.1rem, 5vw, 3.4rem); font-weight:700; letter-spacing:-.01em; color:#fff; }
+      .hero h1{ font-size:clamp(2.1rem, 5vw, 3.4rem); font-weight:600; letter-spacing:-.015em; line-height:1.04; color:#fff; }
       .hero h1 em{ font-style:normal; color:var(--ambar-claro); }
       .hero .sub{ margin-top:22px; color:var(--on-dark-soft); font-size:1.13rem; max-width:34em; }
       .hero-ctas{ display:flex; gap:12px; margin-top:34px; flex-wrap:wrap; }
@@ -210,7 +210,7 @@
       }
       .pkg .step{ font-family:"Montserrat",sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); }
       .pkg h3{ font-size:1.22rem; font-weight:800; margin-top:10px; }
-      .pkg .price{ font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.45rem; margin-top:14px; }
+      .pkg .price{ font-family:"Montserrat",sans-serif; font-size:2rem; font-weight:700; } .price small{ font-size:.95rem; font-weight:500; margin-left:6px; }
       .pkg .price small{ font-size:.85rem; font-weight:600; color:var(--ink-faint); }
       .pkg p{ color:var(--ink-soft); font-size:.95rem; margin-top:12px; flex:1; }
       .pkg.featured{ background:var(--grafite); color:var(--on-dark); border-color:var(--grafite); }
@@ -350,7 +350,7 @@
       .canada-line svg{ flex:none; }
       .footer-bottom{ border-top:1px solid #2a2d33; margin-top:44px; padding-top:22px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:.85rem; color:#8b9098; }
       @media (max-width:760px){ footer.site .cols{ grid-template-columns:1fr; gap:30px; } }
-      section{ scroll-margin-top:76px; }
+      section{ scroll-margin-top:96px; }
     </style>
 <style>
       /* ===== Visual elevation: sophistication, depth and motion ===== */
@@ -684,6 +684,7 @@
           <a href="index.html#plataforma">The platform</a>
           <a href="index.html#auditoria">Free audit</a>
           <a href="offer.html" aria-current="page">The offer</a>
+          <a href="https://www.alvoradigital.ca/clientes/" class="nav-client">Client Area</a>
         </nav>
       </div>
     </header>
@@ -694,8 +695,8 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="kicker">The Alvora offer</p>
-            <h1>Built for local service businesses: <em>every call answered, every booking made</em>, your business presented at the level it deserves.</h1>
-            <p class="sub">We are Alvora, a Canadian marketing and technology company.</p>
+            <h1>Every call answered. <em>Every booking made.</em></h1>
+            <p class="sub">Built for local service businesses: your business presented at the level it deserves. We are Alvora, a Canadian marketing and technology company.</p>
             <p class="sub">A call that rings out is a job that goes to the next company on the list. We build your website, complete your Google Business Profile and answer your calls around the clock with a trained receptionist, so the customers who already found you reach you, not your competitor. After hours, on weekends, while you are on a job, the call still gets answered.</p>
             <div class="hero-ctas">
               <a class="btn btn-amber" href="#book">Book your free diagnostic call</a>
@@ -905,9 +906,9 @@
             <h4>Clients</h4>
             <ul>
               <li>CST · superintendent training</li>
-              <li>Teal Tower · condo management platform</li>
-              <li>CST Cleaners · technical cleaning</li>
-              <li>Keystone Advisory · business mentoring</li>
+              <li>Síndico com Evidência · condominium method in Brazil</li>
+              <li>NC Clean Up · cleaning company in Toronto</li>
+              <li>Bloom Again · women's boutique, online store</li>
             </ul>
           </div>
         </div>
