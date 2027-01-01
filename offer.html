@@ -57,6 +57,7 @@
         -webkit-font-smoothing:antialiased;
       }
       h1,h2,h3,.display{ font-family:"Montserrat", sans-serif; line-height:1.12; margin:0; }
+      html, body{ overflow-x:clip; }
       p{ margin:0; }
       img{ max-width:100%; display:block; }
       a{ color:inherit; }
@@ -74,8 +75,7 @@
       /* ---------- Header ---------- */
       header.site{
         position:sticky; top:0; z-index:50;
-        background:color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+        background:var(--bg);
         border-bottom:1px solid var(--line);
       }
       header.site .wrap{ display:flex; align-items:center; gap:22px; padding-top:12px; padding-bottom:12px; }
@@ -89,8 +89,9 @@
       nav.main{ margin-left:auto; display:flex; align-items:center; gap:4px; }
       nav.main a{
         text-decoration:none; font-weight:500; font-size:.95rem; color:var(--ink-soft);
-        padding:9px 12px; border-radius:8px; display:inline-flex; align-items:center;
+        padding:9px 12px; border-radius:8px; display:inline-flex; align-items:center; white-space:nowrap;
       }
+      nav.main a.nav-client{ border:1px solid var(--line); border-radius:999px; padding:8px 15px; font-weight:600; color:var(--ink); margin-left:6px; }
       nav.main a:hover{ color:var(--ink); background:var(--surface-2); }
       .lang-switch{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-left:10px; flex:none; }
       .lang-switch button{
@@ -101,10 +102,18 @@
       @media (prefers-color-scheme: dark){ .lang-switch button[aria-pressed="true"]{ background:var(--ambar); color:#221a05; } }
       .nav-toggle{ display:none; margin-left:8px; border:1px solid var(--line); background:var(--surface); border-radius:10px; width:44px; height:44px; cursor:pointer; align-items:center; justify-content:center; }
       .nav-toggle svg{ width:22px; height:22px; stroke:var(--ink); }
-      @media (max-width:860px){
+      @media (max-width:1320px){
+        header.site .wrap{ gap:14px; }
+        nav.main{ gap:2px; }
+        nav.main a{ padding:9px 8px; font-size:.92rem; }
+        nav.main a.nav-client{ padding:8px 12px; margin-left:4px; }
+        .lang-switch button{ padding:8px 10px; }
+      }
+      @media (max-width:1100px){
         nav.main{ display:none; position:absolute; top:100%; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; padding:10px 20px 18px; gap:2px; }
         nav.main.open{ display:flex; }
         nav.main a{ padding:12px 10px; font-size:1rem; }
+        nav.main a.nav-client{ margin:8px 0 4px; justify-content:center; text-align:center; }
         .lang-switch{ margin:10px 0 0; align-self:flex-start; }
         .nav-toggle{ display:inline-flex; margin-left:auto; }
       }
@@ -129,7 +138,7 @@
       .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; min-height:600px; }
       .hero-copy{ padding:76px 48px 76px max(20px, calc((100vw - var(--maxw))/2 + 20px)); display:flex; flex-direction:column; justify-content:center; position:relative; z-index:2; }
       .hero-copy .kicker{ color:var(--ambar-claro); }
-      .hero h1{ font-size:clamp(2.1rem, 5vw, 3.4rem); font-weight:900; letter-spacing:-.015em; color:#fff; }
+      .hero h1{ font-size:clamp(2.1rem, 5vw, 3.4rem); font-weight:700; letter-spacing:-.01em; color:#fff; }
       .hero h1 em{ font-style:normal; color:var(--ambar-claro); }
       .hero .sub{ margin-top:22px; color:var(--on-dark-soft); font-size:1.13rem; max-width:34em; }
       .hero-ctas{ display:flex; gap:12px; margin-top:34px; flex-wrap:wrap; }
